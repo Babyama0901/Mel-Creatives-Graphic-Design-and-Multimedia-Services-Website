@@ -491,5 +491,247 @@
         if (overlayGlass) {
             overlayGlass.addEventListener('click', closeOverlay);
         }
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        /* ==========================================================================
+           6. Scroll Index Rail (Craftwork Precision Ruler)
+           ========================================================================== */
+        const railTrack = document.getElementById('rail-track');
+        const railThumb = document.getElementById('rail-progress-thumb');
+        const railSections = [
+            { id: 'hero', label: 'Overview' },
+            { id: 'projects', label: 'Featured' },
+            { id: 'about', label: 'About Mel' },
+            { id: 'recent-projects', label: 'Projects' },
+            { id: 'contact', label: 'Contact' }
+        ].filter((s) => document.getElementById(s.id));
+
+        if (railTrack && railSections.length > 0) {
+            const MINOR_BETWEEN = 4;
+            const rows = [];
+            const majorRows = [];
+
+            railSections.forEach((sec, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'rail-row rail-row--major';
+                btn.setAttribute('data-section', sec.id);
+                btn.setAttribute('aria-label', `Jump to ${sec.label}`);
+                btn.innerHTML = `<span class="rail-tick" aria-hidden="true"></span><span class="rail-label">${sec.label}</span>`;
+                btn.addEventListener('click', () => {
+                    const target = document.getElementById(sec.id);
+                    if (target) {
+                        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+                    }
+                });
+                railTrack.appendChild(btn);
+                rows.push(btn);
+                majorRows.push({ id: sec.id, el: btn });
+
+                if (idx < railSections.length - 1) {
+                    for (let m = 0; m < MINOR_BETWEEN; m++) {
+                        const minor = document.createElement('div');
+                        minor.className = 'rail-row rail-row--minor';
+                        minor.setAttribute('aria-hidden', 'true');
+                        minor.innerHTML = '<span class="rail-tick"></span>';
+                        railTrack.appendChild(minor);
+                        rows.push(minor);
+                    }
+                }
+            });
+
+            function updateRailScroll() {
+                const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                const progress = Math.min(1, Math.max(0, window.scrollY / docHeight));
+                if (railThumb) {
+                    const maxY = Math.max(0, railTrack.clientHeight - 8);
+                    railThumb.style.transform = `translateY(${(progress * maxY).toFixed(1)}px)`;
+                }
+
+                // Determine active section
+                let activeId = railSections[0].id;
+                const triggerY = window.scrollY + window.innerHeight * 0.35;
+                for (const sec of railSections) {
+                    const node = document.getElementById(sec.id);
+                    if (node && node.offsetTop <= triggerY) {
+                        activeId = sec.id;
+                    }
+                }
+                majorRows.forEach(({ id, el }) => {
+                    const active = id === activeId;
+                    el.classList.toggle('is-active', active);
+                    el.setAttribute('aria-current', active ? 'true' : 'false');
+                });
+            }
+
+            updateRailScroll();
+            window.addEventListener('scroll', updateRailScroll, { passive: true });
+            window.addEventListener('resize', updateRailScroll, { passive: true });
+
+            if (!prefersReducedMotion && supportsHover) {
+                const RADIUS = 54;
+                const MAX_SCALE = 2.6;
+
+                railTrack.addEventListener('mousemove', (e) => {
+                    const trackRect = railTrack.getBoundingClientRect();
+                    const hoverY = e.clientY - trackRect.top;
+
+                    rows.forEach((row) => {
+                        const rowCenter = row.offsetTop + row.offsetHeight / 2;
+                        const dist = Math.abs(hoverY - rowCenter);
+                        const influence = Math.max(0, 1 - dist / RADIUS);
+                        const smooth = influence * influence * (3 - 2 * influence);
+                        const scale = 1 + smooth * (MAX_SCALE - 1);
+                        row.style.setProperty('--tick-scale', scale.toFixed(3));
+                        row.style.setProperty('--label-shift', `${(smooth * 10).toFixed(1)}px`);
+                        row.classList.toggle('is-near', smooth > 0.35);
+                    });
+                });
+
+                railTrack.addEventListener('mouseleave', () => {
+                    rows.forEach((row) => {
+                        row.style.setProperty('--tick-scale', '1');
+                        row.style.setProperty('--label-shift', '0px');
+                        row.classList.remove('is-near');
+                    });
+                });
+            }
+        }
+
+        /* ==========================================================================
+           7. Prism Gradient Subtle Pointer Parallax
+           ========================================================================== */
+        const prismGradient = document.getElementById('prism-gradient');
+        const heroEl = document.getElementById('hero');
+        if (prismGradient && heroEl && !prefersReducedMotion && supportsHover) {
+            heroEl.addEventListener('pointermove', (e) => {
+                const rect = heroEl.getBoundingClientRect();
+                const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                prismGradient.style.setProperty('--px', `${(nx * 28).toFixed(1)}px`);
+                prismGradient.style.setProperty('--py', `${(ny * 20).toFixed(1)}px`);
+            }, { passive: true });
+        }
+
+        /* ==========================================================================
+           8. Spotlight Cursor (Ambient Halo + Card Surface Glow)
+           ========================================================================== */
+        const spotlightCursor = document.getElementById('spotlight-cursor');
+        const spotlightCards = document.querySelectorAll('[data-spotlight]');
+
+        if (supportsHover && !prefersReducedMotion) {
+            if (spotlightCursor) {
+                let targetX = -9999;
+                let targetY = -9999;
+                let curX = -9999;
+                let curY = -9999;
+                let rafId = 0;
+
+                const animateCursor = () => {
+                    curX += (targetX - curX) * 0.16;
+                    curY += (targetY - curY) * 0.16;
+                    spotlightCursor.style.transform = `translate3d(${(curX - 240).toFixed(1)}px, ${(curY - 240).toFixed(1)}px, 0)`;
+                    if (Math.abs(targetX - curX) > 0.5 || Math.abs(targetY - curY) > 0.5) {
+                        rafId = requestAnimationFrame(animateCursor);
+                    } else {
+                        rafId = 0;
+                    }
+                };
+
+                window.addEventListener('pointermove', (e) => {
+                    if (curX === -9999) {
+                        curX = e.clientX;
+                        curY = e.clientY;
+                    }
+                    targetX = e.clientX;
+                    targetY = e.clientY;
+                    spotlightCursor.classList.add('is-visible');
+                    if (!rafId) rafId = requestAnimationFrame(animateCursor);
+                }, { passive: true });
+
+                document.addEventListener('mouseleave', () => {
+                    spotlightCursor.classList.remove('is-visible');
+                });
+            }
+
+            spotlightCards.forEach((card) => {
+                card.addEventListener('pointermove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(1)}px`);
+                    card.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(1)}px`);
+                    card.style.setProperty('--spot-opacity', '1');
+                }, { passive: true });
+
+                card.addEventListener('pointerleave', () => {
+                    card.style.setProperty('--spot-opacity', '0');
+                });
+            });
+        }
+
+        /* ==========================================================================
+           9. Contact-01 Form & Copy Email
+           ========================================================================== */
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        if (copyEmailBtn) {
+            copyEmailBtn.addEventListener('click', async () => {
+                const email = copyEmailBtn.getAttribute('data-email') || 'melcreatives39@gmail.com';
+                let copied = false;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    try {
+                        await navigator.clipboard.writeText(email);
+                        copied = true;
+                    } catch (err) {}
+                }
+                if (!copied) {
+                    const ta = document.createElement('textarea');
+                    ta.value = email;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { copied = document.execCommand('copy'); } catch (err) {}
+                    document.body.removeChild(ta);
+                }
+                if (copied) {
+                    const prev = copyEmailBtn.textContent;
+                    copyEmailBtn.textContent = 'Copied!';
+                    setTimeout(() => { copyEmailBtn.textContent = prev; }, 1800);
+                }
+            });
+        }
+
+        const inquiryForm = document.getElementById('contact-inquiry-form');
+        const inquiryStatus = document.getElementById('contact-form-status');
+        if (inquiryForm) {
+            inquiryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = (document.getElementById('inquiry-name')?.value || '').trim();
+                const email = (document.getElementById('inquiry-email')?.value || '').trim();
+                const type = (document.getElementById('inquiry-type')?.value || 'Project Inquiry').trim();
+                const message = (document.getElementById('inquiry-message')?.value || '').trim();
+
+                if (!name || !email || !message) {
+                    if (inquiryStatus) {
+                        inquiryStatus.textContent = 'Please fill in your name, email, and project details.';
+                        inquiryStatus.classList.add('is-error');
+                    }
+                    return;
+                }
+
+                if (inquiryStatus) {
+                    inquiryStatus.classList.remove('is-error');
+                    inquiryStatus.textContent = 'Opening your email app with your prepared inquiry...';
+                }
+
+                const subject = encodeURIComponent(`[Portfolio Inquiry] ${type} — ${name}`);
+                const body = encodeURIComponent(
+                    `Hi Mel,\n\nName: ${name}\nEmail: ${email}\nProject Type: ${type}\n\nProject Details:\n${message}\n`
+                );
+                window.location.href = `mailto:melcreatives39@gmail.com?subject=${subject}&body=${body}`;
+            });
+        }
     });
 })();

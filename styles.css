@@ -2317,12 +2317,11 @@ section {
 
 .overlay-slide {
     width: 100%;
+    max-width: 1000px;
     height: auto;
-    max-height: 85vh;
-    object-fit: contain;
     display: block;
-    border-radius: 4px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
 .overlay-description {
@@ -2483,8 +2482,9 @@ img {
     /* Prevent right click interaction on images specifically if needed, though global JS handles it */
 }
 
-/* Re-enable selection for inputs if any */
+/* Re-enable selection for inputs, selects, and textareas */
 input,
+select,
 textarea {
     -webkit-user-select: text;
     -moz-user-select: text;
@@ -2926,6 +2926,721 @@ textarea {
 }
 
 /* =========================================
+   NEW COMPONENTS:
+   1. Scroll Index Rail
+   2. Prism Gradient Hero Background
+   3. Spotlight Cursor & Surface Glow
+   4. Contact-01 Split Block
+   5. Footer-03 Multi-Column Block
+   ========================================= */
+
+/* --- 1. Scroll Index Rail (Craftwork Precision Ruler) --- */
+.scroll-index-rail {
+    position: fixed;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 900;
+    user-select: none;
+    pointer-events: auto;
+}
+
+.rail-track {
+    position: relative;
+    height: 280px;
+    width: 148px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+.rail-progress-thumb {
+    position: absolute;
+    left: -10px;
+    top: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    box-shadow: 0 0 12px var(--accent-color);
+    transform: translateY(0);
+    transition: transform 0.12s ease-out;
+    pointer-events: none;
+}
+
+.rail-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 10px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-align: left;
+    color: inherit;
+}
+
+.rail-row--minor {
+    pointer-events: none;
+}
+
+.rail-tick {
+    display: block;
+    width: 10px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.24);
+    transform-origin: left center;
+    transform: scaleX(var(--tick-scale, 1));
+    transition:
+        transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.rail-row--major .rail-tick {
+    width: 16px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.rail-row.is-near .rail-tick {
+    background: rgba(0, 255, 255, 0.65);
+}
+
+.rail-row.is-active .rail-tick {
+    background: var(--accent-color);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+}
+
+.rail-label {
+    margin-left: 16px;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.42);
+    white-space: nowrap;
+    transform: translateX(var(--label-shift, 0px));
+    transition:
+        color 0.2s ease,
+        opacity 0.2s ease,
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rail-row:hover .rail-label,
+.rail-row:focus-visible .rail-label,
+.rail-row.is-near .rail-label {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.rail-row.is-active .rail-label {
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+@media (max-width: 1360px) {
+    .scroll-index-rail {
+        display: none;
+    }
+}
+
+/* --- 2. Prism Gradient Hero Background --- */
+.prism-gradient {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #030408;
+    --px: 0px;
+    --py: 0px;
+}
+
+.prism-layer {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(95px);
+    mix-blend-mode: screen;
+    will-change: transform;
+}
+
+.prism-layer--a {
+    width: 68vmax;
+    height: 68vmax;
+    top: -26vmax;
+    right: -14vmax;
+    background: radial-gradient(circle at 40% 40%, rgba(0, 255, 255, 0.55) 0%, rgba(34, 211, 238, 0.28) 38%, transparent 72%);
+    animation: prismDriftA 18s ease-in-out infinite alternate;
+}
+
+.prism-layer--b {
+    width: 62vmax;
+    height: 62vmax;
+    bottom: -24vmax;
+    left: -16vmax;
+    background: radial-gradient(circle at 55% 45%, rgba(37, 99, 235, 0.52) 0%, rgba(79, 172, 254, 0.26) 42%, transparent 72%);
+    animation: prismDriftB 22s ease-in-out infinite alternate;
+}
+
+.prism-layer--c {
+    width: 48vmax;
+    height: 48vmax;
+    top: 18%;
+    left: 28%;
+    background: radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.34) 0%, rgba(0, 242, 254, 0.18) 45%, transparent 74%);
+    animation: prismDriftC 26s ease-in-out infinite alternate;
+}
+
+.prism-beam {
+    position: absolute;
+    inset: -25%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.45;
+    transform: translate3d(var(--px), var(--py), 0);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.prism-beam--1 {
+    background: conic-gradient(
+        from 210deg at 68% 36%,
+        transparent 0deg,
+        rgba(0, 255, 255, 0.22) 38deg,
+        rgba(79, 172, 254, 0.16) 72deg,
+        rgba(139, 92, 246, 0.14) 108deg,
+        transparent 165deg,
+        transparent 360deg
+    );
+    filter: blur(48px);
+}
+
+.prism-beam--2 {
+    background: conic-gradient(
+        from 25deg at 32% 68%,
+        transparent 0deg,
+        rgba(34, 211, 238, 0.18) 44deg,
+        rgba(56, 189, 248, 0.14) 85deg,
+        transparent 150deg,
+        transparent 360deg
+    );
+    filter: blur(56px);
+}
+
+/* Noise grain overlay matching noise={{ opacity: 0.18, scale: 0.8 }} */
+.prism-noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.18;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 144px 144px;
+    mix-blend-mode: overlay;
+}
+
+.prism-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.35) 0%,
+        rgba(0, 0, 0, 0.12) 45%,
+        rgba(0, 0, 0, 0.88) 92%,
+        #000000 100%
+    );
+}
+
+@keyframes prismDriftA {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-6%, 8%) scale(1.12); }
+}
+
+@keyframes prismDriftB {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(8%, -6%) scale(1.1); }
+}
+
+@keyframes prismDriftC {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    100% { transform: translate(-4%, -5%) rotate(18deg) scale(1.08); }
+}
+
+/* --- 3. Spotlight Cursor & Card Surface Glow --- */
+.spotlight-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    background: radial-gradient(
+        circle,
+        rgba(0, 255, 255, 0.085) 0%,
+        rgba(34, 211, 238, 0.03) 38%,
+        transparent 70%
+    );
+    transform: translate3d(-9999px, -9999px, 0);
+    transition: opacity 0.35s ease;
+    will-change: transform;
+}
+
+.spotlight-cursor.is-visible {
+    opacity: 1;
+}
+
+.spotlight-card {
+    position: relative;
+    overflow: hidden;
+    --spot-x: 50%;
+    --spot-y: 50%;
+    --spot-opacity: 0;
+}
+
+.spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        380px circle at var(--spot-x) var(--spot-y),
+        rgba(0, 255, 255, 0.16),
+        rgba(34, 211, 238, 0.05) 42%,
+        transparent 72%
+    );
+    opacity: var(--spot-opacity);
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 3;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .spotlight-cursor,
+    .spotlight-card::before {
+        display: none;
+    }
+}
+
+/* --- 4. Contact-01 Split Block --- */
+.contact-01 {
+    padding: 110px 0;
+    background: var(--bg-color);
+    position: relative;
+}
+
+.contact-01-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 56px;
+    align-items: start;
+}
+
+.contact-01-info h2 {
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-bottom: 18px;
+}
+
+.contact-01-info h2 .accent {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-glow));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.contact-01-lead {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 500px;
+}
+
+.contact-01-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.contact-info-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.contact-info-card:hover {
+    border-color: rgba(0, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+.contact-info-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(0, 255, 255, 0.08);
+    border: 1px solid rgba(0, 255, 255, 0.22);
+    color: var(--accent-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.contact-info-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+}
+
+.contact-info-value {
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+a.contact-info-value:hover {
+    color: var(--accent-color);
+}
+
+.contact-copy-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(0, 255, 255, 0.08);
+    border: 1px solid rgba(0, 255, 255, 0.28);
+    color: var(--accent-color);
+    font-family: var(--font-main);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.contact-copy-btn:hover {
+    background: var(--accent-color);
+    color: #000000;
+}
+
+/* Right Form Card */
+.contact-01-form-card {
+    padding: 36px;
+    border-radius: 22px;
+    background: rgba(16, 16, 20, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.contact-01-form-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+}
+
+.contact-form-note {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-field label {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.form-field select option {
+    background: #111216;
+    color: #ffffff;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: rgba(255, 255, 255, 0.34);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background: rgba(0, 255, 255, 0.03);
+    box-shadow: 0 0 0 3px rgba(0, 255, 255, 0.12);
+}
+
+.form-field textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 4px;
+}
+
+.form-alt-link {
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.form-alt-link:hover {
+    color: var(--accent-color);
+}
+
+.form-status {
+    min-height: 1.2em;
+    font-size: 0.88rem;
+    color: var(--accent-color);
+    text-align: center;
+}
+
+.form-status.is-error {
+    color: #f87171;
+}
+
+@media (max-width: 900px) {
+    .contact-01 {
+        padding: 72px 0;
+    }
+
+    .contact-01-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .contact-01-form-card {
+        padding: 26px 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info-card {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .contact-info-value {
+        font-size: 0.86rem;
+    }
+}
+
+/* --- 5. Footer-03 Multi-Column Block --- */
+.footer-03 {
+    background: #060608;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 72px 0 36px;
+    position: relative;
+}
+
+.footer-03-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-03-logo {
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.footer-03-logo img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+}
+
+.footer-03-tagline {
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.65;
+    max-width: 340px;
+    margin-bottom: 22px;
+}
+
+.footer-03-socials {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-social-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-social-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    background: rgba(0, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+.footer-03-col h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 18px;
+}
+
+.footer-03-col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-03-col a {
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    transition: color 0.25s ease;
+}
+
+.footer-03-col a:hover {
+    color: var(--accent-color);
+}
+
+.footer-03-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: var(--accent-color);
+    margin-top: 4px;
+}
+
+.footer-03-bottom {
+    padding-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-03-legal p {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+}
+
+.footer-03-legal .privacy-note {
+    margin-top: 4px;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.footer-top-btn {
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-top-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+    .footer-03-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px;
+    }
+}
+
+@media (max-width: 560px) {
+    .footer-03 {
+        padding: 56px 0 32px;
+    }
+
+    .footer-03-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-03-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* =========================================
    Accessibility: Reduced Motion Preference
    ========================================= */
 @media (prefers-reduced-motion: reduce) {
@@ -2938,7 +3653,8 @@ textarea {
         scroll-behavior: auto !important;
     }
 
-    .marquee-track {
+    .marquee-track,
+    .prism-layer {
         animation: none !important;
     }
 
