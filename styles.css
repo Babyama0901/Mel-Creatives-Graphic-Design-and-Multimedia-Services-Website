@@ -3640,6 +3640,288 @@ a.contact-info-value:hover {
     }
 }
 
+/* --- Gradient Hero 01 --- */
+.gradient-hero-01 {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: calc(var(--header-height, 80px) + 84px) 0 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    max-width: 100%;
+    background: #030408;
+}
+
+.gh01-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Signature arched luminous gradient dome */
+.gh01-dome {
+    position: absolute;
+    top: -18%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1400px, 145vw);
+    height: 76%;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse 62% 55% at 50% 34%,
+        rgba(0, 255, 255, 0.32) 0%,
+        rgba(79, 172, 254, 0.24) 32%,
+        rgba(37, 99, 235, 0.16) 58%,
+        transparent 78%
+    );
+    filter: blur(42px);
+}
+
+.gh01-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 72% 60% at 50% 38%, #000 18%, transparent 82%);
+    -webkit-mask-image: radial-gradient(ellipse 72% 60% at 50% 38%, #000 18%, transparent 82%);
+    pointer-events: none;
+}
+
+.gh01-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.gh01-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(12, 14, 20, 0.68);
+    border: 1px solid rgba(0, 255, 255, 0.28);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 28px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.gh01-badge:hover {
+    border-color: rgba(0, 255, 255, 0.65);
+    background: rgba(18, 22, 32, 0.85);
+    transform: translateY(-2px);
+}
+
+.gh01-badge-sep {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.gh01-badge-cta {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.gh01-title {
+    font-size: clamp(2.65rem, 6.4vw, 5.35rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    color: #ffffff;
+    max-width: 920px;
+    margin-bottom: 22px;
+}
+
+.gh01-gradient-text {
+    background: linear-gradient(120deg, #ffffff 8%, #00ffff 48%, #4facfe 78%, #818cf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 28px rgba(0, 255, 255, 0.22));
+}
+
+.gh01-lead {
+    font-size: clamp(1rem, 1.55vw, 1.2rem);
+    line-height: 1.68;
+    color: rgba(226, 232, 240, 0.82);
+    max-width: 640px;
+    margin-bottom: 36px;
+}
+
+.gh01-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+}
+
+.gh01-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 30px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #00ffff 0%, #22d3ee 50%, #4facfe 100%);
+    color: #04060a;
+    font-weight: 700;
+    font-size: 0.96rem;
+    letter-spacing: 0.01em;
+    box-shadow: 0 12px 32px rgba(0, 255, 255, 0.28);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.gh01-btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(0, 255, 255, 0.42);
+}
+
+.gh01-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 28px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.96rem;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.gh01-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.45);
+    transform: translateY(-3px);
+}
+
+.gh01-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 18px;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.25s ease;
+}
+
+.gh01-btn-ghost:hover {
+    color: var(--accent-color);
+}
+
+/* Signature Bottom Showcase Bar */
+.gh01-showcase {
+    width: 100%;
+    max-width: 980px;
+    border-radius: 22px;
+    padding: 8px;
+    background: rgba(10, 12, 18, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(0, 255, 255, 0.28);
+}
+
+.gh01-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.gh01-pillar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 5px;
+    padding: 18px 20px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.gh01-pillar:hover {
+    background: rgba(0, 255, 255, 0.07);
+    border-color: rgba(0, 255, 255, 0.34);
+    transform: translateY(-2px);
+}
+
+.gh01-pillar-num {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent-color);
+}
+
+.gh01-pillar-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.gh01-pillar-sub {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+    .gradient-hero-01 {
+        min-height: auto;
+        padding: calc(var(--header-height, 80px) + 56px) 0 64px;
+    }
+
+    .gh01-showcase-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .gh01-badge {
+        font-size: 0.78rem;
+        padding: 7px 14px;
+        gap: 7px;
+    }
+
+    .gh01-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        margin-bottom: 40px;
+    }
+
+    .gh01-btn-primary,
+    .gh01-btn-secondary,
+    .gh01-btn-ghost {
+        width: 100%;
+    }
+
+    .gh01-showcase-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* =========================================
    Accessibility: Reduced Motion Preference
    ========================================= */

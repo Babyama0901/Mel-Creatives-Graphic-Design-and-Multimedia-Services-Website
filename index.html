@@ -106,42 +106,71 @@
     </aside>
 
     <main>
-        <!-- 1. Landing Page (Hero with Prism Gradient Background) -->
-        <section id="hero" class="hero">
-            <div class="container hero-content">
-                <h1 class="fade-in">Visualizing <span class="accent">Impact.</span><br>Crafting <span
-                        class="accent">Stories.</span></h1>
-                <p class="fade-in delay-1">Premium graphic design and multimedia solutions for forward-thinking brands.
-                </p>
-                <div class="hero-btns fade-in delay-2">
-                    <a href="#recent-projects" class="btn btn-primary">View Portfolio</a>
-                    <a href="#contact" class="btn btn-outline">Contact Me</a>
-                </div>
-            </div>
-            <div class="hero-bg prism-gradient" id="prism-gradient" aria-hidden="true">
+        <!-- 1. Gradient Hero 01 (with Prism Gradient Backdrop) -->
+        <section id="hero" class="gradient-hero-01">
+            <div class="gh01-backdrop prism-gradient" id="prism-gradient" aria-hidden="true">
+                <div class="gh01-dome"></div>
                 <div class="prism-layer prism-layer--a"></div>
                 <div class="prism-layer prism-layer--b"></div>
                 <div class="prism-layer prism-layer--c"></div>
                 <div class="prism-beam prism-beam--1"></div>
                 <div class="prism-beam prism-beam--2"></div>
+                <div class="gh01-grid"></div>
                 <div class="prism-noise"></div>
                 <div class="prism-vignette"></div>
             </div>
 
-            <!-- Scroll Indicator -->
-            <div class="scroll-indicator fade-in delay-3" aria-hidden="true">
-                <div class="scroll-left">
-                    <span class="scroll-text">Scroll down</span>
-                    <span class="scroll-line"></span>
+            <div class="container gh01-inner">
+                <a href="#contact" class="gh01-badge fade-in">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>Available for Freelance</span>
+                    <span class="gh01-badge-sep" aria-hidden="true">·</span>
+                    <span class="gh01-badge-cta">Let's work together →</span>
+                </a>
+
+                <h1 class="gh01-title fade-in delay-1">
+                    Visualizing Impact.<br>
+                    <span class="gh01-gradient-text">Crafting Bold Stories.</span>
+                </h1>
+
+                <p class="gh01-lead fade-in delay-2">
+                    Graphic Designer, UI/UX Designer &amp; Multimedia Artist crafting standout brand identities, esports campaigns, custom apparel, and intuitive digital experiences.
+                </p>
+
+                <div class="gh01-actions fade-in delay-2">
+                    <a href="#recent-projects" class="gh01-btn-primary">
+                        <span>Explore Portfolio</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <a href="#contact" class="gh01-btn-secondary">Contact Me</a>
+                    <a href="Mel_Joseph_Tatud_CV.pdf" class="gh01-btn-ghost" target="_blank" rel="noopener noreferrer" download>
+                        Download CV ↓
+                    </a>
                 </div>
-                <div class="scroll-mouse">
-                    <div class="mouse-body">
-                        <div class="mouse-wheel"></div>
+
+                <div class="gh01-showcase spotlight-card fade-up delay-3" data-spotlight>
+                    <div class="gh01-showcase-grid">
+                        <a href="#projects" class="gh01-pillar">
+                            <span class="gh01-pillar-num">01</span>
+                            <span class="gh01-pillar-title">Brand Identity</span>
+                            <span class="gh01-pillar-sub">Logos, manuals &amp; systems</span>
+                        </a>
+                        <a href="#projects" class="gh01-pillar">
+                            <span class="gh01-pillar-num">02</span>
+                            <span class="gh01-pillar-title">Esports &amp; Social</span>
+                            <span class="gh01-pillar-sub">Posters &amp; matchday kits</span>
+                        </a>
+                        <a href="#recent-projects" class="gh01-pillar">
+                            <span class="gh01-pillar-num">03</span>
+                            <span class="gh01-pillar-title">Apparel &amp; Merch</span>
+                            <span class="gh01-pillar-sub">Jerseys, tees &amp; hoodies</span>
+                        </a>
+                        <a href="#recent-projects" class="gh01-pillar">
+                            <span class="gh01-pillar-num">04</span>
+                            <span class="gh01-pillar-title">Editorial &amp; UI/UX</span>
+                            <span class="gh01-pillar-sub">Publications &amp; interfaces</span>
+                        </a>
                     </div>
-                </div>
-                <div class="scroll-right">
-                    <span class="scroll-line"></span>
-                    <span class="scroll-text">to see projects</span>
                 </div>
             </div>
         </section>
