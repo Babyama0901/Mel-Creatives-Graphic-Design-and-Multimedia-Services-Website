@@ -141,39 +141,87 @@
         </section>
         <div class="section-divider" aria-hidden="true"></div>
 
-        <!-- 2. Featured Work -->
-        <section id="projects" class="work">
+        <!-- 2. Featured Projects (Craftwork Title Carry Transition) -->
+        <section id="projects" class="work tc-section">
             <div class="container">
-                <div class="section-header fade-in">
-                    <h2>Featured Projects</h2>
-                    <p>Curated Selection</p>
+                <div class="tc-index-header fade-in">
+                    <div class="tc-index-bar">
+                        <span class="tc-brand-label">Mel Creatives</span>
+                        <span class="tc-issue-label">Curated Selection · 2024–2025</span>
+                    </div>
+                    <h2 class="tc-index-heading">Featured Projects</h2>
                 </div>
-                <div class="work-grid">
-                    <article class="work-item spotlight-card fade-up" data-spotlight data-title="West Esports" data-category="Esports & Gaming"
-                        data-year="2025" data-description="Brand identity, visual guidelines, and tournament collateral for university esports organization." tabindex="0" role="button" aria-haspopup="dialog" aria-label="View case study for West Esports">
-                        <img src="Stock%20Images/west-esports.jpg" class="work-thumb"
-                            alt="West Esports tournament visual identity and gaming branding in cyan and violet" width="800" height="1000" decoding="async">
-                        <div class="work-overlay">
-                            <span class="btn-case">View Casestudy ↗</span>
-                        </div>
-                    </article>
-                    <article class="work-item spotlight-card fade-up delay-1" data-spotlight data-title="Martian Mayhem" data-category="Esports & Gaming"
-                        data-year="2024" data-description="Tournament branding, key art illustration, and broadcast graphics for an esports tournament." tabindex="0" role="button" aria-haspopup="dialog" aria-label="View case study for Martian Mayhem">
-                        <img src="Stock%20Images/martian-mayhem.jpg" class="work-thumb"
-                            alt="Martian Mayhem esports tournament key art illustration with dynamic mascot branding" width="800" height="1200" loading="lazy" decoding="async">
-                        <div class="work-overlay">
-                            <span class="btn-case">View Casestudy ↗</span>
-                        </div>
-                    </article>
-                    <article class="work-item spotlight-card fade-up delay-2" data-spotlight data-title="Alima Artists' Group"
-                        data-category="Branding" data-year="2024" data-description="Comprehensive brand identity, exhibition collateral, and social media presence for fine arts collective." tabindex="0" role="button" aria-haspopup="dialog" aria-label="View case study for Alima Artists' Group">
-                        <img src="Stock%20Images/alima-artists-group.jpg"
-                            class="work-thumb" alt="Alima Artists' Group fine arts collective brand identity and exhibition visuals" width="800" height="1000" loading="lazy" decoding="async">
-                        <div class="work-overlay">
-                            <span class="btn-case">View Casestudy ↗</span>
-                        </div>
-                    </article>
-                </div>
+
+                <ul class="tc-grid" aria-label="Featured Case Studies">
+                    <li>
+                        <article class="tc-card spotlight-card fade-up"
+                            data-spotlight
+                            data-story-id="west-esports"
+                            data-title="West Esports"
+                            data-kicker="Esports & Gaming · 2025"
+                            data-category="Esports & Gaming"
+                            data-year="2025"
+                            data-description="Brand identity, matchday graphics, roster reveals, birthday collateral, and 4th-gen jersey concepts crafted for West Visayas State University's official esports organization."
+                            data-full-image="Projects/west-esports-social.jpg"
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study for West Esports">
+                            <span class="tc-card-media media-skeleton">
+                                <img src="Stock%20Images/west-esports.jpg"
+                                    alt="West Esports tournament visual identity and gaming branding" width="800" height="1000" decoding="async">
+                            </span>
+                            <span class="tc-card-body">
+                                <span class="tc-card-kicker">Esports &amp; Gaming · 2025</span>
+                                <span class="tc-card-title">West Esports</span>
+                                <span class="tc-card-hint" aria-hidden="true">Read case study ↗</span>
+                            </span>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="tc-card spotlight-card fade-up delay-1"
+                            data-spotlight
+                            data-story-id="martian-mayhem"
+                            data-title="Martian Mayhem"
+                            data-kicker="Esports & Gaming · 2024"
+                            data-category="Esports & Gaming"
+                            data-year="2024"
+                            data-description="Multi-season tournament branding, Season 5 & Season 6 roster graphics, matchday key art, scoreboards, and emblem variants for a competitive esports squad."
+                            data-full-image="Projects/martian-mayhem-social.jpg"
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study for Martian Mayhem">
+                            <span class="tc-card-media media-skeleton">
+                                <img src="Stock%20Images/martian-mayhem.jpg"
+                                    alt="Martian Mayhem esports tournament key art illustration and emblem branding" width="800" height="1200" loading="lazy" decoding="async">
+                            </span>
+                            <span class="tc-card-body">
+                                <span class="tc-card-kicker">Esports &amp; Gaming · 2024</span>
+                                <span class="tc-card-title">Martian Mayhem</span>
+                                <span class="tc-card-hint" aria-hidden="true">Read case study ↗</span>
+                            </span>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="tc-card spotlight-card fade-up delay-2"
+                            data-spotlight
+                            data-story-id="alima-artists"
+                            data-title="Alima Artists' Group"
+                            data-kicker="Brand Identity · 2024"
+                            data-category="Branding"
+                            data-year="2024"
+                            data-description="Comprehensive brand identity manual, geometric mark construction, typography hierarchy, exhibition collateral, and merchandise system for WVSU's fine arts collective."
+                            data-full-image="Projects/alima-artists-social.jpg"
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study for Alima Artists' Group">
+                            <span class="tc-card-media media-skeleton">
+                                <img src="Stock%20Images/alima-artists-group.jpg"
+                                    alt="Alima Artists' Group fine arts collective brand identity and exhibition visuals" width="800" height="1000" loading="lazy" decoding="async">
+                            </span>
+                            <span class="tc-card-body">
+                                <span class="tc-card-kicker">Brand Identity · 2024</span>
+                                <span class="tc-card-title">Alima Artists' Group</span>
+                                <span class="tc-card-hint" aria-hidden="true">Read case study ↗</span>
+                            </span>
+                        </article>
+                    </li>
+                </ul>
             </div>
         </section>
         <div class="section-divider" aria-hidden="true"></div>
@@ -539,7 +587,49 @@
         </div>
     </footer>
 
-    <!-- Project Overlay -->
+    <!-- Title Carry Transition: Wipe Panel, Flying Title & Full-Screen Case Study Article -->
+    <div id="tc-wipe" class="tc-wipe" aria-hidden="true"></div>
+    <span id="tc-flying-title" class="tc-flying-title" aria-hidden="true"></span>
+
+    <div id="tc-article" class="tc-article-overlay" role="dialog" aria-modal="true" aria-labelledby="tc-article-title" aria-hidden="true">
+        <div class="tc-article-scroll" id="tc-article-scroll">
+            <header class="tc-article-header">
+                <div class="container">
+                    <div class="tc-article-topbar">
+                        <button type="button" id="tc-article-back" class="tc-back-btn">← All projects</button>
+                        <span class="tc-brand-label">Mel Creatives</span>
+                    </div>
+                    <p id="tc-article-kicker" class="tc-article-kicker"></p>
+                    <div class="tc-article-headline-row">
+                        <h1 id="tc-article-title" class="tc-article-title"></h1>
+                        <p id="tc-article-dek" class="tc-article-dek"></p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="tc-article-body">
+                <div class="container">
+                    <!-- aMicro Skeleton Loading Card (shown while full-resolution case study decodes) -->
+                    <div id="tc-article-skeleton" class="skeleton-card" aria-hidden="true">
+                        <div class="skeleton-card-head">
+                            <span class="skeleton skeleton-avatar"></span>
+                            <div class="skeleton-card-lines">
+                                <span class="skeleton skeleton-line skeleton-line--full"></span>
+                                <span class="skeleton skeleton-line skeleton-line--short"></span>
+                            </div>
+                        </div>
+                        <span class="skeleton skeleton-block"></span>
+                    </div>
+
+                    <div id="tc-article-media" class="tc-article-media">
+                        <!-- Full-resolution case study image injected by script.js -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Overlay (Recent Projects Lightbox with Skeleton Shimmer) -->
     <div id="project-overlay" class="project-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
         <div class="project-overlay-glass"></div>
 

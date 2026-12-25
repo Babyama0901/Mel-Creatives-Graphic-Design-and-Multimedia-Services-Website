@@ -3531,6 +3531,496 @@ a.contact-info-value:hover {
 }
 
 /* =========================================
+   NEW COMPONENTS (ROUND 2):
+   1. aMicro Skeleton Shimmer Primitives
+   2. Craftwork Title Carry Transition (Featured Projects)
+   ========================================= */
+
+/* --- 1. aMicro Skeleton Primitives --- */
+.skeleton {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.08) 40%,
+        rgba(0, 255, 255, 0.14) 55%,
+        rgba(255, 255, 255, 0.06) 70%,
+        transparent 100%
+    );
+    animation: skeletonShimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes skeletonShimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.skeleton-card {
+    width: 100%;
+    max-width: 680px;
+    margin: 28px auto;
+    padding: 24px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.skeleton-card.is-hidden {
+    display: none;
+}
+
+.skeleton-card-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.skeleton-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.skeleton-card-lines {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.skeleton-line {
+    height: 18px;
+    border-radius: 8px;
+}
+
+.skeleton-line--full {
+    width: 100%;
+}
+
+.skeleton-line--short {
+    width: 66%;
+}
+
+.skeleton-block {
+    width: 100%;
+    height: 220px;
+    border-radius: 14px;
+}
+
+/* Thumbnail Skeleton Shimmer behind lazy images */
+.media-skeleton {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.media-skeleton::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        transparent 25%,
+        rgba(0, 255, 255, 0.08) 50%,
+        transparent 75%
+    );
+    background-size: 200% 100%;
+    animation: mediaShimmer 1.5s linear infinite;
+    z-index: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.media-skeleton.is-loaded::before {
+    opacity: 0;
+    animation: none;
+}
+
+@keyframes mediaShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* --- 2. Craftwork Title Carry Transition (Featured Projects) --- */
+.tc-section {
+    padding: 100px 0;
+}
+
+.tc-index-header {
+    margin-bottom: 44px;
+}
+
+.tc-index-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 24px;
+}
+
+.tc-brand-label {
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+}
+
+.tc-issue-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.tc-index-heading {
+    font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    max-width: 18ch;
+}
+
+.tc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tc-grid li {
+    min-width: 0;
+    display: flex;
+}
+
+.tc-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #101217;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        box-shadow 0.35s ease,
+        filter 0.25s ease;
+}
+
+.tc-card:hover {
+    border-color: rgba(0, 255, 255, 0.4);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65), 0 0 28px rgba(0, 255, 255, 0.1);
+    filter: brightness(1.04);
+}
+
+.tc-card:active {
+    transform: scale(0.985);
+}
+
+.tc-card:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+.tc-card-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 4.2;
+    overflow: hidden;
+    background: #08090c;
+}
+
+.tc-card-media img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(85%);
+    transition:
+        transform 0.55s cubic-bezier(0.76, 0, 0.24, 1),
+        filter 0.45s ease;
+}
+
+.tc-card:hover .tc-card-media img,
+.tc-card:focus-visible .tc-card-media img {
+    transform: scale(1.04);
+    filter: grayscale(0%);
+}
+
+.tc-card.is-transitioning .tc-card-media img {
+    transform: scale(1.1);
+}
+
+.tc-card-body {
+    flex: 1;
+    min-height: 162px;
+    padding: 22px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    background: #101217;
+}
+
+.tc-card-kicker {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    letter-spacing: 0.03em;
+}
+
+.tc-card-title {
+    display: block;
+    font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    max-width: 15ch;
+}
+
+.tc-card-title.is-hidden-for-flight {
+    opacity: 0;
+}
+
+.tc-card-hint {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color 0.2s ease, transform 0.25s ease;
+}
+
+.tc-card:hover .tc-card-hint {
+    color: var(--accent-color);
+    transform: translateX(3px);
+}
+
+/* Wipe Panel & Flying Carried Title */
+.tc-wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 3100;
+    background: #101217;
+    border-top: 2px solid var(--accent-color);
+    transform: translateY(102%);
+    pointer-events: none;
+    will-change: transform;
+}
+
+.tc-flying-title {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 3200;
+    font-family: var(--font-main);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    transform-origin: top left;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+/* Full-Screen Case Study Article View */
+.tc-article-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: #050608;
+    color: var(--text-primary);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.tc-article-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.tc-article-scroll {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.tc-article-header {
+    background: #101217;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px 0 44px;
+}
+
+.tc-article-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 36px;
+}
+
+.tc-back-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 10px 20px;
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.tc-back-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    transform: translateX(-2px);
+}
+
+.tc-article-kicker {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.tc-article-headline-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.tc-article-title {
+    font-size: clamp(2.5rem, 6.2vw, 5.2rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    max-width: 14ch;
+    margin: 0;
+}
+
+.tc-article-title.is-waiting {
+    opacity: 0;
+}
+
+.tc-article-dek {
+    max-width: 44ch;
+    font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.tc-article-body {
+    padding: 40px 0 80px;
+}
+
+.tc-article-media {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tc-article-img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    display: block;
+    opacity: 0;
+    transform: scale(1.05);
+    transition:
+        opacity 0.55s ease,
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.tc-article-img.is-revealed {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@media (max-width: 900px) {
+    .tc-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .tc-card {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .tc-card-media {
+        width: 38%;
+        flex-shrink: 0;
+        aspect-ratio: auto;
+        min-height: 156px;
+    }
+
+    .tc-card-body {
+        min-height: 156px;
+        padding: 18px 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .tc-article-header {
+        padding: 22px 0 32px;
+    }
+
+    .tc-article-topbar {
+        margin-bottom: 24px;
+    }
+
+    .tc-card-media {
+        width: 36%;
+        min-height: 140px;
+    }
+
+    .tc-card-body {
+        min-height: 140px;
+        padding: 14px 16px;
+    }
+}
+
+/* =========================================
    Accessibility: Reduced Motion Preference
    ========================================= */
 @media (prefers-reduced-motion: reduce) {
@@ -3543,7 +4033,9 @@ a.contact-info-value:hover {
         scroll-behavior: auto !important;
     }
 
-    .marquee-track {
+    .marquee-track,
+    .skeleton::after,
+    .media-skeleton::before {
         animation: none !important;
     }
 

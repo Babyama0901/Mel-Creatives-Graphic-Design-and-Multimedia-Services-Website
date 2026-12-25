@@ -427,13 +427,39 @@
                         wrapper.appendChild(desc);
                     }
 
+                    const skeleton = document.createElement('div');
+                    skeleton.className = 'skeleton-card';
+                    skeleton.setAttribute('aria-hidden', 'true');
+                    skeleton.innerHTML = `
+                        <div class="skeleton-card-head">
+                            <span class="skeleton skeleton-avatar"></span>
+                            <div class="skeleton-card-lines">
+                                <span class="skeleton skeleton-line skeleton-line--full"></span>
+                                <span class="skeleton skeleton-line skeleton-line--short"></span>
+                            </div>
+                        </div>
+                        <span class="skeleton skeleton-block"></span>
+                    `;
+                    wrapper.appendChild(skeleton);
+
                     const img = document.createElement('img');
                     img.src = project.image;
                     img.alt = `${project.title} detailed preview`;
                     img.className = 'overlay-slide';
+                    img.style.display = 'none';
+
+                    const revealSlide = () => {
+                        skeleton.classList.add('is-hidden');
+                        img.style.display = 'block';
+                    };
+                    img.addEventListener('load', revealSlide, { once: true });
+                    img.addEventListener('error', revealSlide, { once: true });
 
                     wrapper.appendChild(img);
                     overlayContainer.appendChild(wrapper);
+                    if (img.complete && img.naturalWidth > 0) {
+                        revealSlide();
+                    }
                 }
             }
 
@@ -738,5 +764,197 @@
                 window.location.href = `mailto:melcreatives39@gmail.com?subject=${subject}&body=${body}`;
             });
         }
+
+        /* ==========================================================================
+           10. Skeleton Media Shimmer Completion
+           ========================================================================== */
+        document.querySelectorAll('.media-skeleton').forEach((box) => {
+            const img = box.querySelector('img');
+            if (!img) return;
+            if (img.complete && img.naturalWidth > 0) {
+                box.classList.add('is-loaded');
+            } else {
+                const done = () => box.classList.add('is-loaded');
+                img.addEventListener('load', done, { once: true });
+                img.addEventListener('error', done, { once: true });
+            }
+        });
+
+        /* ==========================================================================
+           11. Craftwork Title Carry Transition (Featured Projects)
+           ========================================================================== */
+        const tcCards = Array.from(document.querySelectorAll('.tc-card'));
+        const tcWipe = document.getElementById('tc-wipe');
+        const tcFlyingTitle = document.getElementById('tc-flying-title');
+        const tcArticle = document.getElementById('tc-article');
+        const tcArticleScroll = document.getElementById('tc-article-scroll');
+        const tcArticleBack = document.getElementById('tc-article-back');
+        const tcArticleKicker = document.getElementById('tc-article-kicker');
+        const tcArticleTitle = document.getElementById('tc-article-title');
+        const tcArticleDek = document.getElementById('tc-article-dek');
+        const tcArticleSkeleton = document.getElementById('tc-article-skeleton');
+        const tcArticleMedia = document.getElementById('tc-article-media');
+
+        let tcBusy = false;
+        let tcReturnEl = null;
+
+        function populateTcArticle(card) {
+            const title = card.getAttribute('data-title') || 'Project';
+            const kicker = card.getAttribute('data-kicker') || '';
+            const dek = card.getAttribute('data-description') || '';
+            const fullSrc = card.getAttribute('data-full-image') || card.querySelector('img')?.getAttribute('src') || '';
+
+            if (tcArticleKicker) tcArticleKicker.textContent = kicker;
+            if (tcArticleTitle) tcArticleTitle.textContent = title;
+            if (tcArticleDek) tcArticleDek.textContent = dek;
+            if (tcArticleScroll) tcArticleScroll.scrollTop = 0;
+
+            if (tcArticleSkeleton) tcArticleSkeleton.classList.remove('is-hidden');
+            if (tcArticleMedia) {
+                tcArticleMedia.innerHTML = '';
+                const img = document.createElement('img');
+                img.src = fullSrc;
+                img.alt = `${title} — full case study presentation`;
+                img.className = 'tc-article-img';
+                img.decoding = 'async';
+
+                const reveal = () => {
+                    if (tcArticleSkeleton) tcArticleSkeleton.classList.add('is-hidden');
+                    requestAnimationFrame(() => img.classList.add('is-revealed'));
+                };
+                img.addEventListener('load', reveal, { once: true });
+                img.addEventListener('error', reveal, { once: true });
+
+                tcArticleMedia.appendChild(img);
+                if (img.complete && img.naturalWidth > 0) {
+                    reveal();
+                }
+            }
+        }
+
+        function openTitleCarry(card) {
+            if (!tcArticle || tcBusy) return;
+            tcBusy = true;
+            tcReturnEl = card;
+
+            const sourceTitle = card.querySelector('.tc-card-title');
+            populateTcArticle(card);
+
+            if (prefersReducedMotion || !tcWipe || !tcFlyingTitle || !sourceTitle || !tcArticleTitle) {
+                tcArticle.classList.add('is-open');
+                tcArticle.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                tcBusy = false;
+                if (tcArticleBack) setTimeout(() => tcArticleBack.focus(), 30);
+                return;
+            }
+
+            // Capture starting title geometry & font size
+            const startRect = sourceTitle.getBoundingClientRect();
+            const startStyle = window.getComputedStyle(sourceTitle);
+            const startSize = parseFloat(startStyle.fontSize) || 28;
+
+            card.classList.add('is-transitioning');
+            sourceTitle.classList.add('is-hidden-for-flight');
+
+            // Prepare flying title at starting position
+            tcFlyingTitle.textContent = sourceTitle.textContent;
+            tcFlyingTitle.style.transition = 'none';
+            tcFlyingTitle.style.fontSize = `${startSize}px`;
+            tcFlyingTitle.style.maxWidth = startStyle.maxWidth;
+            tcFlyingTitle.style.transform = `translate3d(${startRect.left}px, ${startRect.top}px, 0) scale(1)`;
+            tcFlyingTitle.style.opacity = '1';
+
+            // 1. Sweep wipe panel up to cover viewport
+            tcWipe.style.transition = 'none';
+            tcWipe.style.transform = 'translateY(102%)';
+            void tcWipe.offsetHeight;
+            tcWipe.style.transition = 'transform 0.36s cubic-bezier(0.76, 0, 0.24, 1)';
+            tcWipe.style.transform = 'translateY(0%)';
+
+            setTimeout(() => {
+                // 2. Mount full-screen article underneath wipe & measure destination title
+                tcArticleTitle.classList.add('is-waiting');
+                tcArticle.classList.add('is-open');
+                tcArticle.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+
+                requestAnimationFrame(() => {
+                    const endRect = tcArticleTitle.getBoundingClientRect();
+                    const endSize = parseFloat(window.getComputedStyle(tcArticleTitle).fontSize) || 64;
+                    const scale = endSize / startSize;
+
+                    // 3. Fly title to destination while wipe leaves off the top
+                    tcFlyingTitle.style.transition = 'transform 0.62s cubic-bezier(0.22, 1, 0.36, 1)';
+                    tcFlyingTitle.style.transform = `translate3d(${endRect.left}px, ${endRect.top}px, 0) scale(${scale.toFixed(4)})`;
+
+                    tcWipe.style.transition = 'transform 0.56s cubic-bezier(0.76, 0, 0.24, 1)';
+                    tcWipe.style.transform = 'translateY(-102%)';
+
+                    setTimeout(() => {
+                        tcArticleTitle.classList.remove('is-waiting');
+                        tcFlyingTitle.style.opacity = '0';
+                        card.classList.remove('is-transitioning');
+                        sourceTitle.classList.remove('is-hidden-for-flight');
+                        tcBusy = false;
+                        if (tcArticleBack) tcArticleBack.focus();
+                    }, 640);
+                });
+            }, 340);
+        }
+
+        function closeTitleCarry() {
+            if (!tcArticle || !tcArticle.classList.contains('is-open') || tcBusy) return;
+            tcBusy = true;
+
+            if (prefersReducedMotion || !tcWipe) {
+                tcArticle.classList.remove('is-open');
+                tcArticle.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                tcBusy = false;
+                if (tcReturnEl && typeof tcReturnEl.focus === 'function') tcReturnEl.focus();
+                return;
+            }
+
+            tcWipe.style.transition = 'none';
+            tcWipe.style.transform = 'translateY(-102%)';
+            void tcWipe.offsetHeight;
+            tcWipe.style.transition = 'transform 0.32s cubic-bezier(0.76, 0, 0.24, 1)';
+            tcWipe.style.transform = 'translateY(0%)';
+
+            setTimeout(() => {
+                tcArticle.classList.remove('is-open');
+                tcArticle.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+
+                tcWipe.style.transition = 'transform 0.42s cubic-bezier(0.76, 0, 0.24, 1)';
+                tcWipe.style.transform = 'translateY(102%)';
+
+                setTimeout(() => {
+                    tcBusy = false;
+                    if (tcReturnEl && typeof tcReturnEl.focus === 'function') tcReturnEl.focus();
+                }, 430);
+            }, 310);
+        }
+
+        tcCards.forEach((card) => {
+            card.addEventListener('click', () => openTitleCarry(card));
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openTitleCarry(card);
+                }
+            });
+        });
+
+        if (tcArticleBack) {
+            tcArticleBack.addEventListener('click', closeTitleCarry);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && tcArticle && tcArticle.classList.contains('is-open')) {
+                closeTitleCarry();
+            }
+        });
     });
 })();
