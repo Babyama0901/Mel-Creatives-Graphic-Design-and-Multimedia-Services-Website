@@ -153,8 +153,8 @@ ul {
 }
 
 .floating-brand-mark {
-    width: 24px;
-    height: 22px;
+    width: 28px;
+    height: 26px;
     object-fit: contain;
     display: block;
     transition: transform 0.25s ease;
@@ -3389,13 +3389,14 @@ a.contact-info-value:hover {
 
 .footer-03-logo {
     display: inline-block;
-    margin-bottom: 16px;
+    margin: -18px 0 8px -10px;
 }
 
 .footer-03-logo img {
-    height: 44px;
+    height: 92px;
     width: auto;
     object-fit: contain;
+    display: block;
 }
 
 .footer-03-tagline {
