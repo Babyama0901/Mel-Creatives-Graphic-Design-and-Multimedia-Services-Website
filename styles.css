@@ -3708,6 +3708,29 @@ a.contact-info-value:hover {
     padding: 0;
 }
 
+/* Balanced 5-card grid (3 + 2 wide editorial row, zero orphan gap) */
+.tc-grid--five {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.tc-grid--five > li {
+    grid-column: span 2;
+}
+
+.tc-grid--five > li:nth-child(4),
+.tc-grid--five > li:nth-child(5) {
+    grid-column: span 3;
+}
+
+.tc-grid--five > li:nth-child(4) .tc-card-media,
+.tc-grid--five > li:nth-child(5) .tc-card-media {
+    aspect-ratio: 16 / 10;
+}
+
+.tc-card-media--top img {
+    object-position: top center;
+}
+
 .tc-grid li {
     min-width: 0;
     display: flex;
@@ -3977,9 +4000,21 @@ a.contact-info-value:hover {
 }
 
 @media (max-width: 900px) {
-    .tc-grid {
+    .tc-grid,
+    .tc-grid--five {
         grid-template-columns: 1fr;
         gap: 16px;
+    }
+
+    .tc-grid--five > li,
+    .tc-grid--five > li:nth-child(4),
+    .tc-grid--five > li:nth-child(5) {
+        grid-column: span 1;
+    }
+
+    .tc-grid--five > li:nth-child(4) .tc-card-media,
+    .tc-grid--five > li:nth-child(5) .tc-card-media {
+        aspect-ratio: auto;
     }
 
     .tc-card {

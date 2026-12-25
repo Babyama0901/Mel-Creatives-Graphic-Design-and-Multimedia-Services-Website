@@ -300,114 +300,134 @@
         </section>
         <div class="section-divider" aria-hidden="true"></div>
 
-        <!-- 4. Recent Projects (HoverExpand Horizontal Gallery) -->
-        <section id="recent-projects" class="recent-projects">
+        <!-- 4. Recent Projects (Craftwork Title Carry Transition) -->
+        <section id="recent-projects" class="recent-projects tc-section">
             <div class="container">
-                <div class="recent-projects-header fade-in">
-                    <h2>Recent Projects</h2>
-                    <p class="recent-projects-subtitle">Hover or tap a panel to expand — click to view the full project.</p>
+                <div class="tc-index-header fade-in">
+                    <div class="tc-index-bar">
+                        <span class="tc-brand-label">Mel Creatives</span>
+                        <span class="tc-issue-label">Archive &amp; Explorations · 2024–2025</span>
+                    </div>
+                    <h2 class="tc-index-heading">Recent Projects</h2>
                 </div>
 
-                <div class="hover-expand fade-up" data-orientation="horizontal" aria-label="Recent Projects interactive gallery">
-                    <article class="project-card hover-expand-item is-active" data-title="Artlink App" data-category="Branding" data-year="2025" data-description="Brand logo manual, visual identity system, and real-world product mockups." tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="true" aria-label="View project details for Artlink App">
-                        <img src="Projects/artlink-app-thumb.jpg"
-                            class="hover-expand-img" alt="Artlink App brand identity and mobile UI concept" width="800" height="600" loading="lazy" decoding="async">
-                        <div class="hover-expand-scrim" aria-hidden="true"></div>
-                        <div class="hover-expand-collapsed-label" aria-hidden="true">Artlink App</div>
-                        <div class="hover-expand-caption">
-                            <div class="hover-expand-meta">
-                                <span class="project-category">Branding</span>
-                                <span class="project-sep"> · </span>
-                                <span class="project-date">2025</span>
-                            </div>
-                            <h3 class="hover-expand-title project-title">Artlink App</h3>
-                            <p class="hover-expand-desc">Brand logo manual, visual identity system, and product mockups.</p>
-                            <span class="hover-expand-cta" aria-hidden="true">View Project ↗</span>
-                        </div>
-                    </article>
+                <ul class="tc-grid tc-grid--five" aria-label="Recent Projects Case Studies">
+                    <li>
+                        <article class="tc-card spotlight-card fade-up"
+                            data-spotlight
+                            data-story-id="artlink-app"
+                            data-title="Artlink App"
+                            data-kicker="Brand Identity · 2025"
+                            data-category="Branding"
+                            data-year="2025"
+                            data-description="Complete brand logo manual, visual identity rules, color palette, typography guidelines, and real-world product mockups for the Artlink creative platform."
+                            data-full-image="Projects/artlink-app.jpg"
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study for Artlink App">
+                            <span class="tc-card-media media-skeleton">
+                                <img src="Projects/artlink-app-thumb.jpg"
+                                    alt="Artlink App brand identity and mobile UI concept" width="800" height="600" loading="lazy" decoding="async">
+                            </span>
+                            <span class="tc-card-body">
+                                <span class="tc-card-kicker">Brand Identity · 2025</span>
+                                <span class="tc-card-title">Artlink App</span>
+                                <span class="tc-card-hint" aria-hidden="true">Read case study ↗</span>
+                            </span>
+                        </article>
+                    </li>
 
-                    <article class="project-card hover-expand-item" data-title="T-shirt Design" data-category="Apparel Design" data-year="2025" data-description="Custom sublimation jerseys, streetwear tees, and hoodie graphics." tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="View project details for T-shirt Design">
-                        <img src="Projects/tshirt-designs.jpg"
-                            class="hover-expand-img hover-expand-img--top" alt="Custom screen-printed apparel typography and graphics collection" width="800" height="600" loading="lazy" decoding="async">
-                        <div class="hover-expand-scrim" aria-hidden="true"></div>
-                        <div class="hover-expand-collapsed-label" aria-hidden="true">T-shirt Design</div>
-                        <div class="hover-expand-caption">
-                            <div class="hover-expand-meta">
-                                <span class="project-category">Apparel Design</span>
-                                <span class="project-sep"> · </span>
-                                <span class="project-date">2025</span>
-                            </div>
-                            <h3 class="hover-expand-title project-title">T-shirt Design</h3>
-                            <p class="hover-expand-desc">Custom sublimation jerseys, streetwear tees, and hoodie graphics.</p>
-                            <span class="hover-expand-cta" aria-hidden="true">View Project ↗</span>
-                        </div>
-                    </article>
+                    <li>
+                        <article class="tc-card spotlight-card fade-up delay-1"
+                            data-spotlight
+                            data-story-id="tshirt-design"
+                            data-title="T-shirt Design"
+                            data-kicker="Apparel Design · 2025"
+                            data-category="Apparel Design"
+                            data-year="2025"
+                            data-description="Custom sublimation jerseys, direct-to-film streetwear tees, and hoodie graphics created for BSEMC college merch, Batch Ryzen, and Relentless Pantheras."
+                            data-full-image="Projects/tshirt-designs.jpg"
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study for T-shirt Design">
+                            <span class="tc-card-media tc-card-media--top media-skeleton">
+                                <img src="Projects/tshirt-designs.jpg"
+                                    alt="Custom screen-printed apparel typography and graphics collection" width="800" height="600" loading="lazy" decoding="async">
+                            </span>
+                            <span class="tc-card-body">
+                                <span class="tc-card-kicker">Apparel Design · 2025</span>
+                                <span class="tc-card-title">T-shirt Design</span>
+                                <span class="tc-card-hint" aria-hidden="true">Read case study ↗</span>
+                            </span>
+                        </article>
+                    </li>
 
-                    <article class="project-card hover-expand-item" data-title="Mel Creatives" data-category="Brand Identity" data-year="2025" data-description="Personal brand guidelines, geometric mark, typography, and stationery." tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="View project details for Mel Creatives">
-                        <img src="Projects/mel-creatives-thumb.jpg"
-                            class="hover-expand-img" alt="Mel Creatives personal branding and visual identity system" width="800" height="600" loading="lazy" decoding="async">
-                        <div class="hover-expand-scrim" aria-hidden="true"></div>
-                        <div class="hover-expand-collapsed-label" aria-hidden="true">Mel Creatives</div>
-                        <div class="hover-expand-caption">
-                            <div class="hover-expand-meta">
-                                <span class="project-category">Brand Identity</span>
-                                <span class="project-sep"> · </span>
-                                <span class="project-date">2025</span>
-                            </div>
-                            <h3 class="hover-expand-title project-title">Mel Creatives</h3>
-                            <p class="hover-expand-desc">Personal brand guidelines, geometric mark, typography, and stationery.</p>
-                            <span class="hover-expand-cta" aria-hidden="true">View Project ↗</span>
-                        </div>
-                    </article>
+                    <li>
+                        <article class="tc-card spotlight-card fade-up delay-2"
+                            data-spotlight
+                            data-story-id="mel-creatives"
+                            data-title="Mel Creatives"
+                            data-kicker="Brand Identity · 2025"
+                            data-category="Brand Identity"
+                            data-year="2025"
+                            data-description="Personal brand guidelines featuring the Bézier-handle + M + Pen Tool geometric mark, Trap and Helvetica typography system, Aqua-Cyan color rules, patterns, and stationery."
+                            data-full-image="Projects/mel-creatives.jpg"
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study for Mel Creatives">
+                            <span class="tc-card-media media-skeleton">
+                                <img src="Projects/mel-creatives-thumb.jpg"
+                                    alt="Mel Creatives personal branding and visual identity system" width="800" height="600" loading="lazy" decoding="async">
+                            </span>
+                            <span class="tc-card-body">
+                                <span class="tc-card-kicker">Brand Identity · 2025</span>
+                                <span class="tc-card-title">Mel Creatives</span>
+                                <span class="tc-card-hint" aria-hidden="true">Read case study ↗</span>
+                            </span>
+                        </article>
+                    </li>
 
-                    <article class="project-card hover-expand-item" data-title="Editorial Spread" data-category="Editorial Design" data-year="2025" data-description="Hardcover yearbook cover art and multi-column publication layouts." tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="View project details for Editorial Spread">
-                        <!-- TODO(owner): confirm publication year/date for Editorial Spread -->
-                        <img src="Projects/editorial-spread.jpg"
-                            class="hover-expand-img hover-expand-img--top" alt="Yearbook editorial typography and multi-column publication layout" width="800" height="600" loading="lazy" decoding="async">
-                        <div class="hover-expand-scrim" aria-hidden="true"></div>
-                        <div class="hover-expand-collapsed-label" aria-hidden="true">Editorial Spread</div>
-                        <div class="hover-expand-caption">
-                            <div class="hover-expand-meta">
-                                <span class="project-category">Editorial Design</span>
-                                <span class="project-sep"> · </span>
-                                <span class="project-date">2025</span>
-                            </div>
-                            <h3 class="hover-expand-title project-title">Editorial Spread</h3>
-                            <p class="hover-expand-desc">Hardcover yearbook cover art and multi-column publication layouts.</p>
-                            <span class="hover-expand-cta" aria-hidden="true">View Project ↗</span>
-                        </div>
-                    </article>
+                    <li>
+                        <article class="tc-card spotlight-card fade-up delay-3"
+                            data-spotlight
+                            data-story-id="editorial-spread"
+                            data-title="Editorial Spread"
+                            data-kicker="Editorial Design · 2025"
+                            data-category="Editorial Design"
+                            data-year="2025"
+                            data-description="Hardcover publication cover design and structured multi-column yearbook editorial spreads crafted for Iloilo National High School (Batch 1977)."
+                            data-full-image="Projects/editorial-spread.jpg"
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study for Editorial Spread">
+                            <!-- TODO(owner): confirm publication year/date for Editorial Spread -->
+                            <span class="tc-card-media tc-card-media--top media-skeleton">
+                                <img src="Projects/editorial-spread.jpg"
+                                    alt="Yearbook editorial typography and multi-column publication layout" width="800" height="600" loading="lazy" decoding="async">
+                            </span>
+                            <span class="tc-card-body">
+                                <span class="tc-card-kicker">Editorial Design · 2025</span>
+                                <span class="tc-card-title">Editorial Spread</span>
+                                <span class="tc-card-hint" aria-hidden="true">Read case study ↗</span>
+                            </span>
+                        </article>
+                    </li>
 
-                    <article class="project-card hover-expand-item" data-title="Logo Redesign" data-category="Branding" data-year="2024" data-description="Vector logos and mascot emblems built for organizations and teams." tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="View project details for Logo Redesign">
-                        <img src="Projects/logo-design.jpg"
-                            class="hover-expand-img hover-expand-img--top" alt="Modern geometric logo redesign and vector symbol construction" width="800" height="600" loading="lazy" decoding="async">
-                        <div class="hover-expand-scrim" aria-hidden="true"></div>
-                        <div class="hover-expand-collapsed-label" aria-hidden="true">Logo Redesign</div>
-                        <div class="hover-expand-caption">
-                            <div class="hover-expand-meta">
-                                <span class="project-category">Branding</span>
-                                <span class="project-sep"> · </span>
-                                <span class="project-date">2024</span>
-                            </div>
-                            <h3 class="hover-expand-title project-title">Logo Redesign</h3>
-                            <p class="hover-expand-desc">Vector logos and mascot emblems built for organizations and teams.</p>
-                            <span class="hover-expand-cta" aria-hidden="true">View Project ↗</span>
-                        </div>
-                    </article>
-
-                    <!-- Scaffold cards requiring owner cover assets: hidden with data-placeholder="true" per B1 -->
-                    <!-- TODO(owner): Add real project cover image to replace placeholder -->
-                    <article class="project-card hover-expand-item" data-title="Websites" data-category="Web Development" data-year="2025" data-placeholder="true" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View interactive website projects">
-                        <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?fm=jpg&q=60&w=800"
-                            class="hover-expand-img" alt="Curated interactive web design and digital portfolio projects" width="800" height="600" loading="lazy" decoding="async">
-                    </article>
-
-                    <!-- TODO(owner): Add real project cover image to replace placeholder -->
-                    <article class="project-card hover-expand-item" data-title="UI/UX Designs" data-category="UI/UX Design" data-year="2025" data-placeholder="true" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Figma UI/UX projects">
-                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?fm=jpg&q=60&w=800"
-                            class="hover-expand-img" alt="Figma UI/UX design prototypes and application interfaces" width="800" height="600" loading="lazy" decoding="async">
-                    </article>
-                </div>
+                    <li>
+                        <article class="tc-card spotlight-card fade-up delay-4"
+                            data-spotlight
+                            data-story-id="logo-redesign"
+                            data-title="Logo Redesign"
+                            data-kicker="Brand Identity · 2024"
+                            data-category="Branding"
+                            data-year="2024"
+                            data-description="Curated vector logos, geometric brand marks, and mascot emblems designed for school organizations, streetwear labels, and competitive teams."
+                            data-full-image="Projects/logo-design.jpg"
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study for Logo Redesign">
+                            <span class="tc-card-media tc-card-media--top media-skeleton">
+                                <img src="Projects/logo-design.jpg"
+                                    alt="Modern geometric logo redesign and vector symbol construction" width="800" height="600" loading="lazy" decoding="async">
+                            </span>
+                            <span class="tc-card-body">
+                                <span class="tc-card-kicker">Brand Identity · 2024</span>
+                                <span class="tc-card-title">Logo Redesign</span>
+                                <span class="tc-card-hint" aria-hidden="true">Read case study ↗</span>
+                            </span>
+                        </article>
+                    </li>
+                </ul>
             </div>
         </section>
         <div class="section-divider" aria-hidden="true"></div>
