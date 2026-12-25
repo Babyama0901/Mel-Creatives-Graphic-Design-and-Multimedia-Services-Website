@@ -546,9 +546,8 @@
         const railThumb = document.getElementById('rail-progress-thumb');
         const railSections = [
             { id: 'hero', label: 'Overview' },
-            { id: 'projects', label: 'Featured' },
+            { id: 'projects', label: 'Projects' },
             { id: 'about', label: 'About Mel' },
-            { id: 'recent-projects', label: 'Projects' },
             { id: 'contact', label: 'Contact' }
         ].filter((s) => document.getElementById(s.id));
 
@@ -779,7 +778,41 @@
         });
 
         /* ==========================================================================
-           11. Craftwork Title Carry Transition (Featured Projects)
+           11. Animated Bento Grid Filters
+           ========================================================================== */
+        const bentoGrid = document.getElementById('projects-bento-grid');
+        const bentoFilterBtns = Array.from(document.querySelectorAll('.bento-filter-btn'));
+        const bentoSlots = Array.from(document.querySelectorAll('.bento-slot'));
+
+        if (bentoGrid && bentoFilterBtns.length && bentoSlots.length) {
+            bentoFilterBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter') || 'all';
+
+                    bentoFilterBtns.forEach((b) => {
+                        const active = b === btn;
+                        b.classList.toggle('is-active', active);
+                        b.setAttribute('aria-selected', String(active));
+                    });
+
+                    bentoGrid.classList.toggle('is-filtered', filter !== 'all');
+
+                    bentoSlots.forEach((slot) => {
+                        const group = slot.getAttribute('data-bento-group');
+                        const show = filter === 'all' || group === filter;
+                        slot.classList.toggle('is-hidden', !show);
+                        if (show) {
+                            slot.classList.remove('is-pop-in');
+                            void slot.offsetWidth;
+                            slot.classList.add('is-pop-in');
+                        }
+                    });
+                });
+            });
+        }
+
+        /* ==========================================================================
+           12. Craftwork Title Carry + Paginated Whole-Image Viewer + Fullscreen Zoom
            ========================================================================== */
         const tcCards = Array.from(document.querySelectorAll('.tc-card'));
         const tcWipe = document.getElementById('tc-wipe');
@@ -792,9 +825,25 @@
         const tcArticleDek = document.getElementById('tc-article-dek');
         const tcArticleSkeleton = document.getElementById('tc-article-skeleton');
         const tcArticleMedia = document.getElementById('tc-article-media');
+        const tcStagePrev = document.getElementById('tc-stage-prev');
+        const tcStageNext = document.getElementById('tc-stage-next');
+        const tcStageCounter = document.getElementById('tc-stage-counter');
+        const tcPagination = document.getElementById('tc-pagination');
+        const tcZoomBtn = document.getElementById('tc-zoom-btn');
+        const tcZoomOverlay = document.getElementById('tc-zoom-overlay');
+        const tcZoomClose = document.getElementById('tc-zoom-close');
+        const tcZoomImg = document.getElementById('tc-zoom-img');
+        const tcZoomPrev = document.getElementById('tc-zoom-prev');
+        const tcZoomNext = document.getElementById('tc-zoom-next');
+        const tcZoomCaption = document.getElementById('tc-zoom-caption');
 
         let tcBusy = false;
         let tcReturnEl = null;
+        let tcCurrentSlides = [];
+        let tcCurrentPage = 1;
+        let tcCurrentTitle = '';
+        let tcCurrentBaseKicker = '';
+        let tcRenderToken = 0;
 
         function buildSlideRange(folder, count) {
             return Array.from({ length: count }, (_, i) => {
@@ -812,85 +861,202 @@
             'editorial-spread': buildSlideRange('editorial-spread', 3)
         };
 
-        function populateTcArticle(card) {
-            const storyId = card.getAttribute('data-story-id') || '';
-            const title = card.getAttribute('data-title') || 'Project';
-            const kicker = card.getAttribute('data-kicker') || '';
-            const dek = card.getAttribute('data-description') || '';
-            const fullSrc = card.getAttribute('data-full-image') || card.querySelector('img')?.getAttribute('src') || '';
-            const slides = tcGalleryMap[storyId] || (fullSrc ? [fullSrc] : []);
+        /**
+         * Generates compact page tokens for the Pagination component
+         * e.g. [1, 2, 3, 'ellipsis', 34, 35] or [1, 'ellipsis', 4, 5, 6, 'ellipsis', 35]
+         */
+        function getPaginationItems(page, totalPages) {
+            if (totalPages <= 7) {
+                return Array.from({ length: totalPages }, (_, i) => i + 1);
+            }
+            if (page <= 3) {
+                return [1, 2, 3, 4, 'ellipsis', totalPages - 1, totalPages];
+            }
+            if (page >= totalPages - 2) {
+                return [1, 2, 'ellipsis', totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
+            }
+            return [1, 'ellipsis', page - 1, page, page + 1, 'ellipsis', totalPages];
+        }
+
+        function prefetchSlide(index) {
+            if (index >= 0 && index < tcCurrentSlides.length) {
+                const pre = new Image();
+                pre.src = tcCurrentSlides[index];
+            }
+        }
+
+        function renderPagination(page, totalPages) {
+            if (!tcPagination) return;
+            tcPagination.innerHTML = '';
+
+            if (totalPages <= 1) {
+                tcPagination.style.display = 'none';
+                return;
+            }
+            tcPagination.style.display = 'flex';
+
+            // Previous button
+            const prevBtn = document.createElement('button');
+            prevBtn.type = 'button';
+            prevBtn.className = 'u-pagination-nav';
+            prevBtn.disabled = page <= 1;
+            prevBtn.setAttribute('aria-label', 'Previous page');
+            prevBtn.innerHTML = '<span aria-hidden="true">←</span><span class="u-nav-label">Previous</span>';
+            prevBtn.addEventListener('click', () => setTcPage(page - 1));
+            tcPagination.appendChild(prevBtn);
+
+            // Desktop page list
+            const list = document.createElement('div');
+            list.className = 'u-pagination-pages';
+            const items = getPaginationItems(page, totalPages);
+            items.forEach((item) => {
+                if (item === 'ellipsis') {
+                    const dots = document.createElement('span');
+                    dots.className = 'u-pagination-ellipsis';
+                    dots.setAttribute('aria-hidden', 'true');
+                    dots.textContent = '…';
+                    list.appendChild(dots);
+                } else {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'u-page-btn' + (item === page ? ' is-active' : '');
+                    btn.textContent = String(item);
+                    btn.setAttribute('aria-label', `Page ${item}`);
+                    if (item === page) btn.setAttribute('aria-current', 'page');
+                    btn.addEventListener('click', () => setTcPage(item));
+                    list.appendChild(btn);
+                }
+            });
+            tcPagination.appendChild(list);
+
+            // Compact mobile readout
+            const mobileStatus = document.createElement('span');
+            mobileStatus.className = 'u-pagination-mobile';
+            mobileStatus.textContent = `Page ${page} of ${totalPages}`;
+            tcPagination.appendChild(mobileStatus);
+
+            // Next button
+            const nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.className = 'u-pagination-nav';
+            nextBtn.disabled = page >= totalPages;
+            nextBtn.setAttribute('aria-label', 'Next page');
+            nextBtn.innerHTML = '<span class="u-nav-label">Next</span><span aria-hidden="true">→</span>';
+            nextBtn.addEventListener('click', () => setTcPage(page + 1));
+            tcPagination.appendChild(nextBtn);
+        }
+
+        function setTcPage(nextPage) {
+            const total = tcCurrentSlides.length;
+            if (!total) return;
+            const clamped = Math.min(total, Math.max(1, nextPage));
+            tcCurrentPage = clamped;
+
+            const src = tcCurrentSlides[clamped - 1];
+            const padCur = String(clamped).padStart(2, '0');
+            const padTot = String(total).padStart(2, '0');
 
             if (tcArticleKicker) {
-                tcArticleKicker.textContent = slides.length > 1
-                    ? `${kicker} · ${slides.length} Visuals`
-                    : kicker;
+                tcArticleKicker.textContent = total > 1
+                    ? `${tcCurrentBaseKicker} · Image ${clamped} of ${total}`
+                    : tcCurrentBaseKicker;
             }
-            if (tcArticleTitle) tcArticleTitle.textContent = title;
+            if (tcStageCounter) {
+                tcStageCounter.textContent = `${padCur} / ${padTot}`;
+            }
+
+            if (tcStagePrev) tcStagePrev.disabled = clamped <= 1;
+            if (tcStageNext) tcStageNext.disabled = clamped >= total;
+            if (tcZoomPrev) tcZoomPrev.disabled = clamped <= 1;
+            if (tcZoomNext) tcZoomNext.disabled = clamped >= total;
+
+            renderPagination(clamped, total);
+
+            // Render active full image into stage
+            if (tcArticleMedia) {
+                const token = ++tcRenderToken;
+                tcArticleMedia.classList.remove('is-loaded');
+                tcArticleMedia.innerHTML = '';
+
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = `${tcCurrentTitle} — visual ${clamped} of ${total}`;
+                img.className = 'tc-stage-img';
+                img.decoding = 'async';
+                img.title = 'Click to view full size';
+                img.addEventListener('click', openZoomOverlay);
+
+                const reveal = () => {
+                    if (token !== tcRenderToken) return;
+                    tcArticleMedia.classList.add('is-loaded');
+                    if (tcArticleSkeleton) tcArticleSkeleton.classList.add('is-hidden');
+                    requestAnimationFrame(() => img.classList.add('is-revealed'));
+                };
+                img.addEventListener('load', reveal, { once: true });
+                img.addEventListener('error', reveal, { once: true });
+
+                tcArticleMedia.appendChild(img);
+                if (img.complete && img.naturalWidth > 0) {
+                    reveal();
+                }
+            }
+
+            // Sync zoom overlay if currently open
+            if (tcZoomOverlay && tcZoomOverlay.classList.contains('is-open')) {
+                if (tcZoomImg) {
+                    tcZoomImg.src = src;
+                    tcZoomImg.alt = `${tcCurrentTitle} — full size visual ${clamped} of ${total}`;
+                }
+                if (tcZoomCaption) {
+                    tcZoomCaption.textContent = `${tcCurrentTitle} · ${padCur} / ${padTot}`;
+                }
+            }
+
+            // Prefetch adjacent slides for instant pagination
+            prefetchSlide(clamped);
+            prefetchSlide(clamped - 2);
+        }
+
+        function openZoomOverlay() {
+            if (!tcZoomOverlay || !tcCurrentSlides.length) return;
+            const src = tcCurrentSlides[tcCurrentPage - 1];
+            const padCur = String(tcCurrentPage).padStart(2, '0');
+            const padTot = String(tcCurrentSlides.length).padStart(2, '0');
+            if (tcZoomImg) {
+                tcZoomImg.src = src;
+                tcZoomImg.alt = `${tcCurrentTitle} — full size visual ${tcCurrentPage} of ${tcCurrentSlides.length}`;
+            }
+            if (tcZoomCaption) {
+                tcZoomCaption.textContent = `${tcCurrentTitle} · ${padCur} / ${padTot}`;
+            }
+            if (tcZoomPrev) tcZoomPrev.disabled = tcCurrentPage <= 1;
+            if (tcZoomNext) tcZoomNext.disabled = tcCurrentPage >= tcCurrentSlides.length;
+            tcZoomOverlay.classList.add('is-open');
+            tcZoomOverlay.setAttribute('aria-hidden', 'false');
+            if (tcZoomClose) tcZoomClose.focus();
+        }
+
+        function closeZoomOverlay() {
+            if (!tcZoomOverlay) return;
+            tcZoomOverlay.classList.remove('is-open');
+            tcZoomOverlay.setAttribute('aria-hidden', 'true');
+            if (tcZoomBtn) tcZoomBtn.focus();
+        }
+
+        function populateTcArticle(card) {
+            const storyId = card.getAttribute('data-story-id') || '';
+            tcCurrentTitle = card.getAttribute('data-title') || 'Project';
+            tcCurrentBaseKicker = card.getAttribute('data-kicker') || '';
+            const dek = card.getAttribute('data-description') || '';
+            const fullSrc = card.getAttribute('data-full-image') || card.querySelector('img')?.getAttribute('src') || '';
+            tcCurrentSlides = tcGalleryMap[storyId] || (fullSrc ? [fullSrc] : []);
+
+            if (tcArticleTitle) tcArticleTitle.textContent = tcCurrentTitle;
             if (tcArticleDek) tcArticleDek.textContent = dek;
             if (tcArticleScroll) tcArticleScroll.scrollTop = 0;
 
             if (tcArticleSkeleton) tcArticleSkeleton.classList.remove('is-hidden');
-            if (tcArticleMedia) {
-                tcArticleMedia.innerHTML = '';
-                let skeletonHidden = false;
-                const hideTopSkeleton = () => {
-                    if (skeletonHidden) return;
-                    skeletonHidden = true;
-                    if (tcArticleSkeleton) tcArticleSkeleton.classList.add('is-hidden');
-                };
-
-                slides.forEach((src, index) => {
-                    const figure = document.createElement('figure');
-                    figure.className = 'tc-gallery-item media-skeleton';
-
-                    const img = document.createElement('img');
-                    img.src = src;
-                    img.alt = slides.length > 1
-                        ? `${title} — slide ${index + 1} of ${slides.length}`
-                        : `${title} — full case study presentation`;
-                    img.className = 'tc-article-img';
-                    img.decoding = 'async';
-                    img.loading = index < 2 ? 'eager' : 'lazy';
-
-                    const reveal = () => {
-                        figure.classList.add('is-loaded');
-                        if (index === 0) hideTopSkeleton();
-                        requestAnimationFrame(() => img.classList.add('is-revealed'));
-                    };
-                    img.addEventListener('load', reveal, { once: true });
-                    img.addEventListener('error', reveal, { once: true });
-
-                    figure.appendChild(img);
-
-                    if (slides.length > 1) {
-                        const counter = document.createElement('figcaption');
-                        counter.className = 'tc-gallery-counter';
-                        counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-                        figure.appendChild(counter);
-                    }
-
-                    tcArticleMedia.appendChild(figure);
-                    if (img.complete && img.naturalWidth > 0) {
-                        reveal();
-                    }
-                });
-
-                if (slides.length > 1) {
-                    const endBar = document.createElement('div');
-                    endBar.className = 'tc-article-end';
-                    const backBtn = document.createElement('button');
-                    backBtn.type = 'button';
-                    backBtn.className = 'tc-back-btn';
-                    backBtn.textContent = '← Back to all projects';
-                    backBtn.addEventListener('click', closeTitleCarry);
-                    endBar.appendChild(backBtn);
-                    tcArticleMedia.appendChild(endBar);
-                }
-
-                if (slides.length === 0) {
-                    hideTopSkeleton();
-                }
-            }
+            setTcPage(1);
         }
 
         function openTitleCarry(card) {
@@ -1012,9 +1178,36 @@
             tcArticleBack.addEventListener('click', closeTitleCarry);
         }
 
+        if (tcStagePrev) tcStagePrev.addEventListener('click', () => setTcPage(tcCurrentPage - 1));
+        if (tcStageNext) tcStageNext.addEventListener('click', () => setTcPage(tcCurrentPage + 1));
+        if (tcZoomBtn) tcZoomBtn.addEventListener('click', openZoomOverlay);
+        if (tcZoomClose) tcZoomClose.addEventListener('click', closeZoomOverlay);
+        if (tcZoomPrev) tcZoomPrev.addEventListener('click', () => setTcPage(tcCurrentPage - 1));
+        if (tcZoomNext) tcZoomNext.addEventListener('click', () => setTcPage(tcCurrentPage + 1));
+        if (tcZoomOverlay) {
+            tcZoomOverlay.addEventListener('click', (e) => {
+                if (e.target === tcZoomOverlay) closeZoomOverlay();
+            });
+        }
+
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && tcArticle && tcArticle.classList.contains('is-open')) {
-                closeTitleCarry();
+            const zoomOpen = tcZoomOverlay && tcZoomOverlay.classList.contains('is-open');
+            const articleOpen = tcArticle && tcArticle.classList.contains('is-open');
+            if (!articleOpen) return;
+
+            if (e.key === 'Escape') {
+                if (zoomOpen) closeZoomOverlay();
+                else closeTitleCarry();
+            } else if (e.key === 'ArrowRight') {
+                if (tcCurrentPage < tcCurrentSlides.length) {
+                    e.preventDefault();
+                    setTcPage(tcCurrentPage + 1);
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (tcCurrentPage > 1) {
+                    e.preventDefault();
+                    setTcPage(tcCurrentPage - 1);
+                }
             }
         });
     });

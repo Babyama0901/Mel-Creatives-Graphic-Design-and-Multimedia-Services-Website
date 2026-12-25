@@ -81,14 +81,13 @@
             <div class="floating-navbar-list" role="tablist" aria-label="Page sections">
                 <span class="floating-navbar-indicator" id="floating-nav-indicator" aria-hidden="true"></span>
                 <a href="#hero" class="floating-navbar-item is-active" data-nav-section="hero" aria-current="page">Home</a>
-                <a href="#projects" class="floating-navbar-item" data-nav-section="projects">Work</a>
+                <a href="#projects" class="floating-navbar-item" data-nav-section="projects">Projects</a>
                 <a href="#about" class="floating-navbar-item" data-nav-section="about">About</a>
-                <a href="#recent-projects" class="floating-navbar-item" data-nav-section="recent-projects">Projects</a>
                 <a href="#contact" class="floating-navbar-item" data-nav-section="contact">Contact</a>
             </div>
 
             <div class="floating-navbar-actions">
-                <a href="#recent-projects" class="floating-navbar-cta">View Portfolio</a>
+                <a href="#projects" class="floating-navbar-cta">View Portfolio</a>
             </div>
         </nav>
     </header>
@@ -113,7 +112,7 @@
                 <p class="fade-in delay-1">Premium graphic design and multimedia solutions for forward-thinking brands.
                 </p>
                 <div class="hero-btns fade-in delay-2">
-                    <a href="#recent-projects" class="btn btn-primary">View Portfolio</a>
+                    <a href="#projects" class="btn btn-primary">View Portfolio</a>
                     <a href="#contact" class="btn btn-outline">Contact Me</a>
                 </div>
             </div>
@@ -141,16 +140,26 @@
         </section>
         <div class="section-divider" aria-hidden="true"></div>
 
-        <!-- 2. Featured Projects (Craftwork Title Carry Transition) -->
-        <section id="projects" class="work tc-section">
+        <!-- 2. Animated Bento Grid (All Projects + Title Carry & Paginated Viewer) -->
+        <section id="projects" class="work tc-section bento-section">
             <div class="container">
-                <div class="tc-index-header fade-in">
-                    <h2 class="tc-index-heading">Featured Projects</h2>
+                <div class="bento-header fade-in">
+                    <div class="bento-header-text">
+                        <h2 class="tc-index-heading">Projects</h2>
+                        <p class="bento-subtitle">Click any project to inspect every full-resolution visual page by page.</p>
+                    </div>
+                    <div class="bento-filters" role="tablist" aria-label="Filter projects by discipline">
+                        <button type="button" class="bento-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count">6</span></button>
+                        <button type="button" class="bento-filter-btn" data-filter="esports" role="tab" aria-selected="false">Esports</button>
+                        <button type="button" class="bento-filter-btn" data-filter="branding" role="tab" aria-selected="false">Branding</button>
+                        <button type="button" class="bento-filter-btn" data-filter="print" role="tab" aria-selected="false">Apparel &amp; Editorial</button>
+                    </div>
                 </div>
 
-                <ul class="tc-grid" aria-label="Featured Case Studies">
-                    <li>
-                        <article class="tc-card spotlight-card fade-up"
+                <ul class="bento-grid" id="projects-bento-grid" aria-label="Portfolio Projects Bento Grid">
+                    <!-- 1. West Esports (Hero Featured Tile) -->
+                    <li class="bento-slot bento-slot--hero" data-bento-group="esports">
+                        <article class="tc-card bento-card spotlight-card fade-up"
                             data-spotlight
                             data-story-id="west-esports"
                             data-title="West Esports"
@@ -159,21 +168,28 @@
                             data-year="2025"
                             data-description="Brand identity, matchday graphics, roster reveals, birthday collateral, and 4th-gen jersey concepts crafted for West Visayas State University's official esports organization."
                             data-full-image="Projects/updated/west-esports/01.jpg"
-                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study for West Esports">
-                            <span class="tc-card-media media-skeleton">
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open West Esports project gallery (17 visuals)">
+                            <span class="bento-card-media media-skeleton">
                                 <img src="Projects/updated/west-esports/cover.jpg"
                                     alt="West Esports tournament visual identity and gameday poster" width="960" height="1200" decoding="async">
                             </span>
-                            <span class="tc-card-body">
+                            <span class="bento-card-scrim" aria-hidden="true"></span>
+                            <span class="bento-card-top">
+                                <span class="bento-badge bento-badge--featured"><span class="bento-dot" aria-hidden="true"></span>Featured</span>
+                                <span class="bento-count-pill">17 Visuals</span>
+                            </span>
+                            <span class="bento-card-content">
                                 <span class="tc-card-kicker">Esports &amp; Gaming · 2025</span>
                                 <span class="tc-card-title">West Esports</span>
-                                <span class="tc-card-hint" aria-hidden="true">View 17 visuals ↗</span>
+                                <span class="bento-card-desc">Gameday posters, roster cards, match updates &amp; 4th-gen jerseys.</span>
+                                <span class="tc-card-hint" aria-hidden="true">Explore gallery ↗</span>
                             </span>
                         </article>
                     </li>
 
-                    <li>
-                        <article class="tc-card spotlight-card fade-up delay-1"
+                    <!-- 2. Martial Mayhem (Tall Featured Tile) -->
+                    <li class="bento-slot bento-slot--tall" data-bento-group="esports">
+                        <article class="tc-card bento-card spotlight-card fade-up delay-1"
                             data-spotlight
                             data-story-id="martial-mayhem"
                             data-title="Martial Mayhem"
@@ -182,21 +198,28 @@
                             data-year="2025"
                             data-description="Multi-season MDL Philippines tournament branding, Season 5 & Season 6 roster graphics, matchday key art, game results, sponsor decks, and emblem variants for Martial Mayhem."
                             data-full-image="Projects/updated/martial-mayhem/01.jpg"
-                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study for Martial Mayhem">
-                            <span class="tc-card-media media-skeleton">
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Martial Mayhem project gallery (25 visuals)">
+                            <span class="bento-card-media media-skeleton">
                                 <img src="Projects/updated/martial-mayhem/cover.jpg"
                                     alt="Martial Mayhem esports emblem and MDL Philippines branding" width="960" height="960" loading="lazy" decoding="async">
                             </span>
-                            <span class="tc-card-body">
+                            <span class="bento-card-scrim" aria-hidden="true"></span>
+                            <span class="bento-card-top">
+                                <span class="bento-badge bento-badge--featured"><span class="bento-dot" aria-hidden="true"></span>Featured</span>
+                                <span class="bento-count-pill">25 Visuals</span>
+                            </span>
+                            <span class="bento-card-content">
                                 <span class="tc-card-kicker">Esports &amp; Gaming · 2025</span>
                                 <span class="tc-card-title">Martial Mayhem</span>
-                                <span class="tc-card-hint" aria-hidden="true">View 25 visuals ↗</span>
+                                <span class="bento-card-desc">MDL Season 5 &amp; 6 branding, official rosters &amp; matchday art.</span>
+                                <span class="tc-card-hint" aria-hidden="true">Explore gallery ↗</span>
                             </span>
                         </article>
                     </li>
 
-                    <li>
-                        <article class="tc-card spotlight-card fade-up delay-2"
+                    <!-- 3. Alima Artists' Group (Wide Landscape Featured Tile) -->
+                    <li class="bento-slot bento-slot--wide-sm" data-bento-group="branding">
+                        <article class="tc-card bento-card bento-card--landscape spotlight-card fade-up delay-1"
                             data-spotlight
                             data-story-id="alima-artists"
                             data-title="Alima Artists' Group"
@@ -205,15 +228,111 @@
                             data-year="2025"
                             data-description="Comprehensive 35-page brand identity manual, geometric mark construction, typography hierarchy, color system, sample posters, and merchandise mockups for WVSU's fine arts collective."
                             data-full-image="Projects/updated/alima-artists/01.jpg"
-                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study for Alima Artists' Group">
-                            <span class="tc-card-media media-skeleton">
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Alima Artists' Group brand manual (35 slides)">
+                            <span class="bento-card-media media-skeleton">
                                 <img src="Projects/updated/alima-artists/cover.jpg"
                                     alt="Alima Artists' Group Brand Manual cover" width="960" height="540" loading="lazy" decoding="async">
                             </span>
-                            <span class="tc-card-body">
+                            <span class="bento-card-scrim" aria-hidden="true"></span>
+                            <span class="bento-card-top">
+                                <span class="bento-badge bento-badge--featured"><span class="bento-dot" aria-hidden="true"></span>Featured</span>
+                                <span class="bento-count-pill">35 Slides</span>
+                            </span>
+                            <span class="bento-card-content">
                                 <span class="tc-card-kicker">Brand Identity · 2025</span>
                                 <span class="tc-card-title">Alima Artists' Group</span>
-                                <span class="tc-card-hint" aria-hidden="true">View 35 slides ↗</span>
+                                <span class="bento-card-desc">Complete 35-page brand manual, posters &amp; merch system.</span>
+                                <span class="tc-card-hint" aria-hidden="true">Explore gallery ↗</span>
+                            </span>
+                        </article>
+                    </li>
+
+                    <!-- 4. Mel Creatives (Wide Signature Brand Tile) -->
+                    <li class="bento-slot bento-slot--wide-lg" data-bento-group="branding">
+                        <article class="tc-card bento-card bento-card--landscape spotlight-card fade-up delay-2"
+                            data-spotlight
+                            data-story-id="mel-creatives"
+                            data-title="Mel Creatives"
+                            data-kicker="Brand Identity · 2025"
+                            data-category="Brand Identity"
+                            data-year="2025"
+                            data-description="Personal 35-page brand guidelines manual featuring the Bézier-handle + M + Pen Tool geometric mark, typography system, Aqua-Cyan color rules, patterns, and stationery."
+                            data-full-image="Projects/updated/mel-creatives/01.jpg"
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Mel Creatives brand guidelines (35 slides)">
+                            <span class="bento-card-media media-skeleton">
+                                <img src="Projects/updated/mel-creatives/cover.jpg"
+                                    alt="Mel Creatives Brand Guidelines 2025 identity manual cover" width="960" height="540" loading="lazy" decoding="async">
+                            </span>
+                            <span class="bento-card-scrim" aria-hidden="true"></span>
+                            <span class="bento-card-top">
+                                <span class="bento-badge">Identity Manual</span>
+                                <span class="bento-count-pill">35 Slides</span>
+                            </span>
+                            <span class="bento-card-content">
+                                <span class="tc-card-kicker">Brand Identity · 2025</span>
+                                <span class="tc-card-title">Mel Creatives</span>
+                                <span class="bento-card-desc">Personal visual identity system, grids, typography &amp; stationery.</span>
+                                <span class="tc-card-hint" aria-hidden="true">Explore gallery ↗</span>
+                            </span>
+                        </article>
+                    </li>
+
+                    <!-- 5. T-shirt Design (Half Bento Tile) -->
+                    <li class="bento-slot bento-slot--half" data-bento-group="print">
+                        <article class="tc-card bento-card spotlight-card fade-up delay-1"
+                            data-spotlight
+                            data-story-id="tshirt-design"
+                            data-title="T-shirt Design"
+                            data-kicker="Apparel Design · 2025"
+                            data-category="Apparel Design"
+                            data-year="2025"
+                            data-description="Custom sublimation jerseys, direct-to-film streetwear tees, and hoodie graphics created for BSEMC college merch, Batch Ryzen, and Relentless Pantheras."
+                            data-full-image="Projects/updated/tshirt-designs/01.jpg"
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open T-shirt Design gallery (6 designs)">
+                            <span class="bento-card-media media-skeleton">
+                                <img src="Projects/updated/tshirt-designs/cover.jpg"
+                                    alt="Relentless Pantheras black apparel mockup and custom streetwear collection" width="960" height="750" loading="lazy" decoding="async">
+                            </span>
+                            <span class="bento-card-scrim" aria-hidden="true"></span>
+                            <span class="bento-card-top">
+                                <span class="bento-badge">Apparel</span>
+                                <span class="bento-count-pill">6 Designs</span>
+                            </span>
+                            <span class="bento-card-content">
+                                <span class="tc-card-kicker">Apparel Design · 2025</span>
+                                <span class="tc-card-title">T-shirt Design</span>
+                                <span class="bento-card-desc">Sublimation jerseys, hoodies &amp; streetwear mockups.</span>
+                                <span class="tc-card-hint" aria-hidden="true">Explore gallery ↗</span>
+                            </span>
+                        </article>
+                    </li>
+
+                    <!-- 6. Editorial Spread (Half Bento Tile) -->
+                    <li class="bento-slot bento-slot--half" data-bento-group="print">
+                        <article class="tc-card bento-card spotlight-card fade-up delay-2"
+                            data-spotlight
+                            data-story-id="editorial-spread"
+                            data-title="Editorial Spread"
+                            data-kicker="Editorial Design · 2025"
+                            data-category="Editorial Design"
+                            data-year="2025"
+                            data-description="Hardcover publication cover design and structured multi-column yearbook editorial spreads crafted for Iloilo High School — The Ilonggo (Batch 1977)."
+                            data-full-image="Projects/updated/editorial-spread/01.jpg"
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Editorial Spread gallery (3 spreads)">
+                            <span class="bento-card-media media-skeleton">
+                                <img src="Projects/updated/editorial-spread/cover.jpg"
+                                    alt="Iloilo High School The Ilonggo Batch 1977 hardcover yearbook mockup" width="960" height="720" loading="lazy" decoding="async">
+                            </span>
+                            <span class="bento-card-scrim" aria-hidden="true"></span>
+                            <span class="bento-card-top">
+                                <span class="bento-badge">Publication</span>
+                                <span class="bento-count-pill">3 Spreads</span>
+                            </span>
+                            <span class="bento-card-content">
+                                <span class="tc-card-kicker">Editorial Design · 2025</span>
+                                <span class="tc-card-title">Editorial Spread</span>
+                                <span class="bento-card-desc">The Ilonggo Batch 1977 hardcover &amp; multi-column layouts.</span>
+                                <span class="tc-card-hint" aria-hidden="true">Explore gallery ↗</span>
                             </span>
                         </article>
                     </li>
@@ -296,88 +415,7 @@
         </section>
         <div class="section-divider" aria-hidden="true"></div>
 
-        <!-- 4. Recent Projects (Craftwork Title Carry Transition) -->
-        <section id="recent-projects" class="recent-projects tc-section">
-            <div class="container">
-                <div class="tc-index-header fade-in">
-                    <h2 class="tc-index-heading">Recent Projects</h2>
-                </div>
-
-                <ul class="tc-grid" aria-label="Recent Projects Case Studies">
-                    <li>
-                        <article class="tc-card spotlight-card fade-up"
-                            data-spotlight
-                            data-story-id="tshirt-design"
-                            data-title="T-shirt Design"
-                            data-kicker="Apparel Design · 2025"
-                            data-category="Apparel Design"
-                            data-year="2025"
-                            data-description="Custom sublimation jerseys, direct-to-film streetwear tees, and hoodie graphics created for BSEMC college merch, Batch Ryzen, and Relentless Pantheras."
-                            data-full-image="Projects/updated/tshirt-designs/01.jpg"
-                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study for T-shirt Design">
-                            <span class="tc-card-media media-skeleton">
-                                <img src="Projects/updated/tshirt-designs/cover.jpg"
-                                    alt="Relentless Pantheras black apparel mockup and custom streetwear collection" width="960" height="750" loading="lazy" decoding="async">
-                            </span>
-                            <span class="tc-card-body">
-                                <span class="tc-card-kicker">Apparel Design · 2025</span>
-                                <span class="tc-card-title">T-shirt Design</span>
-                                <span class="tc-card-hint" aria-hidden="true">View 6 designs ↗</span>
-                            </span>
-                        </article>
-                    </li>
-
-                    <li>
-                        <article class="tc-card spotlight-card fade-up delay-1"
-                            data-spotlight
-                            data-story-id="mel-creatives"
-                            data-title="Mel Creatives"
-                            data-kicker="Brand Identity · 2025"
-                            data-category="Brand Identity"
-                            data-year="2025"
-                            data-description="Personal 35-page brand guidelines manual featuring the Bézier-handle + M + Pen Tool geometric mark, typography system, Aqua-Cyan color rules, patterns, and stationery."
-                            data-full-image="Projects/updated/mel-creatives/01.jpg"
-                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study for Mel Creatives">
-                            <span class="tc-card-media media-skeleton">
-                                <img src="Projects/updated/mel-creatives/cover.jpg"
-                                    alt="Mel Creatives Brand Guidelines 2025 identity manual cover" width="960" height="540" loading="lazy" decoding="async">
-                            </span>
-                            <span class="tc-card-body">
-                                <span class="tc-card-kicker">Brand Identity · 2025</span>
-                                <span class="tc-card-title">Mel Creatives</span>
-                                <span class="tc-card-hint" aria-hidden="true">View 35 slides ↗</span>
-                            </span>
-                        </article>
-                    </li>
-
-                    <li>
-                        <article class="tc-card spotlight-card fade-up delay-2"
-                            data-spotlight
-                            data-story-id="editorial-spread"
-                            data-title="Editorial Spread"
-                            data-kicker="Editorial Design · 2025"
-                            data-category="Editorial Design"
-                            data-year="2025"
-                            data-description="Hardcover publication cover design and structured multi-column yearbook editorial spreads crafted for Iloilo High School — The Ilonggo (Batch 1977)."
-                            data-full-image="Projects/updated/editorial-spread/01.jpg"
-                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study for Editorial Spread">
-                            <span class="tc-card-media media-skeleton">
-                                <img src="Projects/updated/editorial-spread/cover.jpg"
-                                    alt="Iloilo High School The Ilonggo Batch 1977 hardcover yearbook mockup" width="960" height="720" loading="lazy" decoding="async">
-                            </span>
-                            <span class="tc-card-body">
-                                <span class="tc-card-kicker">Editorial Design · 2025</span>
-                                <span class="tc-card-title">Editorial Spread</span>
-                                <span class="tc-card-hint" aria-hidden="true">View 3 spreads ↗</span>
-                            </span>
-                        </article>
-                    </li>
-                </ul>
-            </div>
-        </section>
-        <div class="section-divider" aria-hidden="true"></div>
-
-        <!-- 5. Contact Section (Contact-01 Split Layout) -->
+        <!-- 4. Contact Section (Contact-01 Split Layout) -->
         <section id="contact" class="contact-01">
             <div class="container">
                 <div class="contact-01-grid">
@@ -511,9 +549,8 @@
                     <h4>Navigation</h4>
                     <ul>
                         <li><a href="#hero">Home</a></li>
-                        <li><a href="#projects">Featured Work</a></li>
+                        <li><a href="#projects">Projects</a></li>
                         <li><a href="#about">About Mel</a></li>
-                        <li><a href="#recent-projects">Recent Projects</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
@@ -523,7 +560,7 @@
                     <ul>
                         <li><a href="#projects">West Esports</a></li>
                         <li><a href="#projects">Alima Artists' Group</a></li>
-                        <li><a href="#recent-projects">Apparel &amp; Editorial</a></li>
+                        <li><a href="#projects">Apparel &amp; Editorial</a></li>
                         <li><a href="Mel_Joseph_Tatud_CV.pdf" target="_blank" rel="noopener noreferrer" download>Download CV (PDF)</a></li>
                     </ul>
                 </div>
@@ -570,7 +607,7 @@
 
             <div class="tc-article-body">
                 <div class="container">
-                    <!-- aMicro Skeleton Loading Card (shown while full-resolution case study decodes) -->
+                    <!-- aMicro Skeleton Loading Card (shown while full-resolution image decodes) -->
                     <div id="tc-article-skeleton" class="skeleton-card" aria-hidden="true">
                         <div class="skeleton-card-head">
                             <span class="skeleton skeleton-avatar"></span>
@@ -582,12 +619,38 @@
                         <span class="skeleton skeleton-block"></span>
                     </div>
 
-                    <div id="tc-article-media" class="tc-article-media">
-                        <!-- Full-resolution case study image injected by script.js -->
+                    <!-- Whole-Image Paginated Stage -->
+                    <div id="tc-viewer-stage" class="tc-viewer-stage">
+                        <button type="button" id="tc-stage-prev" class="tc-stage-arrow tc-stage-arrow--prev" aria-label="Previous image">‹</button>
+
+                        <figure id="tc-article-media" class="tc-stage-frame media-skeleton">
+                            <!-- Current whole image injected by script.js -->
+                        </figure>
+
+                        <button type="button" id="tc-stage-next" class="tc-stage-arrow tc-stage-arrow--next" aria-label="Next image">›</button>
+
+                        <div class="tc-stage-toolbar">
+                            <span id="tc-stage-counter" class="tc-stage-counter">01 / 01</span>
+                            <button type="button" id="tc-zoom-btn" class="tc-zoom-btn" aria-label="View whole image fullscreen">
+                                <span aria-hidden="true">⤢</span> Full Size
+                            </button>
+                        </div>
                     </div>
+
+                    <!-- Base Pagination Component (page / totalPages / onChange) -->
+                    <nav id="tc-pagination" class="u-pagination" aria-label="Project image pagination"></nav>
                 </div>
             </div>
         </div>
+    </div>
+
+    <!-- Whole-Image Fullscreen Zoom Lightbox -->
+    <div id="tc-zoom-overlay" class="tc-zoom-overlay" role="dialog" aria-modal="true" aria-label="Full size image view" aria-hidden="true">
+        <button type="button" id="tc-zoom-close" class="tc-zoom-close" aria-label="Close full size view">× Close</button>
+        <button type="button" id="tc-zoom-prev" class="tc-stage-arrow tc-stage-arrow--prev" aria-label="Previous image">‹</button>
+        <img id="tc-zoom-img" class="tc-zoom-img" src="" alt="">
+        <button type="button" id="tc-zoom-next" class="tc-stage-arrow tc-stage-arrow--next" aria-label="Next image">›</button>
+        <div id="tc-zoom-caption" class="tc-zoom-caption"></div>
     </div>
 
     <!-- Project Overlay (Recent Projects Lightbox with Skeleton Shimmer) -->
