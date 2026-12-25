@@ -595,7 +595,6 @@
                 <div class="container">
                     <div class="tc-article-topbar">
                         <button type="button" id="tc-article-back" class="tc-back-btn">← All projects</button>
-                        <span class="tc-brand-label">Mel Creatives</span>
                     </div>
                     <p id="tc-article-kicker" class="tc-article-kicker"></p>
                     <div class="tc-article-headline-row">
@@ -632,7 +631,7 @@
         </div>
     </div>
 
-    <!-- Fullscreen Whole-Image Lightbox WITH Base Pagination Component -->
+    <!-- Fullscreen Whole-Image Lightbox WITH FluidSkeleton, FadeIn, Animated Arrows & Animated Pagination -->
     <div id="tc-zoom-overlay" class="tc-zoom-overlay" role="dialog" aria-modal="true" aria-label="Fullscreen project image viewer" aria-hidden="true">
         <div class="tc-zoom-topbar">
             <div class="tc-zoom-meta">
@@ -643,11 +642,33 @@
         </div>
 
         <div class="tc-zoom-stage">
-            <button type="button" id="tc-zoom-prev" class="tc-stage-arrow tc-stage-arrow--prev" aria-label="Previous image">‹</button>
-            <div id="tc-zoom-frame" class="tc-zoom-frame media-skeleton">
+            <button type="button" id="tc-zoom-prev" class="tc-stage-arrow tc-stage-arrow--prev" aria-label="Previous image">
+                <span class="arrow-icon-track" aria-hidden="true">
+                    <svg class="arrow-svg arrow-svg--primary" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                    <svg class="arrow-svg arrow-svg--echo" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                </span>
+            </button>
+
+            <div id="tc-zoom-frame" class="tc-zoom-frame">
+                <!-- aMicro FluidSkeleton -->
+                <div id="tc-fluid-skeleton" class="fluid-skeleton" aria-hidden="true">
+                    <div class="fluid-skeleton-blob fluid-skeleton-blob--a"></div>
+                    <div class="fluid-skeleton-blob fluid-skeleton-blob--b"></div>
+                    <div class="fluid-skeleton-wave"></div>
+                    <div class="fluid-skeleton-bars">
+                        <span class="fluid-bar fluid-bar--lg"></span>
+                        <span class="fluid-bar fluid-bar--sm"></span>
+                    </div>
+                </div>
                 <img id="tc-zoom-img" class="tc-zoom-img" src="" alt="">
             </div>
-            <button type="button" id="tc-zoom-next" class="tc-stage-arrow tc-stage-arrow--next" aria-label="Next image">›</button>
+
+            <button type="button" id="tc-zoom-next" class="tc-stage-arrow tc-stage-arrow--next" aria-label="Next image">
+                <span class="arrow-icon-track" aria-hidden="true">
+                    <svg class="arrow-svg arrow-svg--primary" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    <svg class="arrow-svg arrow-svg--echo" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+            </button>
         </div>
 
         <div class="tc-zoom-footer">

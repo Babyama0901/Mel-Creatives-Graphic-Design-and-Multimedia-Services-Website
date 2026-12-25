@@ -829,6 +829,7 @@
         const tcZoomOverlay = document.getElementById('tc-zoom-overlay');
         const tcZoomClose = document.getElementById('tc-zoom-close');
         const tcZoomFrame = document.getElementById('tc-zoom-frame');
+        const tcFluidSkeleton = document.getElementById('tc-fluid-skeleton');
         const tcZoomImg = document.getElementById('tc-zoom-img');
         const tcZoomPrev = document.getElementById('tc-zoom-prev');
         const tcZoomNext = document.getElementById('tc-zoom-next');
@@ -844,6 +845,8 @@
         let tcCurrentTitle = '';
         let tcCurrentBaseKicker = '';
         let tcZoomRenderToken = 0;
+        let tcLastPillRect = null;
+        let tcParallaxRaf = 0;
 
         function buildSlideRange(folder, count) {
             return Array.from({ length: count }, (_, i) => {
@@ -931,8 +934,55 @@
             }
         }
 
+        function triggerArrowNudge(btn) {
+            if (!btn || prefersReducedMotion) return;
+            btn.classList.remove('is-nudged');
+            void btn.offsetWidth;
+            btn.classList.add('is-nudged');
+            setTimeout(() => btn.classList.remove('is-nudged'), 360);
+        }
+
+        function updateBentoParallax() {
+            tcParallaxRaf = 0;
+            if (prefersReducedMotion || !tcArticle || !tcArticle.classList.contains('is-open') || !tcArticleScroll || !tcProjectBento) {
+                return;
+            }
+            const viewH = tcArticleScroll.clientHeight || window.innerHeight;
+            const viewCenter = viewH * 0.5;
+            const isLandscape = tcProjectBento.classList.contains('is-landscape-deck');
+            const slots = tcProjectBento.querySelectorAll('.tc-bento-slot');
+
+            slots.forEach((slot) => {
+                const rect = slot.getBoundingClientRect();
+                if (rect.bottom < -120 || rect.top > viewH + 120) return;
+                const progress = Math.max(-1, Math.min(1, ((rect.top + rect.height * 0.5) - viewCenter) / (viewH * 0.75)));
+                const speed = parseFloat(slot.dataset.parallaxSpeed || '18');
+                const imgShift = (progress * speed).toFixed(2);
+                const tileShift = (progress * speed * (isLandscape ? 0.45 : 0.25)).toFixed(2);
+                slot.style.setProperty('--parallax-img-y', `${imgShift}px`);
+                slot.style.setProperty('--parallax-tile-y', `${tileShift}px`);
+            });
+        }
+
+        function scheduleBentoParallax() {
+            if (tcParallaxRaf || prefersReducedMotion) return;
+            tcParallaxRaf = requestAnimationFrame(updateBentoParallax);
+        }
+
+        if (tcArticleScroll) {
+            tcArticleScroll.addEventListener('scroll', scheduleBentoParallax, { passive: true });
+            window.addEventListener('resize', scheduleBentoParallax, { passive: true });
+        }
+
         function renderZoomPagination(page, totalPages) {
             if (!tcZoomPagination) return;
+
+            // Capture current active pill geometry before rebuild for smooth sliding transition
+            const oldActive = tcZoomPagination.querySelector('.u-page-btn.is-active');
+            if (oldActive) {
+                tcLastPillRect = { left: oldActive.offsetLeft, width: oldActive.offsetWidth };
+            }
+
             tcZoomPagination.innerHTML = '';
 
             if (totalPages <= 1) {
@@ -943,15 +993,25 @@
 
             const prevBtn = document.createElement('button');
             prevBtn.type = 'button';
-            prevBtn.className = 'u-pagination-nav';
+            prevBtn.className = 'u-pagination-nav u-pagination-nav--prev';
             prevBtn.disabled = page <= 1;
             prevBtn.setAttribute('aria-label', 'Previous image');
-            prevBtn.innerHTML = '<span aria-hidden="true">←</span><span class="u-nav-label">Previous</span>';
-            prevBtn.addEventListener('click', () => setZoomPage(page - 1));
+            prevBtn.innerHTML = '<svg class="u-nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span class="u-nav-label">Previous</span>';
+            prevBtn.addEventListener('click', () => {
+                triggerArrowNudge(prevBtn);
+                setZoomPage(page - 1);
+            });
             tcZoomPagination.appendChild(prevBtn);
 
             const list = document.createElement('div');
             list.className = 'u-pagination-pages';
+
+            const pill = document.createElement('span');
+            pill.className = 'u-pagination-pill';
+            pill.setAttribute('aria-hidden', 'true');
+            list.appendChild(pill);
+
+            let newActiveBtn = null;
             const items = getPaginationItems(page, totalPages);
             items.forEach((item) => {
                 if (item === 'ellipsis') {
@@ -966,7 +1026,10 @@
                     btn.className = 'u-page-btn' + (item === page ? ' is-active' : '');
                     btn.textContent = String(item);
                     btn.setAttribute('aria-label', `Page ${item}`);
-                    if (item === page) btn.setAttribute('aria-current', 'page');
+                    if (item === page) {
+                        btn.setAttribute('aria-current', 'page');
+                        newActiveBtn = btn;
+                    }
                     btn.addEventListener('click', () => setZoomPage(item));
                     list.appendChild(btn);
                 }
@@ -974,18 +1037,43 @@
             tcZoomPagination.appendChild(list);
 
             const mobileStatus = document.createElement('span');
-            mobileStatus.className = 'u-pagination-mobile';
+            mobileStatus.className = 'u-pagination-mobile is-pop';
             mobileStatus.textContent = `Page ${page} of ${totalPages}`;
             tcZoomPagination.appendChild(mobileStatus);
 
             const nextBtn = document.createElement('button');
             nextBtn.type = 'button';
-            nextBtn.className = 'u-pagination-nav';
+            nextBtn.className = 'u-pagination-nav u-pagination-nav--next';
             nextBtn.disabled = page >= totalPages;
             nextBtn.setAttribute('aria-label', 'Next image');
-            nextBtn.innerHTML = '<span class="u-nav-label">Next</span><span aria-hidden="true">→</span>';
-            nextBtn.addEventListener('click', () => setZoomPage(page + 1));
+            nextBtn.innerHTML = '<span class="u-nav-label">Next</span><svg class="u-nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+            nextBtn.addEventListener('click', () => {
+                triggerArrowNudge(nextBtn);
+                setZoomPage(page + 1);
+            });
             tcZoomPagination.appendChild(nextBtn);
+
+            // Animate sliding active indicator pill from old button to new button
+            if (newActiveBtn) {
+                const targetLeft = newActiveBtn.offsetLeft;
+                const targetWidth = newActiveBtn.offsetWidth;
+                if (tcLastPillRect && !prefersReducedMotion) {
+                    pill.style.transition = 'none';
+                    pill.style.width = `${tcLastPillRect.width}px`;
+                    pill.style.transform = `translate3d(${tcLastPillRect.left}px, 0, 0)`;
+                    pill.classList.add('is-ready');
+                    void pill.offsetWidth;
+                    pill.style.transition = '';
+                    pill.style.width = `${targetWidth}px`;
+                    pill.style.transform = `translate3d(${targetLeft}px, 0, 0)`;
+                } else {
+                    pill.style.transition = 'none';
+                    pill.style.width = `${targetWidth}px`;
+                    pill.style.transform = `translate3d(${targetLeft}px, 0, 0)`;
+                    pill.classList.add('is-ready');
+                }
+                tcLastPillRect = { left: targetLeft, width: targetWidth };
+            }
         }
 
         function setZoomPage(nextPage) {
@@ -999,7 +1087,12 @@
             const padTot = String(total).padStart(2, '0');
 
             if (tcZoomTitle) tcZoomTitle.textContent = tcCurrentTitle;
-            if (tcZoomCounter) tcZoomCounter.textContent = `${padCur} / ${padTot}`;
+            if (tcZoomCounter) {
+                tcZoomCounter.textContent = `${padCur} / ${padTot}`;
+                tcZoomCounter.classList.remove('is-pop');
+                void tcZoomCounter.offsetWidth;
+                tcZoomCounter.classList.add('is-pop');
+            }
             if (tcZoomPrev) tcZoomPrev.disabled = clamped <= 1;
             if (tcZoomNext) tcZoomNext.disabled = clamped >= total;
 
@@ -1007,13 +1100,16 @@
 
             if (tcZoomImg && tcZoomFrame) {
                 const token = ++tcZoomRenderToken;
-                tcZoomFrame.classList.remove('is-loaded');
-                tcZoomImg.classList.remove('is-revealed');
+                if (tcFluidSkeleton) tcFluidSkeleton.classList.remove('is-hidden');
+                tcZoomImg.classList.remove('is-fade-in');
+                tcZoomImg.classList.add('is-loading');
 
                 const reveal = () => {
                     if (token !== tcZoomRenderToken) return;
-                    tcZoomFrame.classList.add('is-loaded');
-                    requestAnimationFrame(() => tcZoomImg.classList.add('is-revealed'));
+                    if (tcFluidSkeleton) tcFluidSkeleton.classList.add('is-hidden');
+                    tcZoomImg.classList.remove('is-loading');
+                    void tcZoomImg.offsetWidth;
+                    tcZoomImg.classList.add('is-fade-in');
                 };
 
                 tcZoomImg.onload = reveal;
@@ -1033,9 +1129,10 @@
         function openZoomOverlay(pageNumber, triggerEl) {
             if (!tcZoomOverlay || !tcCurrentSlides.length) return;
             tcZoomReturnEl = triggerEl || document.activeElement;
-            setZoomPage(pageNumber || 1);
+            tcLastPillRect = null;
             tcZoomOverlay.classList.add('is-open');
             tcZoomOverlay.setAttribute('aria-hidden', 'false');
+            setZoomPage(pageNumber || 1);
             if (tcZoomClose) tcZoomClose.focus();
         }
 
@@ -1043,6 +1140,7 @@
             if (!tcZoomOverlay) return;
             tcZoomOverlay.classList.remove('is-open');
             tcZoomOverlay.setAttribute('aria-hidden', 'true');
+            tcLastPillRect = null;
             if (tcZoomReturnEl && typeof tcZoomReturnEl.focus === 'function') {
                 tcZoomReturnEl.focus();
             }
@@ -1059,7 +1157,7 @@
 
             if (tcArticleKicker) {
                 tcArticleKicker.textContent = tcCurrentSlides.length > 1
-                    ? `${tcCurrentBaseKicker} · ${tcCurrentSlides.length} Visuals · Click any image for fullscreen`
+                    ? `${tcCurrentBaseKicker} · ${tcCurrentSlides.length} Visuals`
                     : tcCurrentBaseKicker;
             }
             if (tcArticleTitle) tcArticleTitle.textContent = tcCurrentTitle;
@@ -1072,6 +1170,7 @@
                 tcProjectBento.innerHTML = '';
                 tcProjectBento.classList.toggle('is-landscape-deck', isLandscapeDeck);
                 const spans = getBentoSpans(tcCurrentSlides.length);
+                const speedPattern = [26, -22, 18, -24, 20];
                 let topSkeletonDismissed = false;
 
                 const dismissTopSkeleton = () => {
@@ -1083,11 +1182,11 @@
                 tcCurrentSlides.forEach((src, index) => {
                     const span = spans[index] || 6;
                     const pageNum = index + 1;
-                    const padNum = String(pageNum).padStart(2, '0');
 
                     const li = document.createElement('li');
                     li.className = `tc-bento-slot tc-bento-span-${span}`;
                     li.style.setProperty('--tile-delay', `${Math.min(index, 9) * 45}ms`);
+                    li.dataset.parallaxSpeed = String(speedPattern[index % speedPattern.length]);
 
                     const tile = document.createElement('button');
                     tile.type = 'button';
@@ -1109,19 +1208,7 @@
                     img.addEventListener('load', reveal, { once: true });
                     img.addEventListener('error', reveal, { once: true });
 
-                    const badge = document.createElement('span');
-                    badge.className = 'tc-bento-index';
-                    badge.setAttribute('aria-hidden', 'true');
-                    badge.textContent = padNum;
-
-                    const expandCue = document.createElement('span');
-                    expandCue.className = 'tc-bento-expand';
-                    expandCue.setAttribute('aria-hidden', 'true');
-                    expandCue.textContent = 'Fullscreen ⤢';
-
                     tile.appendChild(img);
-                    tile.appendChild(badge);
-                    tile.appendChild(expandCue);
                     tile.addEventListener('click', () => openZoomOverlay(pageNum, tile));
 
                     li.appendChild(tile);
@@ -1135,6 +1222,8 @@
                 if (tcCurrentSlides.length === 0) {
                     dismissTopSkeleton();
                 }
+
+                requestAnimationFrame(scheduleBentoParallax);
             }
         }
 
@@ -1150,6 +1239,7 @@
                 tcArticle.classList.add('is-open');
                 tcArticle.setAttribute('aria-hidden', 'false');
                 document.body.style.overflow = 'hidden';
+                scheduleBentoParallax();
                 tcBusy = false;
                 if (tcArticleBack) setTimeout(() => tcArticleBack.focus(), 30);
                 return;
@@ -1184,6 +1274,7 @@
                 tcArticle.classList.add('is-open');
                 tcArticle.setAttribute('aria-hidden', 'false');
                 document.body.style.overflow = 'hidden';
+                scheduleBentoParallax();
 
                 requestAnimationFrame(() => {
                     const endRect = tcArticleTitle.getBoundingClientRect();
@@ -1261,8 +1352,18 @@
         }
 
         if (tcZoomClose) tcZoomClose.addEventListener('click', closeZoomOverlay);
-        if (tcZoomPrev) tcZoomPrev.addEventListener('click', () => setZoomPage(tcCurrentPage - 1));
-        if (tcZoomNext) tcZoomNext.addEventListener('click', () => setZoomPage(tcCurrentPage + 1));
+        if (tcZoomPrev) {
+            tcZoomPrev.addEventListener('click', () => {
+                triggerArrowNudge(tcZoomPrev);
+                setZoomPage(tcCurrentPage - 1);
+            });
+        }
+        if (tcZoomNext) {
+            tcZoomNext.addEventListener('click', () => {
+                triggerArrowNudge(tcZoomNext);
+                setZoomPage(tcCurrentPage + 1);
+            });
+        }
         if (tcZoomOverlay) {
             tcZoomOverlay.addEventListener('click', (e) => {
                 if (e.target === tcZoomOverlay || e.target === tcZoomFrame) closeZoomOverlay();

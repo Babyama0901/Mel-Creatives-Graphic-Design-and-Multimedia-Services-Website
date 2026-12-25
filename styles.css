@@ -4369,6 +4369,7 @@ a.contact-info-value:hover {
     min-width: 0;
     animation: bentoPopIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: var(--tile-delay, 0ms);
+    will-change: transform;
 }
 
 .tc-bento-span-12 { grid-column: span 12; }
@@ -4377,6 +4378,7 @@ a.contact-info-value:hover {
 .tc-bento-span-5  { grid-column: span 5; }
 .tc-bento-span-4  { grid-column: span 4; }
 
+/* Parallax-driven Bento Tile */
 .tc-bento-tile {
     position: relative;
     display: block;
@@ -4391,10 +4393,12 @@ a.contact-info-value:hover {
     cursor: zoom-in;
     text-align: left;
     isolation: isolate;
+    transform: translate3d(0, var(--parallax-tile-y, 0px), 0);
     transition:
         transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.25s ease,
         box-shadow 0.38s ease;
+    will-change: transform;
 }
 
 .tc-bento-span-12 .tc-bento-tile {
@@ -4439,7 +4443,7 @@ a.contact-info-value:hover {
 
 .tc-bento-tile:hover,
 .tc-bento-tile:focus-visible {
-    transform: translateY(-5px);
+    transform: translate3d(0, calc(var(--parallax-tile-y, 0px) - 5px), 0);
     border-color: rgba(0, 255, 255, 0.5);
     box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65), 0 0 24px rgba(0, 255, 255, 0.14);
     outline: none;
@@ -4458,63 +4462,29 @@ a.contact-info-value:hover {
     object-fit: cover;
     display: block;
     opacity: 0;
-    transform: scale(1.02);
+    transform: translate3d(0, var(--parallax-img-y, 0px), 0) scale(1.12);
     transition:
         opacity 0.45s ease,
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
 }
 
 .tc-project-bento.is-landscape-deck .tc-bento-img {
     object-fit: contain;
     background: #0a0c11;
+    transform: scale(1);
 }
 
 .tc-bento-img.is-revealed {
     opacity: 1;
-    transform: scale(1);
 }
 
 .tc-bento-tile:hover .tc-bento-img {
-    transform: scale(1.045);
+    transform: translate3d(0, var(--parallax-img-y, 0px), 0) scale(1.16);
 }
 
-.tc-bento-index,
-.tc-bento-expand {
-    position: absolute;
-    z-index: 3;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: rgba(5, 7, 11, 0.74);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    font-family: var(--font-main);
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    pointer-events: none;
-}
-
-.tc-bento-index {
-    top: 12px;
-    left: 12px;
-    color: rgba(255, 255, 255, 0.9);
-}
-
-.tc-bento-expand {
-    right: 12px;
-    bottom: 12px;
-    color: var(--accent-color);
-    border-color: rgba(0, 255, 255, 0.35);
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.tc-bento-tile:hover .tc-bento-expand,
-.tc-bento-tile:focus-visible .tc-bento-expand {
-    opacity: 1;
-    transform: translateY(0);
+.tc-project-bento.is-landscape-deck .tc-bento-tile:hover .tc-bento-img {
+    transform: scale(1.03);
 }
 
 .tc-article-end {
@@ -4525,65 +4495,140 @@ a.contact-info-value:hover {
 }
 
 /* =========================================
-   FULLSCREEN WHOLE-IMAGE LIGHTBOX + PAGINATION (LEVEL 2)
+   FULLSCREEN WHOLE-IMAGE LIGHTBOX:
+   1. Animated Arrow Buttons
+   2. aMicro FluidSkeleton
+   3. aMicro FadeIn Micro-Transition
+   4. Animated Pagination (Sliding Active Pill)
    ========================================= */
 .tc-stage-arrow {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
     z-index: 4;
-    width: 46px;
-    height: 46px;
+    width: 50px;
+    height: 50px;
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(12, 15, 22, 0.82);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(12, 15, 22, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     color: var(--text-primary);
-    font-size: 1.6rem;
-    line-height: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
     cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+    transition:
+        border-color 0.25s ease,
+        color 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.3s ease,
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease;
 }
 
-.tc-stage-arrow--prev {
-    left: 20px;
+.tc-stage-arrow--prev { left: 20px; }
+.tc-stage-arrow--next { right: 20px; }
+
+.arrow-icon-track {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.tc-stage-arrow--next {
-    right: 20px;
+.arrow-svg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+.tc-stage-arrow--prev .arrow-svg--echo {
+    transform: translateX(26px);
+    opacity: 0;
+}
+
+.tc-stage-arrow--next .arrow-svg--echo {
+    transform: translateX(-26px);
+    opacity: 0;
 }
 
 .tc-stage-arrow:hover:not(:disabled) {
-    border-color: var(--accent-color);
+    border-color: rgba(0, 255, 255, 0.55);
     color: var(--accent-color);
     background: rgba(0, 255, 255, 0.12);
-    transform: translateY(-50%) scale(1.06);
+    box-shadow: 0 0 24px rgba(0, 255, 255, 0.22);
+    transform: translateY(-50%) scale(1.07);
+}
+
+.tc-stage-arrow--prev:hover:not(:disabled) .arrow-svg--primary {
+    transform: translateX(-26px);
+    opacity: 0;
+}
+
+.tc-stage-arrow--prev:hover:not(:disabled) .arrow-svg--echo {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.tc-stage-arrow--next:hover:not(:disabled) .arrow-svg--primary {
+    transform: translateX(26px);
+    opacity: 0;
+}
+
+.tc-stage-arrow--next:hover:not(:disabled) .arrow-svg--echo {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.tc-stage-arrow:active:not(:disabled) {
+    transform: translateY(-50%) scale(0.93);
+}
+
+.tc-stage-arrow--prev.is-nudged {
+    animation: arrowNudgeLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tc-stage-arrow--next.is-nudged {
+    animation: arrowNudgeRight 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes arrowNudgeLeft {
+    0%   { transform: translateY(-50%) translateX(0) scale(1); }
+    40%  { transform: translateY(-50%) translateX(-6px) scale(0.94); }
+    100% { transform: translateY(-50%) translateX(0) scale(1); }
+}
+
+@keyframes arrowNudgeRight {
+    0%   { transform: translateY(-50%) translateX(0) scale(1); }
+    40%  { transform: translateY(-50%) translateX(6px) scale(0.94); }
+    100% { transform: translateY(-50%) translateX(0) scale(1); }
 }
 
 .tc-stage-arrow:disabled {
-    opacity: 0.24;
+    opacity: 0.22;
     cursor: not-allowed;
 }
 
-/* Base Pagination Component (@/components/base/pagination/pagination) — Fullscreen Only */
+/* Animated Pagination Component (Sliding Active Cyan Pill) */
 .u-pagination {
     width: 100%;
     max-width: 560px;
     margin: 0 auto;
     padding: 9px 14px;
-    border-radius: 14px;
+    border-radius: 16px;
     background: rgba(14, 17, 24, 0.9);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
 }
 
 .u-pagination-nav {
@@ -4600,13 +4645,34 @@ a.contact-info-value:hover {
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
-    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+    transition:
+        border-color 0.22s ease,
+        color 0.22s ease,
+        background-color 0.22s ease,
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease;
+}
+
+.u-nav-arrow {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.u-pagination-nav--prev:hover:not(:disabled) .u-nav-arrow {
+    transform: translateX(-4px);
+}
+
+.u-pagination-nav--next:hover:not(:disabled) .u-nav-arrow {
+    transform: translateX(4px);
 }
 
 .u-pagination-nav:hover:not(:disabled) {
-    border-color: rgba(0, 255, 255, 0.45);
+    border-color: rgba(0, 255, 255, 0.5);
     color: var(--accent-color);
     background: rgba(0, 255, 255, 0.1);
+}
+
+.u-pagination-nav:active:not(:disabled) {
+    transform: scale(0.95);
 }
 
 .u-pagination-nav:disabled {
@@ -4615,6 +4681,7 @@ a.contact-info-value:hover {
 }
 
 .u-pagination-pages {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -4622,7 +4689,32 @@ a.contact-info-value:hover {
     flex-wrap: nowrap;
 }
 
+.u-pagination-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 36px;
+    border-radius: 9px;
+    background: rgba(0, 255, 255, 0.14);
+    border: 1px solid rgba(0, 255, 255, 0.52);
+    box-shadow: 0 0 18px rgba(0, 255, 255, 0.22);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transition:
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease;
+    will-change: transform, width;
+}
+
+.u-pagination-pill.is-ready {
+    opacity: 1;
+}
+
 .u-page-btn {
+    position: relative;
+    z-index: 1;
     min-width: 36px;
     height: 36px;
     padding: 0 8px;
@@ -4637,22 +4729,26 @@ a.contact-info-value:hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    transition: color 0.22s ease, background-color 0.22s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .u-page-btn:hover {
     color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.u-page-btn:active {
+    transform: scale(0.9);
 }
 
 .u-page-btn.is-active {
     color: var(--accent-color);
-    background: rgba(0, 255, 255, 0.14);
-    border-color: rgba(0, 255, 255, 0.48);
-    box-shadow: 0 0 14px rgba(0, 255, 255, 0.18);
+    background: transparent;
 }
 
 .u-pagination-ellipsis {
+    position: relative;
+    z-index: 1;
     min-width: 24px;
     text-align: center;
     color: var(--text-secondary);
@@ -4666,6 +4762,16 @@ a.contact-info-value:hover {
     font-weight: 600;
     color: var(--text-secondary);
     white-space: nowrap;
+}
+
+.tc-zoom-counter.is-pop,
+.u-pagination-mobile.is-pop {
+    animation: counterPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes counterPop {
+    0%   { opacity: 0.45; transform: translateY(4px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .tc-zoom-overlay {
@@ -4736,19 +4842,115 @@ a.contact-info-value:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 72px;
+    padding: 0 78px;
 }
 
 .tc-zoom-frame {
+    position: relative;
     width: 100%;
     height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
+    border-radius: 14px;
     background: transparent;
 }
 
+/* aMicro FluidSkeleton (Organic Flowing Wave Loader) */
+.fluid-skeleton {
+    position: absolute;
+    inset: 12% 14%;
+    max-width: 680px;
+    max-height: 440px;
+    margin: auto;
+    border-radius: 22px;
+    overflow: hidden;
+    background: rgba(16, 20, 28, 0.85);
+    border: 1px solid rgba(0, 255, 255, 0.16);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 1;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.fluid-skeleton.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.fluid-skeleton-blob {
+    position: absolute;
+    border-radius: 44% 56% 62% 38% / 48% 42% 58% 52%;
+    filter: blur(36px);
+    opacity: 0.45;
+    animation: fluidMorph 4.2s ease-in-out infinite alternate;
+}
+
+.fluid-skeleton-blob--a {
+    width: 58%;
+    height: 62%;
+    top: -12%;
+    left: -8%;
+    background: radial-gradient(circle, rgba(0, 255, 255, 0.42), transparent 70%);
+}
+
+.fluid-skeleton-blob--b {
+    width: 54%;
+    height: 58%;
+    right: -10%;
+    bottom: -14%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.36), transparent 70%);
+    animation-delay: -1.8s;
+}
+
+.fluid-skeleton-wave {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        transparent 20%,
+        rgba(0, 255, 255, 0.12) 45%,
+        rgba(255, 255, 255, 0.14) 52%,
+        rgba(0, 255, 255, 0.08) 60%,
+        transparent 80%
+    );
+    transform: translateX(-100%);
+    animation: fluidWave 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.fluid-skeleton-bars {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fluid-bar {
+    display: block;
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.fluid-bar--lg { width: 58%; }
+.fluid-bar--sm { width: 34%; }
+
+@keyframes fluidMorph {
+    0%   { transform: translate(0, 0) scale(1) rotate(0deg); border-radius: 44% 56% 62% 38% / 48% 42% 58% 52%; }
+    50%  { transform: translate(16px, 10px) scale(1.08) rotate(8deg); border-radius: 58% 42% 40% 60% / 56% 60% 40% 44%; }
+    100% { transform: translate(-10px, 14px) scale(0.96) rotate(-6deg); border-radius: 46% 54% 58% 42% / 42% 52% 48% 58%; }
+}
+
+@keyframes fluidWave {
+    100% { transform: translateX(100%); }
+}
+
+/* aMicro FadeIn Micro-Transition */
 .tc-zoom-img {
     position: relative;
     z-index: 1;
@@ -4760,13 +4962,27 @@ a.contact-info-value:hover {
     border-radius: 10px;
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
     opacity: 0;
-    transform: scale(0.985);
-    transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.tc-zoom-img.is-revealed {
-    opacity: 1;
-    transform: scale(1);
+.tc-zoom-img.is-loading {
+    opacity: 0;
+}
+
+.tc-zoom-img.is-fade-in {
+    animation: amicroFadeIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes amicroFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+        filter: blur(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
 }
 
 .tc-zoom-close {
