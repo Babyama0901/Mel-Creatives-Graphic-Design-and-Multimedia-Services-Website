@@ -89,189 +89,198 @@ ul {
     padding: 0 20px;
 }
 
-/* Header */
-header {
-    padding: 1px 0;
+/* Floating Navbar (Centered Pill Dock with Sliding Active Indicator) */
+.floating-navbar-wrap {
     position: fixed;
-    top: 0;
+    top: 18px;
     left: 0;
-    width: 100%;
+    right: 0;
     z-index: 1000;
-    backdrop-filter: blur(12px);
-    background: rgba(13, 13, 13, 0.8);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.header-inner {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-/* Centered header layout */
-.header-inner.header-centered {
     justify-content: center;
+    padding: 0 16px;
+    pointer-events: none;
+    background: transparent;
+    border: none;
+    backdrop-filter: none;
+    transition: top 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.logo {
-    font-size: 1.5rem;
+.floating-navbar-wrap.is-scrolled {
+    top: 12px;
+}
+
+.floating-navbar {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    padding: 6px 8px 6px 14px;
+    border-radius: 999px;
+    background: rgba(14, 15, 19, 0.74);
+    backdrop-filter: blur(20px) saturate(165%);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        padding 0.3s ease;
+}
+
+.floating-navbar-wrap.is-scrolled .floating-navbar {
+    background: rgba(10, 11, 15, 0.86);
+    border-color: rgba(0, 255, 255, 0.22);
+    box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.7),
+        0 0 24px rgba(0, 255, 255, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* FloatingNavbarBrand */
+.floating-navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 10px 4px 2px;
+    color: var(--text-primary);
+    flex-shrink: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.floating-brand-mark {
+    width: 24px;
+    height: 22px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.floating-navbar-brand:hover .floating-brand-mark {
+    transform: scale(1.08);
+}
+
+.floating-brand-name {
+    font-size: 0.9rem;
     font-weight: 700;
     letter-spacing: -0.02em;
+    white-space: nowrap;
 }
 
-.logo .dot {
-    color: var(--accent-color);
-}
-
-/* Logo Link Styles */
-.logo-link {
-    display: flex;
+/* FloatingNavbarList + Sliding Active Indicator */
+.floating-navbar-list {
+    position: relative;
+    display: inline-flex;
     align-items: center;
-    transition: all 0.3s ease;
-    margin-left: 0;
-    justify-content: flex-start;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
 }
 
-.logo-link:hover {
-    transform: scale(1.05);
+.floating-navbar-indicator {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    height: calc(100% - 4px);
+    width: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(0, 255, 255, 0.32);
+    box-shadow: 0 0 16px rgba(0, 255, 255, 0.14);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    transition:
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease;
 }
 
-.nav-logo {
-    height: 120px;
-    width: auto;
-    object-fit: contain;
-    transition: all 0.3s ease;
+.floating-navbar-indicator.is-ready {
+    opacity: 1;
 }
 
-.nav-logo:hover {
-    filter: brightness(1.2);
-}
-
-.nav-menu {
-    flex: 0 0 auto;
-}
-
-.nav-menu ul {
-    display: flex;
+.floating-navbar-item {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
     align-items: center;
-    gap: 40px;
-    margin-right: 0;
-}
-
-/* Centered nav with distributed spacing */
-.nav-menu.nav-menu-centered ul {
-    gap: 16px;
-    margin-right: 0;
     justify-content: center;
-}
-
-.header-right {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 16px;
-}
-
-.nav-menu a {
-    font-size: 0.95rem;
-    color: var(--text-secondary);
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 0.86rem;
     font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    transition: color 0.22s ease;
 }
 
-.nav-menu a:hover {
+.floating-navbar-item:hover {
     color: var(--text-primary);
 }
 
-/* Liquid Glass Effect for Nav Buttons */
-.nav-glass-btn {
-    display: inline-block;
-    padding: 12px 28px;
-    background: rgba(30, 30, 30, 0.6);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 50px;
-    color: var(--text-secondary) !important;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    overflow: hidden;
-    box-shadow:
-        0 4px 24px rgba(0, 0, 0, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+.floating-navbar-item.is-active {
+    color: var(--accent-color);
+    font-weight: 600;
 }
 
-/* Highlighted View Portfolio Button */
-.btn-view-portfolio {
+/* FloatingNavbarActions */
+.floating-navbar-actions {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding-left: 4px;
+}
+
+.floating-navbar-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    border-radius: 999px;
     background: var(--accent-color);
-    color: #000 !important;
+    color: #000000;
+    font-size: 0.84rem;
     font-weight: 700;
-    border: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
-.btn-view-portfolio:hover {
+
+.floating-navbar-cta:hover {
     background: var(--accent-glow);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.4);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 255, 255, 0.35);
 }
 
-.nav-glass-btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 50%;
-    background: linear-gradient(180deg,
-            rgba(255, 255, 255, 0.08) 0%,
-            rgba(255, 255, 255, 0) 100%);
-    border-radius: 50px 50px 0 0;
-    pointer-events: none;
+@media (max-width: 820px) {
+    .floating-navbar-brand,
+    .floating-navbar-actions {
+        display: none;
+    }
+
+    .floating-navbar {
+        padding: 5px;
+        gap: 0;
+    }
 }
 
-.nav-glass-btn:hover {
-    background: rgba(50, 50, 50, 0.8);
-    border-color: rgba(255, 255, 255, 0.2);
-    color: var(--text-primary) !important;
-    transform: translateY(-2px);
-    box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.4),
-        0 0 20px rgba(0, 255, 255, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.15);
-}
+@media (max-width: 480px) {
+    .floating-navbar-wrap {
+        top: 12px;
+        padding: 0 10px;
+    }
 
-.nav-glass-btn:active {
-    transform: translateY(0);
-}
-
-.btn-nav {
-    padding: 10px 24px;
-    border: 1px solid var(--border-color);
-    border-radius: 100px;
-    color: var(--text-primary) !important;
-}
-
-.btn-nav:hover {
-    background: var(--text-primary);
-    color: var(--bg-color) !important;
-    border-color: var(--text-primary);
-}
-
-/* Mobile Toggle */
-.mobile-toggle {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.mobile-toggle .bar {
-    width: 24px;
-    height: 2px;
-    background: var(--text-primary);
-    transition: var(--transition);
+    .floating-navbar-item {
+        padding: 7px 10px;
+        font-size: 0.78rem;
+    }
 }
 
 /* Buttons */

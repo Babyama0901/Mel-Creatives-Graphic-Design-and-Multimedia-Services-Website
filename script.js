@@ -16,62 +16,82 @@
         }
 
         /* ==========================================================================
-           1. Mobile Navigation Menu
+           1. Floating Navbar (Sliding Active Pill & Scroll Spy)
            ========================================================================== */
-        const mobileToggle = document.querySelector('.mobile-toggle');
-        const navMenu = document.querySelector('.nav-menu');
-        const navLinks = document.querySelectorAll('.nav-menu a');
+        const floatingHeader = document.getElementById('header');
+        const floatingItems = Array.from(document.querySelectorAll('.floating-navbar-item'));
+        const floatingIndicator = document.getElementById('floating-nav-indicator');
+        const floatingSectionIds = floatingItems
+            .map((el) => el.getAttribute('data-nav-section'))
+            .filter((id) => id && document.getElementById(id));
 
-        function closeMobileMenu() {
-            if (!navMenu || !mobileToggle) return;
-            navMenu.classList.remove('active');
-            mobileToggle.setAttribute('aria-expanded', 'false');
-            const bars = mobileToggle.querySelectorAll('.bar');
-            if (bars && bars.length >= 2) {
-                bars[0].style.transform = 'none';
-                bars[1].style.transform = 'none';
-            }
+        function positionFloatingIndicator(activeEl) {
+            if (!floatingIndicator || !activeEl) return;
+            const left = activeEl.offsetLeft;
+            const width = activeEl.offsetWidth;
+            floatingIndicator.style.width = `${width}px`;
+            floatingIndicator.style.transform = `translate3d(${left}px, 0, 0)`;
+            floatingIndicator.classList.add('is-ready');
         }
 
-        function toggleMobileMenu() {
-            if (!navMenu || !mobileToggle) return;
-            const isOpen = navMenu.classList.toggle('active');
-            mobileToggle.setAttribute('aria-expanded', String(isOpen));
-            const bars = mobileToggle.querySelectorAll('.bar');
-            if (bars && bars.length >= 2) {
-                if (isOpen) {
-                    bars[0].style.transform = 'rotate(45deg) translate(5px, 6px)';
-                    bars[1].style.transform = 'rotate(-45deg) translate(5px, -6px)';
+        function setActiveFloatingNav(sectionId) {
+            let activeEl = null;
+            floatingItems.forEach((item) => {
+                const isActive = item.getAttribute('data-nav-section') === sectionId;
+                item.classList.toggle('is-active', isActive);
+                if (isActive) {
+                    item.setAttribute('aria-current', 'page');
+                    activeEl = item;
                 } else {
-                    bars[0].style.transform = 'none';
-                    bars[1].style.transform = 'none';
+                    item.removeAttribute('aria-current');
                 }
-            }
+            });
+            if (activeEl) positionFloatingIndicator(activeEl);
         }
 
-        if (mobileToggle) {
-            mobileToggle.addEventListener('click', toggleMobileMenu);
-        }
-
-        navLinks.forEach(link => {
-            link.addEventListener('click', closeMobileMenu);
-        });
-
-        // Close mobile nav on Escape or outside click
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && navMenu && navMenu.classList.contains('active')) {
-                closeMobileMenu();
-                if (mobileToggle) mobileToggle.focus();
+        function syncFloatingNavOnScroll() {
+            if (floatingHeader) {
+                floatingHeader.classList.toggle('is-scrolled', window.scrollY > 32);
             }
-        });
+            if (!floatingSectionIds.length) return;
 
-        document.addEventListener('click', (e) => {
-            if (navMenu && navMenu.classList.contains('active')) {
-                if (!navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
-                    closeMobileMenu();
+            // Match FloatingNavbar findLast(node.offsetTop - 96 <= scrollY) logic
+            const scrollPos = window.scrollY + 120;
+            let currentId = floatingSectionIds[0];
+            for (const id of floatingSectionIds) {
+                const node = document.getElementById(id);
+                if (node && node.offsetTop <= scrollPos) {
+                    currentId = id;
                 }
             }
+            // If scrolled to the very bottom, activate Contact
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+                currentId = floatingSectionIds[floatingSectionIds.length - 1];
+            }
+            setActiveFloatingNav(currentId);
+        }
+
+        floatingItems.forEach((item) => {
+            item.addEventListener('click', () => {
+                const id = item.getAttribute('data-nav-section');
+                if (id) setActiveFloatingNav(id);
+            });
         });
+
+        if (floatingItems.length) {
+            syncFloatingNavOnScroll();
+            window.addEventListener('scroll', syncFloatingNavOnScroll, { passive: true });
+            window.addEventListener('resize', () => {
+                const current = document.querySelector('.floating-navbar-item.is-active') || floatingItems[0];
+                positionFloatingIndicator(current);
+            }, { passive: true });
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    const current = document.querySelector('.floating-navbar-item.is-active') || floatingItems[0];
+                    positionFloatingIndicator(current);
+                });
+            }
+        }
 
         /* ==========================================================================
            2. Scroll Animations (GSAP with matchMedia + Fallback)

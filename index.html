@@ -71,27 +71,26 @@
 <body>
     <a class="skip-link" href="#projects">Skip to content</a>
 
-    <header id="header">
-        <div class="container header-inner">
-            <a href="#hero" class="logo-link" aria-label="Scroll to top">
-                <img src="Logo.png" alt="Mel Creatives Logo" class="nav-logo" width="160" height="40">
+    <header id="header" class="floating-navbar-wrap">
+        <nav id="primary-nav" class="floating-navbar" aria-label="Site navigation">
+            <a href="#hero" class="floating-navbar-brand" aria-label="Mel Creatives — Scroll to top">
+                <img src="Mel%20Creatives%20Favicon.svg" alt="" class="floating-brand-mark" width="26" height="24" aria-hidden="true">
+                <span class="floating-brand-name">Mel Creatives</span>
             </a>
-            <nav id="primary-nav" class="nav-menu nav-menu-centered" aria-label="Primary Navigation">
-                <ul>
-                    <li><a href="#hero" class="nav-glass-btn">Home</a></li>
-                    <li><a href="#projects" class="nav-glass-btn">Work</a></li>
-                    <li><a href="#about" class="nav-glass-btn">About</a></li>
-                    <li><a href="#contact" class="nav-glass-btn">Contact</a></li>
-                </ul>
-            </nav>
-            <div class="header-right">
-                <a href="#recent-projects" class="nav-glass-btn btn-view-portfolio">View Portfolio</a>
-                <button class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </button>
+
+            <div class="floating-navbar-list" role="tablist" aria-label="Page sections">
+                <span class="floating-navbar-indicator" id="floating-nav-indicator" aria-hidden="true"></span>
+                <a href="#hero" class="floating-navbar-item is-active" data-nav-section="hero" aria-current="page">Home</a>
+                <a href="#projects" class="floating-navbar-item" data-nav-section="projects">Work</a>
+                <a href="#about" class="floating-navbar-item" data-nav-section="about">About</a>
+                <a href="#recent-projects" class="floating-navbar-item" data-nav-section="recent-projects">Projects</a>
+                <a href="#contact" class="floating-navbar-item" data-nav-section="contact">Contact</a>
             </div>
-        </div>
+
+            <div class="floating-navbar-actions">
+                <a href="#recent-projects" class="floating-navbar-cta">View Portfolio</a>
+            </div>
+        </nav>
     </header>
 
     <!-- Ambient Spotlight Cursor Layer -->
