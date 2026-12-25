@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js" data-theme="light">
+<html lang="en">
 
 <head>
     <!-- Google tag (gtag.js) -->
@@ -8,42 +8,31 @@
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
+
         gtag('config', 'G-VKEV27GZ84');
-    </script>
-    <script>
-        // Apply saved brand theme early to prevent flash
-        (function () {
-            try {
-                var saved = localStorage.getItem('mc-theme');
-                if (saved === 'dark' || saved === 'light') {
-                    document.documentElement.setAttribute('data-theme', saved);
-                }
-            } catch (e) {}
-            document.documentElement.classList.remove('no-js');
-        })();
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mel Creatives — Designs That Pitch Ideas | Graphic Design & Multimedia</title>
+    <title>Mel Creatives | Graphic Design & Multimedia</title>
     <meta name="description"
-        content="Official portfolio of Mel Creatives (Mel Joseph Tatud) — modern, minimalist brand identity, apparel design, social media posters, editorial, and UI/UX design.">
+        content="Official Portfolio of Mel Creatives - delivering premium brand identity, packaging, and multimedia design solutions by Mel Joseph Tatud.">
     <link rel="canonical" href="https://melcreatives.vercel.app/">
-    <meta name="theme-color" content="#1D1E20">
+    <meta name="theme-color" content="#0b0b0f">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://melcreatives.vercel.app/">
-    <meta property="og:title" content="Mel Creatives — Designs That Pitch Ideas">
+    <meta property="og:title" content="Mel Creatives | Graphic Design & Multimedia">
     <meta property="og:description"
-        content="Modern, minimalist brand identity, apparel, social media graphics, and UI/UX experiences by Mel Joseph Tatud.">
+        content="Brand identity, packaging, and multimedia design by Mel Joseph Tatud. Delivering intuitive digital experiences and bold visual stories.">
     <meta property="og:image" content="https://melcreatives.vercel.app/og-image.jpg">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://melcreatives.vercel.app/">
-    <meta name="twitter:title" content="Mel Creatives — Designs That Pitch Ideas">
+    <meta name="twitter:title" content="Mel Creatives | Graphic Design & Multimedia">
     <meta name="twitter:description"
-        content="Modern, minimalist brand identity, apparel, social media graphics, and UI/UX experiences by Mel Joseph Tatud.">
+        content="Brand identity, packaging, and multimedia design by Mel Joseph Tatud. Delivering intuitive digital experiences and bold visual stories.">
     <meta name="twitter:image" content="https://melcreatives.vercel.app/og-image.jpg">
 
     <!-- JSON-LD Structured Data -->
@@ -52,10 +41,8 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Mel Joseph Tatud",
-        "alternateName": "Mel Creatives",
         "jobTitle": "UI/UX Designer & Multimedia Artist",
         "url": "https://melcreatives.vercel.app/",
-        "email": "mailto:melcreatives39@gmail.com",
         "sameAs": [
             "https://www.behance.net/meljosephtatud",
             "https://www.linkedin.com/in/meljosephtatud/",
@@ -68,59 +55,38 @@
     }
     </script>
 
-    <!-- Preload primary brand display fonts (Trap) -->
-    <link rel="preload" href="fonts/Trap-Black.otf" as="font" type="font/otf" crossorigin>
-    <link rel="preload" href="fonts/Trap-Bold.otf" as="font" type="font/otf" crossorigin>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="Mel%20Creatives%20Favicon.svg">
     <link rel="apple-touch-icon" href="Logo.png">
     <link rel="stylesheet" href="styles.css">
 
-    <!-- GSAP & ScrollTrigger -->
+    <!-- GSAP & Plugins -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 
 <body>
-    <a class="skip-link" href="#work">Skip to selected work</a>
+    <a class="skip-link" href="#projects">Skip to content</a>
 
-    <!-- Header -->
-    <header id="header" class="site-header">
+    <header id="header">
         <div class="container header-inner">
-            <a href="#hero" class="brand-logo" aria-label="Mel Creatives — Back to top">
-                <span class="brand-logo-mark" aria-hidden="true">
-                    <svg viewBox="0 0 28 24.96" fill="currentColor" focusable="false">
-                        <path d="M13.99,2.04c-5.68.04-10.59,4.05-11.69,9.61-.58,2.91-.12,5.68,1.33,8.27.09.17.19.24.4.25,1.12.02,1.98.99,1.92,2.14-.05,1.1-1.02,1.96-2.11,1.89-1.36-.08-2.24-1.39-1.81-2.68.03-.09.01-.22-.04-.3-.96-1.6-1.6-3.33-1.84-5.18-.55-4.2.51-7.96,3.27-11.19C5.49,2.43,8.11.88,11.24.28c4.21-.81,8.05.1,11.44,2.75,2.58,2.02,4.24,4.66,4.96,7.86.8,3.56.28,6.95-1.53,10.13-.11.19-.15.34-.08.57.35,1.12-.33,2.3-1.46,2.58-1.13.28-2.26-.44-2.5-1.58-.26-1.25.67-2.41,1.98-2.46.15,0,.22-.06.29-.18.88-1.55,1.4-3.21,1.55-4.98.48-5.87-3.42-11.22-9.17-12.59-.31-.07-.62-.14-.94-.17-.6-.07-1.2-.12-1.79-.17Z"/>
-                        <path d="M17.79,13.74c-.28.25-.52.45-.74.66-.06.06-.08.16-.1.24-.24.92-.47,1.85-.71,2.77,0,.03-.02.06-.04.12-1.19-.66-2.41-.84-3.67-.17,0-.02-.02-.03-.02-.05,1.82-4.11,3.63-8.21,5.47-12.37.34,1.23.73,2.39,1.68,3.23.96.85,2.14,1.13,3.38,1.29v8.45c-2.25.16-3.91,1.35-5.25,3.18v-7.35Z"/>
-                        <path d="M11.74,16.93c-.19-.74-.38-1.44-.55-2.14-.06-.26-.17-.45-.39-.6-.18-.12-.34-.26-.53-.41v7.23l-.04.02c-.06-.08-.12-.16-.18-.23-.58-.73-1.2-1.43-1.99-1.96-.89-.6-1.87-.9-2.93-.98-.05,0-.09-.01-.17-.02v-.23c0-2.64,0-5.29,0-7.93,0-.17.04-.23.22-.26.92-.14,1.81-.4,2.62-.87.98-.56,1.56-1.44,1.92-2.47.2-.59.32-1.21.48-1.82,0-.02.02-.04.04-.08.04.08.07.13.1.19,1.16,2.53,2.31,5.07,3.47,7.6.06.12.06.22,0,.35-.65,1.46-1.3,2.93-1.95,4.39-.03.06-.06.12-.11.22Z"/>
-                        <path d="M14.04,24.94v-2.8c.36-.1.46-.21.42-.5-.03-.24-.23-.39-.51-.38-.27,0-.45.16-.47.4-.03.27.08.39.42.46v2.84c-.87-1.17-1.71-2.29-2.57-3.44.36-.65.69-1.32,1.08-1.95.28-.46.67-.8,1.23-.92.42-.09.8.02,1.14.24.42.26.74.62.98,1.05.26.48.52.96.76,1.45.03.06.04.18,0,.23-.8,1.09-1.62,2.18-2.43,3.26,0,.01-.02.02-.06.05Z"/>
-                    </svg>
-                </span>
-                <span class="brand-wordmark"><strong>Mel</strong> Creatives</span>
+            <a href="#hero" class="logo-link" aria-label="Scroll to top">
+                <img src="Logo.png" alt="Mel Creatives Logo" class="nav-logo" width="160" height="40">
             </a>
-
-            <nav id="primary-nav" class="nav-menu" aria-label="Primary Navigation">
+            <nav id="primary-nav" class="nav-menu nav-menu-centered" aria-label="Primary Navigation">
                 <ul>
-                    <li><a href="#work" class="nav-link">Work</a></li>
-                    <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="#services" class="nav-link">Services</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="#hero" class="nav-glass-btn">Home</a></li>
+                    <li><a href="#projects" class="nav-glass-btn">Work</a></li>
+                    <li><a href="#about" class="nav-glass-btn">About</a></li>
+                    <li><a href="#services" class="nav-glass-btn">Services</a></li>
                 </ul>
             </nav>
-
-            <div class="header-actions">
-                <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color palette mode" title="Toggle White / Dark Gray Brand Mode">
-                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-                    </svg>
-                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                </button>
-                <a href="#contact" class="btn btn-brand btn-sm header-cta">Start a Project</a>
-                <button type="button" class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+            <div class="header-right">
+                <a href="#recent-projects" class="nav-glass-btn btn-view-portfolio">View Portfolio</a>
+                <button class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
                     <span class="bar"></span>
                     <span class="bar"></span>
                 </button>
@@ -129,672 +95,620 @@
     </header>
 
     <main>
-        <!-- 1. Hero (Brand Manual Dark Charcoal + Aqua/Cyan Gradient + Pattern 1) -->
+        <!-- 1. Landing Page (Hero) -->
         <section id="hero" class="hero">
-            <div class="hero-pattern" aria-hidden="true"></div>
-            <div class="hero-grid-overlay" aria-hidden="true"></div>
-            <div class="container hero-inner">
-                <div class="hero-meta-row fade-in">
-                    <span class="availability-pill">
-                        <span class="status-dot" aria-hidden="true"></span>
-                        Available for Freelance &amp; Collaborations
-                    </span>
-                    <span class="hero-reg-marks" aria-hidden="true">× × × ×</span>
-                </div>
-
-                <h1 class="hero-title fade-in">
-                    <span class="hero-kicker">MEL CREATIVES</span>
-                    Designs That <span class="text-brand-gradient">Pitch Ideas.</span>
-                </h1>
-
-                <p class="hero-subtitle fade-in">
-                    Modern, minimalist graphic design and multimedia solutions by <strong>Mel Joseph Tatud</strong> —
-                    transforming ideas into standout brand identities, wearable apparel, social campaigns, and intuitive UI/UX.
+            <div class="container hero-content">
+                <h1 class="fade-in">Visualizing <span class="accent">Impact.</span><br>Crafting <span
+                        class="accent">Stories.</span></h1>
+                <p class="fade-in delay-1">Premium graphic design and multimedia solutions for forward-thinking brands.
                 </p>
-
-                <div class="hero-actions fade-in">
-                    <a href="#work" class="btn btn-brand">
-                        Explore Selected Work
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M7 17L17 7M7 7h10v10"></path>
-                        </svg>
-                    </a>
-                    <a href="Mel_Joseph_Tatud_CV.pdf" class="btn btn-outline-light" target="_blank" rel="noopener noreferrer" download>
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" y1="15" x2="12" y2="3"></line>
-                        </svg>
-                        Download CV
-                    </a>
+                <div class="hero-btns fade-in delay-2">
+                    <a href="#recent-projects" class="btn btn-primary">View Portfolio</a>
+                    <a href="#contact" class="btn btn-outline">Contact Me</a>
                 </div>
+            </div>
+            <div class="hero-bg" aria-hidden="true">
+                <div class="orb orb-1"></div>
+                <div class="orb orb-2"></div>
+            </div>
 
-                <div class="hero-footer-bar fade-in">
-                    <ul class="hero-disciplines" aria-label="Core design disciplines">
-                        <li>Brand Identity</li>
-                        <li>Esports &amp; Social Media</li>
-                        <li>Apparel &amp; Merch</li>
-                        <li>Editorial &amp; UI/UX</li>
-                    </ul>
-                    <a href="#work" class="scroll-cue" aria-label="Scroll down to view selected projects">
-                        <span>Scroll to projects</span>
-                        <span class="chevron-stack" aria-hidden="true">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                        </span>
-                    </a>
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator fade-in delay-3" aria-hidden="true">
+                <div class="scroll-left">
+                    <span class="scroll-text">Scroll down</span>
+                    <span class="scroll-line"></span>
+                </div>
+                <div class="scroll-mouse">
+                    <div class="mouse-body">
+                        <div class="mouse-wheel"></div>
+                    </div>
+                </div>
+                <div class="scroll-right">
+                    <span class="scroll-line"></span>
+                    <span class="scroll-text">to see projects</span>
                 </div>
             </div>
         </section>
+        <div class="section-divider" aria-hidden="true"></div>
 
-        <!-- 2. Selected Work (Unified, Filterable Portfolio) -->
-        <section id="work" class="section work-section">
+        <!-- 2. Featured Work -->
+        <section id="projects" class="work">
             <div class="container">
-                <div class="section-top">
-                    <div class="section-heading fade-in">
-                        <div class="brand-eyebrow">
-                            <span class="eyebrow-index">01</span>
-                            <span class="eyebrow-label">PORTFOLIO SHOWCASE</span>
-                        </div>
-                        <h2>Selected Work</h2>
-                        <p class="section-lead">Click any project to explore the full case study, brand manual, or visual presentation.</p>
-                    </div>
-
-                    <div class="filter-bar fade-in" role="tablist" aria-label="Filter projects by category">
-                        <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All <span class="filter-count">8</span></button>
-                        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="branding">Brand Identity</button>
-                        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="esports">Esports &amp; Social</button>
-                        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="apparel">Apparel</button>
-                        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="editorial">Editorial</button>
-                    </div>
+                <div class="section-header fade-in">
+                    <h2>Featured Projects</h2>
+                    <p>Curated Selection</p>
                 </div>
-
-                <div class="portfolio-grid" id="portfolio-grid">
-                    <!-- 1. West Esports -->
-                    <article class="project-card project-card--featured fade-up"
-                        data-category-key="esports"
-                        data-title="West Esports"
-                        data-category="Esports & Social Media"
-                        data-year="2024–2025"
-                        data-description="Comprehensive social media graphics, matchday posters, roster reveals, birthday cards, and 4th-gen jersey design for West Visayas State University's official esports organization."
-                        data-full-image="Projects/west-esports-social.jpg"
-                        tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open full case study for West Esports">
-                        <div class="project-media">
-                            <img src="Projects/west-esports-social-thumb.jpg"
-                                alt="West Esports social media campaign posters, gameday graphics, and yellow-gold identity"
-                                width="800" height="600" decoding="async">
-                            <span class="project-badge">Featured</span>
-                            <span class="project-cta-pill" aria-hidden="true">View Case Study ↗</span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-meta">
-                                <span class="project-cat">Esports &amp; Social</span>
-                                <span class="project-year">2024–2025</span>
-                            </div>
-                            <h3 class="project-title">West Esports</h3>
-                            <p class="project-excerpt">Tournament campaign posters, match results, and 4th-gen jersey concept for WVSU Leviathans.</p>
+                <div class="work-grid">
+                    <article class="work-item fade-up" data-title="West Esports" data-category="Esports & Gaming"
+                        data-year="2025" data-description="Brand identity, visual guidelines, and tournament collateral for university esports organization." tabindex="0" role="button" aria-haspopup="dialog" aria-label="View case study for West Esports">
+                        <img src="Stock%20Images/west-esports.jpg" class="work-thumb"
+                            alt="West Esports tournament visual identity and gaming branding in cyan and violet" width="800" height="1000" decoding="async">
+                        <div class="work-overlay">
+                            <span class="btn-case">View Casestudy ↗</span>
                         </div>
                     </article>
-
-                    <!-- 2. Martial Mayhem -->
-                    <article class="project-card project-card--featured fade-up"
-                        data-category-key="esports"
-                        data-title="Martial Mayhem"
-                        data-category="Esports & Social Media"
-                        data-year="2024–2025"
-                        data-description="Multi-season Mobile Legends esports team branding, Season 5 & Season 6 roster reveals, matchday graphics, victory/defeat scoreboards, and emblem variants."
-                        data-full-image="Projects/martian-mayhem-social.jpg"
-                        tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open full case study for Martial Mayhem">
-                        <div class="project-media project-media--dark">
-                            <img src="Stock%20Images/martian-mayhem.jpg"
-                                alt="Martial Mayhem white monogram emblem over dark textured waves"
-                                width="800" height="1200" loading="lazy" decoding="async">
-                            <span class="project-badge">Featured</span>
-                            <span class="project-cta-pill" aria-hidden="true">View Case Study ↗</span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-meta">
-                                <span class="project-cat">Esports &amp; Social</span>
-                                <span class="project-year">2024–2025</span>
-                            </div>
-                            <h3 class="project-title">Martial Mayhem</h3>
-                            <p class="project-excerpt">Two-season MLBB esports visual identity, roster graphics, and matchday social media system.</p>
+                    <article class="work-item fade-up delay-1" data-title="Martian Mayhem" data-category="Esports & Gaming"
+                        data-year="2024" data-description="Tournament branding, key art illustration, and broadcast graphics for an esports tournament." tabindex="0" role="button" aria-haspopup="dialog" aria-label="View case study for Martian Mayhem">
+                        <img src="Stock%20Images/martian-mayhem.jpg" class="work-thumb"
+                            alt="Martian Mayhem esports tournament key art illustration with dynamic mascot branding" width="800" height="1200" loading="lazy" decoding="async">
+                        <div class="work-overlay">
+                            <span class="btn-case">View Casestudy ↗</span>
                         </div>
                     </article>
-
-                    <!-- 3. Alima Artists' Group -->
-                    <article class="project-card project-card--featured fade-up"
-                        data-category-key="branding"
-                        data-title="Alima Artists' Group"
-                        data-category="Brand Identity"
-                        data-year="2024–2025"
-                        data-description="Complete 2024–2025 Brand Manual for WVSU's fine arts collective: logo geometry, typography guidelines, orange-black color hierarchy, print collateral, and merchandise."
-                        data-full-image="Projects/alima-artists-social.jpg"
-                        tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open full case study for Alima Artists' Group">
-                        <div class="project-media project-media--dark">
-                            <img src="Stock%20Images/alima-artists-group.jpg"
-                                alt="Alima Artists' Group minimalist white hand-wave brand emblem on dark textured surface"
-                                width="800" height="1000" loading="lazy" decoding="async">
-                            <span class="project-badge">Featured</span>
-                            <span class="project-cta-pill" aria-hidden="true">View Case Study ↗</span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-meta">
-                                <span class="project-cat">Brand Identity</span>
-                                <span class="project-year">2024–2025</span>
-                            </div>
-                            <h3 class="project-title">Alima Artists' Group</h3>
-                            <p class="project-excerpt">Full brand guidelines manual, iconography system, and event collateral for WVSU's fine arts group.</p>
+                    <article class="work-item fade-up delay-2" data-title="Alima Artists' Group"
+                        data-category="Branding" data-year="2024" data-description="Comprehensive brand identity, exhibition collateral, and social media presence for fine arts collective." tabindex="0" role="button" aria-haspopup="dialog" aria-label="View case study for Alima Artists' Group">
+                        <img src="Stock%20Images/alima-artists-group.jpg"
+                            class="work-thumb" alt="Alima Artists' Group fine arts collective brand identity and exhibition visuals" width="800" height="1000" loading="lazy" decoding="async">
+                        <div class="work-overlay">
+                            <span class="btn-case">View Casestudy ↗</span>
                         </div>
                     </article>
-
-                    <!-- 4. Mel Creatives -->
-                    <article class="project-card fade-up"
-                        data-category-key="branding"
-                        data-title="Mel Creatives"
-                        data-category="Brand Identity"
-                        data-year="2025"
-                        data-description="Personal brand identity manual built around the Bézier handle + Letter M + Pen Tool symbol, Trap & Helvetica typography, 70/20/10 Aqua-Cyan palette, custom patterns, and stationery mockups."
-                        data-full-image="Projects/mel-creatives.jpg"
-                        tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open full case study for Mel Creatives Brand Guidelines">
-                        <div class="project-media">
-                            <img src="Projects/mel-creatives-thumb.jpg"
-                                alt="Mel Creatives 2025 Brand Guidelines cover in sky blue to cyan gradient with tiled logo watermark"
-                                width="800" height="600" loading="lazy" decoding="async">
-                            <span class="project-cta-pill" aria-hidden="true">View Manual ↗</span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-meta">
-                                <span class="project-cat">Brand Identity</span>
-                                <span class="project-year">2025</span>
-                            </div>
-                            <h3 class="project-title">Mel Creatives</h3>
-                            <p class="project-excerpt">35-page personal brand guidelines, logo grid, pattern system, and stationery applications.</p>
-                        </div>
-                    </article>
-
-                    <!-- 5. Artlink App -->
-                    <article class="project-card fade-up"
-                        data-category-key="branding"
-                        data-title="Artlink App"
-                        data-category="Brand Identity"
-                        data-year="2025"
-                        data-description="Complete Brand Logo Manual for Artlink — covering emblem anatomy, safe-zone spacing, dark purple-blue palette, typography rules, and digital/merchandise applications."
-                        data-full-image="Projects/artlink-app.jpg"
-                        tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open full case study for Artlink App">
-                        <div class="project-media">
-                            <img src="Projects/artlink-app-thumb.jpg"
-                                alt="Artlink App Brand Logo Manual featuring deep violet identity and geometric emblem"
-                                width="800" height="600" loading="lazy" decoding="async">
-                            <span class="project-cta-pill" aria-hidden="true">View Manual ↗</span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-meta">
-                                <span class="project-cat">Brand Identity</span>
-                                <span class="project-year">2025</span>
-                            </div>
-                            <h3 class="project-title">Artlink App</h3>
-                            <p class="project-excerpt">Brand logo manual, visual identity rules, and real-world product mockups for a creative app.</p>
-                        </div>
-                    </article>
-
-                    <!-- 6. T-Shirt & Apparel Designs -->
-                    <article class="project-card fade-up"
-                        data-category-key="apparel"
-                        data-title="T-Shirt & Apparel Designs"
-                        data-category="Apparel Design"
-                        data-year="2025"
-                        data-description="Production-ready sublimation jerseys and direct-to-film streetwear apparel for BSEMC college merch, Batch Ryzen, and Relentless Pantheras (tees & hoodies)."
-                        data-full-image="Projects/tshirt-designs.jpg"
-                        tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open full showcase for T-Shirt and Apparel Designs">
-                        <div class="project-media project-media--top">
-                            <img src="Projects/tshirt-designs.jpg"
-                                alt="Custom sublimation jerseys and streetwear T-shirt and hoodie graphics for BSEMC, Batch Ryzen, and Relentless Pantheras"
-                                width="800" height="600" loading="lazy" decoding="async">
-                            <span class="project-cta-pill" aria-hidden="true">View Showcase ↗</span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-meta">
-                                <span class="project-cat">Apparel Design</span>
-                                <span class="project-year">2025</span>
-                            </div>
-                            <h3 class="project-title">T-Shirt &amp; Apparel Designs</h3>
-                            <p class="project-excerpt">Sublimation jerseys, DTF streetwear tees, and hoodie graphics crafted for wearability.</p>
-                        </div>
-                    </article>
-
-                    <!-- 7. Editorial Spread -->
-                    <article class="project-card fade-up"
-                        data-category-key="editorial"
-                        data-title="Editorial Spread — Yearbook"
-                        data-category="Editorial Design"
-                        data-year="2025"
-                        data-description="Hardcover yearbook cover art and structured multi-column editorial spread layouts designed for Iloilo National High School (Batch 1977)."
-                        data-full-image="Projects/editorial-spread.jpg"
-                        tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open full showcase for Editorial Spread Yearbook">
-                        <div class="project-media project-media--top">
-                            <img src="Projects/editorial-spread.jpg"
-                                alt="Iloilo National High School hardcover yearbook cover and interior multi-column spread mockups"
-                                width="800" height="600" loading="lazy" decoding="async">
-                            <span class="project-cta-pill" aria-hidden="true">View Spreads ↗</span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-meta">
-                                <span class="project-cat">Editorial Design</span>
-                                <span class="project-year">2025</span>
-                            </div>
-                            <h3 class="project-title">Editorial Spread — Yearbook</h3>
-                            <p class="project-excerpt">Hardcover publication cover design and editorial typography spreads for Iloilo National High School.</p>
-                        </div>
-                    </article>
-
-                    <!-- 8. Logo Designs -->
-                    <article class="project-card fade-up"
-                        data-category-key="branding"
-                        data-title="Logo Designs Collection"
-                        data-category="Brand Identity"
-                        data-year="2024–2025"
-                        data-description="Curated vector logo designs and mascot emblems created for school organizations, apparel labels, and competitive batch teams including Alima Artists' Group, Relentless Pantheras, and Relentless Lykaions."
-                        data-full-image="Projects/logo-design.jpg"
-                        tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open full showcase for Logo Designs Collection">
-                        <div class="project-media project-media--top">
-                            <img src="Projects/logo-design.jpg"
-                                alt="Collection of vector logos and mascot emblems for Alima Artists' Group, Relentless Pantheras, and Relentless Lykaions"
-                                width="800" height="600" loading="lazy" decoding="async">
-                            <span class="project-cta-pill" aria-hidden="true">View Collection ↗</span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-meta">
-                                <span class="project-cat">Brand Identity</span>
-                                <span class="project-year">2024–2025</span>
-                            </div>
-                            <h3 class="project-title">Logo Designs Collection</h3>
-                            <p class="project-excerpt">Minimalist icon marks and mascot emblems built for versatility across digital and print.</p>
-                        </div>
-                    </article>
-                </div>
-
-                <!-- Interactive Web & UI/UX Links Strip (Real live links, zero stock placeholders) -->
-                <div class="digital-work-block fade-up">
-                    <div class="digital-work-header">
-                        <h3>Interactive Web &amp; UI/UX Prototypes</h3>
-                        <span>Live builds &amp; Figma files</span>
-                    </div>
-                    <div class="digital-links-grid">
-                        <a href="https://babyama0901.github.io/Pag-Ambit-Interactive-Web-Comic-Book/" class="digital-link-card" target="_blank" rel="noopener noreferrer">
-                            <div class="digital-link-top">
-                                <span class="digital-tag">Live Web</span>
-                                <span class="digital-arrow" aria-hidden="true">↗</span>
-                            </div>
-                            <h4>Pag-Ambit Web Comic</h4>
-                            <p>Interactive web comic storytelling experience built for the browser.</p>
-                        </a>
-                        <a href="https://babyama0901.github.io/Team-Lykaions---Digital-Portfolio-2025---BSEMC-4A/" class="digital-link-card" target="_blank" rel="noopener noreferrer">
-                            <div class="digital-link-top">
-                                <span class="digital-tag">Live Web</span>
-                                <span class="digital-arrow" aria-hidden="true">↗</span>
-                            </div>
-                            <h4>Team Lykaions Portfolio</h4>
-                            <p>Collaborative BSEMC 4A multimedia digital showcase website.</p>
-                        </a>
-                        <a href="https://www.figma.com/design/BWyl7jjKEvgWmSIcKNxrWM/EMC-204---Hardpoint-App---Tatud---Garcia?m=auto&t=QrjUIZikJ1oWFETj-6" class="digital-link-card" target="_blank" rel="noopener noreferrer">
-                            <div class="digital-link-top">
-                                <span class="digital-tag">Figma UI/UX</span>
-                                <span class="digital-arrow" aria-hidden="true">↗</span>
-                            </div>
-                            <h4>Hardpoint Mobile App</h4>
-                            <p>End-to-end mobile application interface and user flow prototype.</p>
-                        </a>
-                        <a href="https://www.figma.com/design/kRNfOmbywp8w67q1ux997u/TRAFFIC-MANAGEMENT-SECTION?node-id=1-2&t=Co9cJQGwpzxVTvyD-1" class="digital-link-card" target="_blank" rel="noopener noreferrer">
-                            <div class="digital-link-top">
-                                <span class="digital-tag">Figma UI/UX</span>
-                                <span class="digital-arrow" aria-hidden="true">↗</span>
-                            </div>
-                            <h4>Traffic Management Web UI</h4>
-                            <p>Structured public-service portal interface and navigation design.</p>
-                        </a>
-                    </div>
                 </div>
             </div>
         </section>
+        <div class="section-divider" aria-hidden="true"></div>
 
-        <div class="brand-rule" aria-hidden="true"></div>
-
-        <!-- 3. About & Experience -->
-        <section id="about" class="section about-section">
-            <div class="container">
-                <div class="section-heading fade-in">
-                    <div class="brand-eyebrow">
-                        <span class="eyebrow-index">02</span>
-                        <span class="eyebrow-label">ABOUT &amp; EXPERIENCE</span>
-                    </div>
+        <!-- 3. About Mel -->
+        <section id="about" class="about">
+            <div class="container about-inner">
+                <div class="about-content fade-in">
                     <h2>Meet Mel</h2>
-                </div>
+                    <p class="about-bio">Detail-oriented UI/UX Designer and Multimedia Artist dedicated to building intuitive, user-centric digital experiences and interactive narratives. Adept at translating complex technical requirements into streamlined user flows and engaging visual layouts. Leverages a robust background in multimedia development and brand identity to craft cohesive digital products that drive user engagement and exceed client expectations.</p>
 
-                <div class="about-grid">
-                    <div class="about-main fade-in">
-                        <p class="about-lead">
-                            I'm <strong>Mel Joseph Tatud</strong> — a Graphic Designer, UI/UX Designer, and Multimedia Artist crafting purposeful, minimalist visual systems that cut through the noise.
-                        </p>
-                        <p class="about-body">
-                            My work blends strategic clarity with meticulous craftsmanship across brand identity, custom apparel and print-on-demand merchandise, social media campaigns, editorial publications, and interactive digital products. Every project is designed to connect with real audiences and communicate core ideas effectively.
-                        </p>
-
-                        <!-- Brand Core Values from Brand Manual Page 03 -->
-                        <div class="values-strip">
-                            <div class="value-item">
-                                <h4>Purpose-Driven Modern</h4>
-                                <p>Minimalist clarity as strategy — clean visuals built to pitch your core message.</p>
-                            </div>
-                            <div class="value-item">
-                                <h4>Visionary Craftsmanship</h4>
-                                <p>Precision and passion across wearable art, brand manuals, and intuitive UI/UX.</p>
-                            </div>
-                            <div class="value-item">
-                                <h4>Innovative Partnership</h4>
-                                <p>Blending culture with innovation to craft solutions that genuinely resonate.</p>
-                            </div>
-                        </div>
-
-                        <div class="skills-block">
-                            <h3 class="subsection-label">Core Expertise</h3>
-                            <div class="skill-tags">
-                                <span class="skill-pill">Brand Identity</span>
-                                <span class="skill-pill">Adobe Creative Suite</span>
-                                <span class="skill-pill">Figma UI/UX</span>
-                                <span class="skill-pill">Apparel &amp; Merch Design</span>
-                                <span class="skill-pill">Publication &amp; Editorial</span>
-                                <span class="skill-pill">Web Design &amp; Front-End</span>
-                                <span class="skill-pill">AI-Assisted Workflows</span>
-                            </div>
-                        </div>
-
-                        <div class="experience-block">
-                            <h3 class="subsection-label">Experience</h3>
-                            <ol class="experience-list">
-                                <li class="experience-row">
-                                    <div class="exp-info">
-                                        <span class="exp-role">Graphic Designer</span>
-                                        <span class="exp-org">Iloilo National High School</span>
-                                    </div>
-                                    <span class="exp-date">Feb 2025 – Present</span>
-                                </li>
-                                <li class="experience-row">
-                                    <div class="exp-info">
-                                        <span class="exp-role">Graphic Designer</span>
-                                        <span class="exp-org">National Culture &amp; the Arts Festival Branding Committee · WVSU</span>
-                                    </div>
-                                    <span class="exp-date">Apr 2026</span>
-                                </li>
-                                <li class="experience-row">
-                                    <div class="exp-info">
-                                        <span class="exp-role">Creative Director</span>
-                                        <span class="exp-org">Alima Artists' Group · WVSU</span>
-                                    </div>
-                                    <span class="exp-date">Aug 2024 – Aug 2025</span>
-                                </li>
-                                <li class="experience-row">
-                                    <div class="exp-info">
-                                        <span class="exp-role">Creative Staff</span>
-                                        <span class="exp-org">West Esports · WVSU</span>
-                                    </div>
-                                    <span class="exp-date">Aug 2024 – Aug 2025</span>
-                                </li>
-                                <li class="experience-row">
-                                    <div class="exp-info">
-                                        <span class="exp-role">Student Content Creator</span>
-                                        <span class="exp-org">West Visayas State University</span>
-                                    </div>
-                                    <!-- TODO(owner): confirm exact dates (e.g. Apr 2023 - Sept 2023) -->
-                                    <span class="exp-date">Apr 2022 – Aug 2022</span>
-                                </li>
-                                <li class="experience-row">
-                                    <div class="exp-info">
-                                        <span class="exp-role">Layout Artist</span>
-                                        <span class="exp-org">Instamp Iloilo</span>
-                                    </div>
-                                    <span class="exp-date">Apr 2022 – Aug 2022</span>
-                                </li>
-                            </ol>
-                        </div>
+                    <div class="skill-tags">
+                        <span class="tag">Adobe Creative Suite Mastery</span>
+                        <span class="tag">Web Design/Development</span>
+                        <span class="tag">Emerging Tech - AI</span>
+                        <span class="tag">Workflows & Version Control</span>
+                        <span class="tag">Apparel & Merchandise Design</span>
+                        <span class="tag">Publication & Editorial Design</span>
+                        <span class="tag">Brand Identity</span>
                     </div>
 
-                    <aside class="about-sidebar fade-up">
-                        <div class="portrait-card">
-                            <div class="portrait-frame">
-                                <img src="about-mel.jpg" alt="Portrait of Mel Joseph Tatud, Creative Director of Mel Creatives" width="480" height="600" loading="lazy" decoding="async">
-                            </div>
-                            <div class="bio-card">
-                                <h3>Profile Details</h3>
-                                <dl class="bio-list">
-                                    <div class="bio-row">
-                                        <dt>Location</dt>
-                                        <dd>Iloilo, Philippines</dd>
-                                    </div>
-                                    <div class="bio-row">
-                                        <dt>Languages</dt>
-                                        <dd>English, Tagalog, Hiligaynon</dd>
-                                    </div>
-                                    <div class="bio-row">
-                                        <dt>University</dt>
-                                        <dd>West Visayas State University</dd>
-                                    </div>
-                                    <div class="bio-row">
-                                        <dt>Degree</dt>
-                                        <dd>BS in Entertainment &amp; Multimedia Computing</dd>
-                                    </div>
-                                </dl>
-                                <a href="Mel_Joseph_Tatud_CV.pdf" class="btn btn-brand btn-full" target="_blank" rel="noopener noreferrer" download>
-                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                        <polyline points="7 10 12 15 17 10"></polyline>
-                                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                                    </svg>
-                                    Download Full CV
-                                </a>
-                            </div>
+                    <div class="experience-list">
+                        <div class="experience-item">
+                            <div class="role">Layout Artist</div>
+                            <div class="company">Instamp Iloilo</div>
+                            <div class="year">Apr 2022 - Aug 2022</div>
                         </div>
-                    </aside>
+                        <div class="experience-item">
+                            <div class="role">Student Content Creator</div>
+                            <div class="company">West Visayas State University</div>
+                            <!-- TODO(owner): confirm correct dates (e.g. Apr 2023 - Sept 2023) -->
+                            <div class="year">Apr 2022 - Aug 2022</div>
+                        </div>
+                        <div class="experience-item">
+                            <div class="role">Creative Staff</div>
+                            <div class="company">West Esports - WVSU</div>
+                            <div class="year">Aug 2024 - Aug 2025</div>
+                        </div>
+                        <div class="experience-item">
+                            <!-- TODO(owner): confirm title -->
+                            <div class="role">Creative Director</div>
+                            <div class="company">Alima Artists' Group - WVSU</div>
+                            <div class="year">Aug 2024 - Aug 2025</div>
+                        </div>
+                        <div class="experience-item">
+                            <div class="role">Graphic Designer</div>
+                            <div class="company">National Culture and the Arts Festival Branding Committee - WVSU</div>
+                            <div class="year">Apr 2026</div>
+                        </div>
+                        <div class="experience-item">
+                            <div class="role">Graphic Designer</div>
+                            <div class="company">Iloilo National High School</div>
+                            <div class="year">Feb 2025 - Present</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual fade-in delay-1">
+                    <div class="profile-image-container">
+                        <img src="about-mel.jpg" class="profile-img-placeholder" alt="Mel Joseph Tatud - UI/UX Designer and Multimedia Artist" width="480" height="600" loading="lazy" decoding="async">
+                    </div>
+                    <div class="bio-info">
+                        <h3>Biography</h3>
+                        <ul>
+                            <li><span class="bio-label">Nationality:</span> Filipino</li>
+                            <li><span class="bio-label">Language:</span> English, Tagalog & Hiligaynon</li>
+                            <li><span class="bio-label">College:</span> West Visayas State University - Main Campus</li>
+                            <li><span class="bio-label">Course:</span> Bachelor of Science in Entertainment and
+                                Multimedia Computing</li>
+                        </ul>
+                        <a href="Mel_Joseph_Tatud_CV.pdf" class="btn-cv" target="_blank" download>
+                            <span class="cv-icon" aria-hidden="true">⬇</span> Download CV
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
+        <div class="section-divider" aria-hidden="true"></div>
 
-        <div class="brand-rule" aria-hidden="true"></div>
-
-        <!-- 4. Services (Streamlined, Brand-Aligned Capabilities) -->
-        <section id="services" class="section services-section">
+        <!-- 4. Recent Projects (Grid Layout) -->
+        <section id="recent-projects" class="recent-projects">
             <div class="container">
-                <div class="section-top">
-                    <div class="section-heading fade-in">
-                        <div class="brand-eyebrow">
-                            <span class="eyebrow-index">03</span>
-                            <span class="eyebrow-label">CAPABILITIES</span>
+                <div class="recent-projects-header fade-in">
+                    <h2>Recent Projects</h2>
+                </div>
+
+                <div class="projects-grid">
+                    <article class="project-card fade-up" data-title="Artlink App" data-category="Branding" data-year="2025" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View project details for Artlink App">
+                        <img src="Projects/artlink-app-thumb.jpg"
+                            class="project-image" alt="Artlink App brand identity and mobile UI concept" width="800" height="600" loading="lazy" decoding="async">
+                        <div class="project-info">
+                            <h3 class="project-title">Artlink App</h3>
+                            <div class="project-meta">
+                                <span class="project-category">Branding</span>
+                                <span class="project-sep"> · </span>
+                                <span class="project-date">2025</span>
+                            </div>
                         </div>
+                    </article>
+
+                    <article class="project-card fade-up delay-1" data-title="T-shirt Design" data-category="Apparel Design" data-year="2025" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View project details for T-shirt Design">
+                        <img src="Projects/tshirt-designs.jpg"
+                            class="project-image" alt="Custom screen-printed apparel typography and graphics collection" width="800" height="600" loading="lazy" decoding="async">
+                        <div class="project-info">
+                            <h3 class="project-title">T-shirt Design</h3>
+                            <div class="project-meta">
+                                <span class="project-category">Apparel Design</span>
+                                <span class="project-sep"> · </span>
+                                <span class="project-date">2025</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card fade-up delay-2" data-title="Mel Creatives" data-category="Brand Identity" data-year="2025" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View project details for Mel Creatives">
+                        <img src="Projects/mel-creatives-thumb.jpg"
+                            class="project-image" alt="Mel Creatives personal branding and visual identity system" width="800" height="600" loading="lazy" decoding="async">
+                        <div class="project-info">
+                            <h3 class="project-title">Mel Creatives</h3>
+                            <div class="project-meta">
+                                <span class="project-category">Brand Identity</span>
+                                <span class="project-sep"> · </span>
+                                <span class="project-date">2025</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card fade-up delay-3" data-title="Editorial Spread" data-category="Editorial Design" data-year="2025" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View project details for Editorial Spread">
+                        <!-- TODO(owner): confirm publication year/date for Editorial Spread -->
+                        <img src="Projects/editorial-spread.jpg"
+                            class="project-image" alt="Yearbook editorial typography and multi-column publication layout" width="800" height="600" loading="lazy" decoding="async">
+                        <div class="project-info">
+                            <h3 class="project-title">Editorial Spread</h3>
+                            <div class="project-meta">
+                                <span class="project-category">Editorial Design</span>
+                                <span class="project-sep"> · </span>
+                                <span class="project-date">2025</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card fade-up delay-4" data-title="Logo Redesign" data-category="Branding" data-year="2024" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View project details for Logo Redesign">
+                        <img src="Projects/logo-design.jpg"
+                            class="project-image" alt="Modern geometric logo redesign and vector symbol construction" width="800" height="600" loading="lazy" decoding="async">
+                        <div class="project-info">
+                            <h3 class="project-title">Logo Redesign</h3>
+                            <div class="project-meta">
+                                <span class="project-category">Branding</span>
+                                <span class="project-sep"> · </span>
+                                <span class="project-date">2024</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Scaffold cards requiring owner cover assets: hidden with data-placeholder="true" per B1 -->
+                    <!-- TODO(owner): Add real project cover image to replace placeholder -->
+                    <article class="project-card fade-up delay-5" data-title="Websites" data-category="Web Development" data-year="2025" data-placeholder="true" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View interactive website projects">
+                        <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?fm=jpg&q=60&w=800"
+                            class="project-image" alt="Curated interactive web design and digital portfolio projects" width="800" height="600" loading="lazy" decoding="async">
+                        <div class="project-info">
+                            <h3 class="project-title">Websites</h3>
+                            <div class="project-meta">
+                                <span class="project-category">Web Development</span>
+                                <span class="project-sep"> · </span>
+                                <span class="project-date">2025</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- TODO(owner): Add real project cover image to replace placeholder -->
+                    <article class="project-card fade-up delay-6" data-title="UI/UX Designs" data-category="UI/UX Design" data-year="2025" data-placeholder="true" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Figma UI/UX projects">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?fm=jpg&q=60&w=800"
+                            class="project-image" alt="Figma UI/UX design prototypes and application interfaces" width="800" height="600" loading="lazy" decoding="async">
+                        <div class="project-info">
+                            <h3 class="project-title">UI/UX Designs</h3>
+                            <div class="project-meta">
+                                <span class="project-category">UI/UX Design</span>
+                                <span class="project-sep"> · </span>
+                                <span class="project-date">2025</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <div class="section-divider" aria-hidden="true"></div>
+
+        <!-- 5. Process -->
+        <section id="process" class="process">
+            <div class="container process-inner">
+                <div class="process-image fade-in">
+                    <img src="Stock%20Images/design-process-opt.jpg" class="process-img-placeholder" alt="Creative design process and ideation workflow" width="600" height="800" loading="lazy" decoding="async">
+                </div>
+                <div class="process-content">
+                    <div class="process-header fade-in">
+                        <span class="section-badge">✦ Design process</span>
+                        <h2>Process</h2>
+                        <p>Crafting bold visuals that inspire and elevate brands, from first brief to final delivery.</p>
+                        <div class="process-btns">
+                            <a href="#contact" class="btn btn-outline-dark">Get in Touch</a>
+                            <a href="#projects" class="btn btn-outline-dark">See Projects</a>
+                        </div>
+                    </div>
+
+                    <div class="process-steps">
+                        <div class="process-step fade-up">
+                            <div class="step-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                                    <path d="M9 18h6"/>
+                                    <path d="M10 22h4"/>
+                                </svg>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-number">1</div>
+                                <h3>Define Your Vision</h3>
+                                <p>Tell me about your brand, audience and goals. We'll agree on scope, deliverables and timeline before any design work begins.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-step fade-up delay-1">
+                            <div class="step-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10 9 9 9 8 9"/>
+                                </svg>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-number">2</div>
+                                <h3>Submit Your Request</h3>
+                                <p>Send your brief through the service form or email. I'll review it, ask any follow-up questions and confirm the plan with you.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-step fade-up delay-2">
+                            <div class="step-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <circle cx="12" cy="12" r="6"/>
+                                    <circle cx="12" cy="12" r="2"/>
+                                </svg>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-number">3</div>
+                                <h3>Project Delivered</h3>
+                                <p>I design with close attention to detail and share drafts for your feedback. Small projects are typically delivered in 2–3 days; larger ones can take up to 2 weeks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="section-divider" aria-hidden="true"></div>
+
+        <!-- 6. Services -->
+        <section id="services" class="services-new">
+            <div class="container">
+                <div class="services-header">
+                    <div class="services-header-left fade-in">
+                        <span class="section-badge">✦ Design services</span>
                         <h2>Services</h2>
-                        <p class="section-lead">Focused design services built around clarity, consistency, and real-world impact.</p>
+                        <p>Helping businesses stand out with brand identity and packaging that captivates and converts effectively.</p>
+
+                        <div class="services-tags">
+                            <span class="tag">Brand Identity Design</span>
+                            <span class="tag">Branding</span>
+                            <span class="tag">Packaging Design</span>
+                            <span class="tag">Mockup Design</span>
+                        </div>
+
+                        <div class="services-btns">
+                            <a href="#contact" class="btn btn-outline-dark">Get in Touch</a>
+                            <a href="#projects" class="btn btn-outline-dark">See Projects</a>
+                        </div>
+                    </div>
+                    <div class="services-header-right fade-in delay-1">
+                        <img src="Stock%20Images/services-opt.jpg" class="services-img-placeholder" alt="Mel Creatives graphic design and multimedia services" width="600" height="800" loading="lazy" decoding="async">
                     </div>
                 </div>
 
-                <div class="services-grid">
-                    <article class="service-card fade-up">
-                        <div class="service-card-head">
-                            <span class="service-num">01</span>
-                            <span class="service-icon" aria-hidden="true">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-                                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-                                    <path d="M2 2l7.586 7.586"></path>
-                                    <circle cx="11" cy="11" r="2"></circle>
-                                </svg>
-                            </span>
-                        </div>
-                        <h3>Brand Identity &amp; Guidelines</h3>
-                        <p>Distinctive logos, vector systems, typography and color rules, and complete brand manuals so every touchpoint speaks with one cohesive voice.</p>
-                    </article>
-
-                    <article class="service-card fade-up">
-                        <div class="service-card-head">
-                            <span class="service-num">02</span>
-                            <span class="service-icon" aria-hidden="true">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                                    <polyline points="21 15 16 10 5 21"></polyline>
-                                </svg>
-                            </span>
-                        </div>
-                        <h3>Social Media &amp; Esports Graphics</h3>
-                        <p>Eye-catching campaign posters, tournament kits, matchday visuals, and event collateral tailored for organizations, creators, and teams.</p>
-                    </article>
-
-                    <article class="service-card fade-up">
-                        <div class="service-card-head">
-                            <span class="service-num">03</span>
-                            <span class="service-icon" aria-hidden="true">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path>
-                                </svg>
-                            </span>
-                        </div>
-                        <h3>Apparel &amp; Merchandise Design</h3>
-                        <p>Market-ready T-shirts, sublimation jerseys, hoodies, and print-on-demand wearable art — delivered with clean mockups and production files.</p>
-                    </article>
-
-                    <article class="service-card fade-up">
-                        <div class="service-card-head">
-                            <span class="service-num">04</span>
-                            <span class="service-icon" aria-hidden="true">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                                    <line x1="8" y1="21" x2="16" y2="21"></line>
-                                    <line x1="12" y1="17" x2="12" y2="21"></line>
-                                </svg>
-                            </span>
-                        </div>
-                        <h3>Editorial &amp; UI/UX Design</h3>
-                        <p>Structured yearbook spreads, publication layouts, Figma prototypes, and clean responsive web interfaces designed for effortless readability.</p>
-                    </article>
+                <div class="services-cards-grid">
+                    <div class="service-card-new fade-up">
+                        <div class="service-icon" aria-hidden="true">✦</div>
+                        <h3>Brand Identity</h3>
+                        <p>Crafting unique, memorable brand identities that resonate with your audience, from logos to visual systems, so every touchpoint reflects your brand's essence.</p>
+                    </div>
+                    <div class="service-card-new fade-up delay-1">
+                        <div class="service-icon" aria-hidden="true">✦</div>
+                        <h3>Brand Design</h3>
+                        <p>Creating cohesive brand graphics for social media, print and digital channels so your message looks consistent everywhere your audience finds you.</p>
+                    </div>
+                    <div class="service-card-new fade-up delay-2">
+                        <div class="service-icon" aria-hidden="true">◇</div>
+                        <h3>Package Design</h3>
+                        <p>Designing sleek, impactful packaging that looks great on the shelf and connects with your ideal customers, turning first impressions into lasting brand loyalty.</p>
+                    </div>
+                    <div class="service-card-new fade-up delay-3">
+                        <div class="service-icon" aria-hidden="true">◈</div>
+                        <h3>Mockup Design</h3>
+                        <p>Bringing your brand to life through high-fidelity product mockups, giving you a clear, realistic preview of how your packaging and visuals will look in the real world.</p>
+                    </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- 5. Contact CTA (Signature Brand Gradient Banner — Inspired by Brand Manual Finale) -->
-        <section id="contact" class="section contact-section">
-            <div class="container">
-                <div class="contact-banner fade-up">
-                    <div class="contact-banner-pattern" aria-hidden="true"></div>
-                    <div class="contact-banner-inner">
-                        <span class="contact-pill">
-                            <span class="status-dot status-dot--white" aria-hidden="true"></span>
-                            Open for Projects · 2–14 Day Turnaround
-                        </span>
-                        <h2>Ready to pitch your next big idea?</h2>
-                        <p>Whether you need a complete brand identity, custom merch drop, or a crisp UI/UX design — send a brief or reach out directly.</p>
-
-                        <div class="contact-actions">
-                            <a href="https://docs.google.com/forms/d/e/1FAIpQLSf4rSwsl5LimIEOzUa9K4RfxdIcKXD6KKOMglzXuz2yeNUulw/viewform?usp=dialog"
-                                class="btn btn-dark" target="_blank" rel="noopener noreferrer">
-                                Fill Out Project Brief
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M7 17L17 7M7 7h10v10"></path>
-                                </svg>
-                            </a>
-                            <a href="mailto:melcreatives39@gmail.com" class="btn btn-white-outline">
-                                Send an Email
-                            </a>
-                            <button type="button" id="copy-email-btn" class="btn btn-white-ghost" data-email="melcreatives39@gmail.com">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                                </svg>
-                                <span id="copy-email-label">melcreatives39@gmail.com</span>
-                            </button>
-                        </div>
-
-                        <div class="contact-socials" aria-label="Social media links">
-                            <a href="https://www.behance.net/meljosephtatud" class="social-pill" target="_blank" rel="noopener noreferrer" aria-label="Behance profile">
-                                <span>Behance</span> ↗
-                            </a>
-                            <a href="https://www.facebook.com/OfficialMlcrtvs35/" class="social-pill" target="_blank" rel="noopener noreferrer" aria-label="Facebook page">
-                                <span>Facebook</span> ↗
-                            </a>
-                            <a href="https://www.linkedin.com/in/meljosephtatud/" class="social-pill" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-                                <span>LinkedIn</span> ↗
-                            </a>
-                        </div>
+                <div class="services-marquee" aria-hidden="true">
+                    <div class="marquee-track">
+                        <span class="marquee-tag">✦ Copywriting</span>
+                        <span class="marquee-tag">✦ Brand Graphics</span>
+                        <span class="marquee-tag">✦ Brand Migration</span>
+                        <span class="marquee-tag">✦ Package Design</span>
+                        <span class="marquee-tag">✦ Branding</span>
+                        <span class="marquee-tag">✦ Slide Decks</span>
+                        <span class="marquee-tag">✦ Copywriting</span>
+                        <span class="marquee-tag">✦ Brand Graphics</span>
+                        <span class="marquee-tag">✦ Brand Migration</span>
+                        <span class="marquee-tag">✦ Package Design</span>
+                        <span class="marquee-tag">✦ Branding</span>
+                        <span class="marquee-tag">✦ Slide Decks</span>
+                    </div>
+                    <div class="marquee-track marquee-track-reverse">
+                        <span class="marquee-tag">✦ Brand Integrations</span>
+                        <span class="marquee-tag">✦ Optimization</span>
+                        <span class="marquee-tag">✦ Brand Landing Pages</span>
+                        <span class="marquee-tag">✦ Social Media</span>
+                        <span class="marquee-tag">✦ Icons</span>
+                        <span class="marquee-tag">✦ Brand Visibility</span>
+                        <span class="marquee-tag">✦ Brand Integrations</span>
+                        <span class="marquee-tag">✦ Optimization</span>
+                        <span class="marquee-tag">✦ Brand Landing Pages</span>
+                        <span class="marquee-tag">✦ Social Media</span>
+                        <span class="marquee-tag">✦ Icons</span>
+                        <span class="marquee-tag">✦ Brand Visibility</span>
                     </div>
                 </div>
             </div>
         </section>
+        <div class="section-divider" aria-hidden="true"></div>
+
+        <!-- 7. FAQ -->
+        <section id="faq" class="faq">
+            <div class="container faq-inner">
+                <div class="faq-left fade-in">
+                    <span class="section-badge">✦ FAQ'S</span>
+                    <h2>Answers</h2>
+                    <p>Find answers to common questions about my design process, services, and collaboration.</p>
+
+                    <div class="faq-image">
+                        <img src="Stock%20Images/faqs-opt.jpg" class="faq-img-placeholder" alt="Answers to frequent questions about design process and collaboration" width="600" height="800" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="faq-tags">
+                        <span class="tag">Brand Identity</span>
+                        <span class="tag">Packaging</span>
+                        <span class="tag">UI/UX & Web</span>
+                    </div>
+
+                    <a href="#contact" class="btn btn-outline-dark faq-btn">Get in Touch</a>
+                </div>
+
+                <div class="faq-accordion fade-up">
+                    <div class="accordion-item active">
+                        <button type="button" class="accordion-header" id="faq-btn-1" aria-expanded="true" aria-controls="faq-panel-1">
+                            <span>What services do you provide?</span>
+                            <span class="accordion-icon" aria-hidden="true">×</span>
+                        </button>
+                        <div class="accordion-content" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+                            <p>I specialize in brand identity and package design, with extensive experience in web design, UI/UX, and creative multimedia narratives.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button type="button" class="accordion-header" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2">
+                            <span>How do I start working with you?</span>
+                            <span class="accordion-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-content" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+                            <p>Send your brief through the service form or email. I'll review it, ask any follow-up questions and confirm the plan with you.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button type="button" class="accordion-header" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3">
+                            <span>What design tools do you use?</span>
+                            <span class="accordion-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-content" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+                            <p>I primarily use Adobe Creative Suite (Photoshop, Illustrator, After Effects), Figma for UI/UX prototyping, and modern digital design workflows.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button type="button" class="accordion-header" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4">
+                            <span>How long does a project take?</span>
+                            <span class="accordion-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-content" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+                            <p>Project timelines typically range from 2–3 days for small projects up to about 2 weeks for larger ones. I'll provide an agreed timeline during our initial consultation.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button type="button" class="accordion-header" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5">
+                            <span>Do you provide revisions?</span>
+                            <span class="accordion-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-content" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+                            <p>Yes, revisions are included. The number of rounds depends on the project scope, and we'll agree on it before starting.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button type="button" class="accordion-header" id="faq-btn-6" aria-expanded="false" aria-controls="faq-panel-6">
+                            <span>What industries do you work with?</span>
+                            <span class="accordion-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-content" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6">
+                            <p>I've worked with esports teams, student organizations, creative groups, schools and small businesses, and I'm open to other industries. <!-- TODO(owner): confirm or expand --></p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button type="button" class="accordion-header" id="faq-btn-7" aria-expanded="false" aria-controls="faq-panel-7">
+                            <span>Do you offer development services?</span>
+                            <span class="accordion-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-content" id="faq-panel-7" role="region" aria-labelledby="faq-btn-7">
+                            <p>While my primary focus is design, I coordinate front-end development and provide clean HTML/CSS/JS implementation for digital products and portfolios.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button type="button" class="accordion-header" id="faq-btn-8" aria-expanded="false" aria-controls="faq-panel-8">
+                            <span>What is your pricing structure?</span>
+                            <span class="accordion-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-content" id="faq-panel-8" role="region" aria-labelledby="faq-btn-8">
+                            <p>Pricing varies by project scope and deliverables. I offer transparent, project-based pricing tailored to your specific budget and timeline. <!-- TODO(owner): confirm retainers are really offered before adding them --></p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button type="button" class="accordion-header" id="faq-btn-9" aria-expanded="false" aria-controls="faq-panel-9">
+                            <span>Can you redesign my existing website?</span>
+                            <span class="accordion-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-content" id="faq-panel-9" role="region" aria-labelledby="faq-btn-9">
+                            <p>Absolutely! I specialize in website redesigns that modernize your online presence while maintaining brand consistency and improving user experience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="section-divider" aria-hidden="true"></div>
+
+        <!-- 8. Contact (New CTA design) -->
+        <section id="contact" class="contact-cta">
+            <div class="contact-cta-bg"></div>
+            <div class="container contact-cta-content">
+                <div class="availability-badge fade-in">
+                    <span class="status-dot"></span>
+                    Available For Work
+                </div>
+
+                <h2 class="fade-in delay-1">Curious about what we can create together? Let's bring something
+                    extraordinary to life!</h2>
+
+                <div class="cta-group fade-in delay-2">
+                    <a href="mailto:melcreatives39@gmail.com" class="btn btn-outline-dark cta-btn">Send an Email</a>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSf4rSwsl5LimIEOzUa9K4RfxdIcKXD6KKOMglzXuz2yeNUulw/viewform?usp=dialog"
+                        class="btn btn-outline-dark cta-btn" target="_blank" rel="noopener noreferrer">Send a Service
+                        Form</a>
+                </div>
+
+                <div class="social-icons fade-in delay-3">
+                    <a href="https://www.behance.net/meljosephtatud" class="social-icon" aria-label="Behance profile"
+                        target="_blank" rel="noopener noreferrer">Bē</a>
+                    <span class="social-divider"></span>
+                    <a href="https://www.facebook.com/OfficialMlcrtvs35/" class="social-icon" aria-label="Facebook page"
+                        target="_blank" rel="noopener noreferrer">Fb</a>
+                    <span class="social-divider"></span>
+                    <a href="https://www.linkedin.com/in/meljosephtatud/" class="social-icon" aria-label="LinkedIn profile"
+                        target="_blank" rel="noopener noreferrer">In</a>
+                    <span class="social-divider"></span>
+                    <a href="mailto:melcreatives39@gmail.com" class="social-icon" aria-label="Send Email">@</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Scaffold (Hidden until authentic client feedback is added) -->
+        <!-- TODO(owner): Add real client testimonials here when available -->
     </main>
 
-    <!-- Brand Manual Style Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-top">
-                <a href="#hero" class="footer-brand">MEL CREATIVES</a>
-                <p class="footer-tagline">“Designs That Pitch Ideas”</p>
-                <div class="footer-links">
-                    <a href="https://www.behance.net/meljosephtatud" target="_blank" rel="noopener noreferrer" aria-label="Behance">Behance</a>
-                    <a href="https://www.facebook.com/OfficialMlcrtvs35/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
-                    <a href="https://www.linkedin.com/in/meljosephtatud/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
-                </div>
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">MEL CREATIVES</div>
+            <div class="social-links">
+                <!-- TODO(owner): Instagram URL -->
+                <a href="https://www.facebook.com/OfficialMlcrtvs35/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+                <a href="https://www.behance.net/meljosephtatud" target="_blank" rel="noopener noreferrer" aria-label="Behance">Behance</a>
+                <a href="https://www.linkedin.com/in/meljosephtatud/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
             </div>
             <div class="footer-bottom">
-                <p>&copy; <span id="current-year">2026</span> Mel Creatives — Mel Joseph Tatud. All rights reserved. Please do not reuse artwork without permission.</p>
-                <p class="privacy-note">Anonymous traffic analytics via Google Analytics.</p>
+                <p class="copyright">&copy; <span id="current-year">2026</span> Mel Creatives. All rights reserved. Please do not reuse assets without permission.</p>
+                <p class="privacy-note">Anonymous traffic analytics powered by Google Analytics.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Toast Notification (for Copy Email feedback) -->
-    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <!-- Project Overlay -->
+    <div id="project-overlay" class="project-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+        <div class="project-overlay-glass"></div>
 
-    <!-- Case Study Lightbox Modal -->
-    <div id="project-overlay" class="project-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" aria-hidden="true">
-        <div class="project-overlay-backdrop"></div>
-
-        <div class="overlay-shell">
-            <div class="overlay-header">
-                <div class="overlay-header-left">
-                    <div class="overlay-meta">
-                        <span id="overlay-category" class="overlay-badge"></span>
-                        <span id="overlay-year" class="overlay-year"></span>
-                        <span id="header-counter" class="overlay-counter-inline"></span>
-                    </div>
-                    <h2 id="overlay-title"></h2>
-                </div>
-                <div class="overlay-header-actions">
-                    <button type="button" id="overlay-zoom" class="overlay-tool-btn" aria-pressed="false" title="Toggle wider presentation view">
-                        Expand View
-                    </button>
-                    <button type="button" id="overlay-close" class="overlay-close-btn" aria-label="Close case study viewer">
-                        <span aria-hidden="true">×</span>
-                        <span class="close-label">Close</span>
-                    </button>
+        <div class="overlay-header">
+            <div class="overlay-header-left">
+                <h2 id="overlay-title"></h2>
+                <div class="overlay-meta">
+                    <span id="overlay-category"></span>
+                    <span class="meta-divider">•</span>
+                    <span id="overlay-year"></span>
+                    <span class="meta-divider">•</span>
+                    <span id="header-counter" class="header-counter"></span>
                 </div>
             </div>
+            <button id="overlay-close" class="overlay-close-btn" aria-label="Close Project Details">
+                <span class="close-icon" aria-hidden="true">×</span>
+                <span class="close-text">Close</span>
+            </button>
+        </div>
 
-            <div class="overlay-body" id="overlay-body">
-                <div class="overlay-content-container" id="overlay-content">
-                    <!-- Dynamic case study brief + full-resolution presentation injected by script.js -->
-                </div>
-            </div>
+        <div class="overlay-content-container">
+            <!-- Images and case study details injected by script.js -->
+        </div>
 
-            <div class="overlay-footer">
-                <button type="button" id="overlay-prev" class="overlay-nav-btn" aria-label="Previous project">
-                    <span aria-hidden="true">←</span>
-                    <span class="nav-label">Previous</span>
-                </button>
-                <div class="overlay-progress">
-                    <span id="current-index">1</span> / <span id="total-projects">8</span>
-                </div>
-                <button type="button" id="overlay-next" class="overlay-nav-btn" aria-label="Next project">
-                    <span class="nav-label">Next</span>
-                    <span aria-hidden="true">→</span>
-                </button>
+        <div class="overlay-footer">
+            <button id="overlay-prev" class="overlay-nav-btn prev-btn" aria-label="Previous Project">
+                <span class="nav-arrow" aria-hidden="true">←</span>
+                <span class="nav-text">Previous Project</span>
+            </button>
+            <div class="overlay-counter">
+                <span id="current-index">1</span> / <span id="total-projects">1</span>
             </div>
+            <button id="overlay-next" class="overlay-nav-btn next-btn" aria-label="Next Project">
+                <span class="nav-text">Next Project</span>
+                <span class="nav-arrow" aria-hidden="true">→</span>
+            </button>
         </div>
     </div>
 </body>
