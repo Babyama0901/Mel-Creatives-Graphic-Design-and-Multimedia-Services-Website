@@ -81,8 +81,9 @@
             <div class="floating-navbar-list" role="tablist" aria-label="Page sections">
                 <span class="floating-navbar-indicator" id="floating-nav-indicator" aria-hidden="true"></span>
                 <a href="#hero" class="floating-navbar-item is-active" data-nav-section="hero" aria-current="page">Home</a>
-                <a href="#projects" class="floating-navbar-item" data-nav-section="projects">Projects</a>
+                <a href="#projects" class="floating-navbar-item" data-nav-section="projects">Featured</a>
                 <a href="#about" class="floating-navbar-item" data-nav-section="about">About</a>
+                <a href="#recent-projects" class="floating-navbar-item" data-nav-section="recent-projects">Projects</a>
                 <a href="#contact" class="floating-navbar-item" data-nav-section="contact">Contact</a>
             </div>
 
@@ -105,24 +106,24 @@
 
     <main>
         <!-- 1. Landing Page (Hero) -->
-        <section id="hero" class="hero" data-parallax-section>
-            <div class="container hero-content" data-parallax="-26">
-                <h1 class="fade-in">Visualizing <span class="accent">Impact.</span><br>Crafting <span
+        <section id="hero" class="hero">
+            <div class="container hero-content">
+                <h1 data-scroll-reveal="up" data-reveal-delay="0">Visualizing <span class="accent">Impact.</span><br>Crafting <span
                         class="accent">Stories.</span></h1>
-                <p class="fade-in delay-1">Premium graphic design and multimedia solutions for forward-thinking brands.
+                <p data-scroll-reveal="up" data-reveal-delay="90">Premium graphic design and multimedia solutions for forward-thinking brands.
                 </p>
-                <div class="hero-btns fade-in delay-2">
+                <div class="hero-btns" data-scroll-reveal="up" data-reveal-delay="180">
                     <a href="#projects" class="btn btn-primary">View Portfolio</a>
                     <a href="#contact" class="btn btn-outline">Contact Me</a>
                 </div>
             </div>
             <div class="hero-bg" aria-hidden="true">
-                <div class="orb orb-1" data-parallax="58"></div>
-                <div class="orb orb-2" data-parallax="-48"></div>
+                <div class="orb orb-1"></div>
+                <div class="orb orb-2"></div>
             </div>
 
             <!-- Scroll Indicator -->
-            <div class="scroll-indicator fade-in delay-3" data-parallax="-14" aria-hidden="true">
+            <div class="scroll-indicator" data-scroll-reveal="up" data-reveal-delay="260" aria-hidden="true">
                 <div class="scroll-left">
                     <span class="scroll-text">Scroll down</span>
                     <span class="scroll-line"></span>
@@ -140,26 +141,20 @@
         </section>
         <div class="section-divider" aria-hidden="true"></div>
 
-        <!-- 2. Animated Bento Grid (All Projects + Title Carry & Paginated Viewer) -->
-        <section id="projects" class="work tc-section bento-section" data-parallax-section>
+        <!-- 2. Featured Projects (Separated Animated Bento Grid) -->
+        <section id="projects" class="work tc-section bento-section">
             <div class="container">
-                <div class="bento-header fade-in" data-parallax="-14">
+                <div class="bento-header" data-scroll-reveal="up">
                     <div class="bento-header-text">
-                        <h2 class="tc-index-heading">Projects</h2>
-                        <p class="bento-subtitle">Click any project to explore its Bento gallery, then click any image to inspect full screen.</p>
-                    </div>
-                    <div class="bento-filters" role="tablist" aria-label="Filter projects by discipline">
-                        <button type="button" class="bento-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count">6</span></button>
-                        <button type="button" class="bento-filter-btn" data-filter="esports" role="tab" aria-selected="false">Esports</button>
-                        <button type="button" class="bento-filter-btn" data-filter="branding" role="tab" aria-selected="false">Branding</button>
-                        <button type="button" class="bento-filter-btn" data-filter="print" role="tab" aria-selected="false">Apparel &amp; Editorial</button>
+                        <h2 class="tc-index-heading">Featured Projects</h2>
+                        <p class="bento-subtitle">Signature esports branding and visual identity systems. Click any project to view its Bento gallery.</p>
                     </div>
                 </div>
 
-                <ul class="bento-grid" id="projects-bento-grid" aria-label="Portfolio Projects Bento Grid">
+                <ul class="bento-grid" id="featured-bento-grid" aria-label="Featured Projects Bento Grid">
                     <!-- 1. West Esports (Hero Featured Tile) -->
-                    <li class="bento-slot bento-slot--hero" data-bento-group="esports" data-parallax="18">
-                        <article class="tc-card bento-card spotlight-card fade-up"
+                    <li class="bento-slot bento-slot--hero" data-scroll-reveal="scale" data-reveal-delay="0">
+                        <article class="tc-card bento-card spotlight-card"
                             data-spotlight
                             data-story-id="west-esports"
                             data-title="West Esports"
@@ -171,7 +166,6 @@
                             tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open West Esports project gallery (17 visuals)">
                             <span class="bento-card-media media-skeleton">
                                 <img src="Projects/updated/west-esports/cover.jpg"
-                                    data-parallax-img="-24"
                                     alt="West Esports tournament visual identity and gameday poster" width="960" height="1200" decoding="async">
                             </span>
                             <span class="bento-card-scrim" aria-hidden="true"></span>
@@ -189,8 +183,8 @@
                     </li>
 
                     <!-- 2. Martial Mayhem (Tall Featured Tile) -->
-                    <li class="bento-slot bento-slot--tall" data-bento-group="esports" data-parallax="-16">
-                        <article class="tc-card bento-card spotlight-card fade-up delay-1"
+                    <li class="bento-slot bento-slot--tall" data-scroll-reveal="scale" data-reveal-delay="90">
+                        <article class="tc-card bento-card spotlight-card"
                             data-spotlight
                             data-story-id="martial-mayhem"
                             data-title="Martial Mayhem"
@@ -202,7 +196,6 @@
                             tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Martial Mayhem project gallery (25 visuals)">
                             <span class="bento-card-media media-skeleton">
                                 <img src="Projects/updated/martial-mayhem/cover.jpg"
-                                    data-parallax-img="24"
                                     alt="Martial Mayhem esports emblem and MDL Philippines branding" width="960" height="960" loading="lazy" decoding="async">
                             </span>
                             <span class="bento-card-scrim" aria-hidden="true"></span>
@@ -219,9 +212,9 @@
                         </article>
                     </li>
 
-                    <!-- 3. Alima Artists' Group (Wide Landscape Featured Tile) -->
-                    <li class="bento-slot bento-slot--wide-sm" data-bento-group="branding" data-parallax="16">
-                        <article class="tc-card bento-card bento-card--landscape spotlight-card fade-up delay-1"
+                    <!-- 3. Alima Artists' Group (Full-Width Featured Showcase Tile) -->
+                    <li class="bento-slot bento-slot--full" data-scroll-reveal="scale" data-reveal-delay="0">
+                        <article class="tc-card bento-card bento-card--landscape spotlight-card"
                             data-spotlight
                             data-story-id="alima-artists"
                             data-title="Alima Artists' Group"
@@ -233,7 +226,6 @@
                             tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Alima Artists' Group brand manual (35 slides)">
                             <span class="bento-card-media media-skeleton">
                                 <img src="Projects/updated/alima-artists/cover.jpg"
-                                    data-parallax-img="-20"
                                     alt="Alima Artists' Group Brand Manual cover" width="960" height="540" loading="lazy" decoding="async">
                             </span>
                             <span class="bento-card-scrim" aria-hidden="true"></span>
@@ -249,108 +241,15 @@
                             </span>
                         </article>
                     </li>
-
-                    <!-- 4. Mel Creatives (Wide Signature Brand Tile) -->
-                    <li class="bento-slot bento-slot--wide-lg" data-bento-group="branding" data-parallax="-18">
-                        <article class="tc-card bento-card bento-card--landscape spotlight-card fade-up delay-2"
-                            data-spotlight
-                            data-story-id="mel-creatives"
-                            data-title="Mel Creatives"
-                            data-kicker="Brand Identity · 2025"
-                            data-category="Brand Identity"
-                            data-year="2025"
-                            data-description="Personal 35-page brand guidelines manual featuring the Bézier-handle + M + Pen Tool geometric mark, typography system, Aqua-Cyan color rules, patterns, and stationery."
-                            data-full-image="Projects/updated/mel-creatives/01.jpg"
-                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Mel Creatives brand guidelines (35 slides)">
-                            <span class="bento-card-media media-skeleton">
-                                <img src="Projects/updated/mel-creatives/cover.jpg"
-                                    data-parallax-img="20"
-                                    alt="Mel Creatives Brand Guidelines 2025 identity manual cover" width="960" height="540" loading="lazy" decoding="async">
-                            </span>
-                            <span class="bento-card-scrim" aria-hidden="true"></span>
-                            <span class="bento-card-top">
-                                <span class="bento-badge">Identity Manual</span>
-                                <span class="bento-count-pill">35 Slides</span>
-                            </span>
-                            <span class="bento-card-content">
-                                <span class="tc-card-kicker">Brand Identity · 2025</span>
-                                <span class="tc-card-title">Mel Creatives</span>
-                                <span class="bento-card-desc">Personal visual identity system, grids, typography &amp; stationery.</span>
-                                <span class="tc-card-hint" aria-hidden="true">Explore gallery ↗</span>
-                            </span>
-                        </article>
-                    </li>
-
-                    <!-- 5. T-shirt Design (Half Bento Tile) -->
-                    <li class="bento-slot bento-slot--half" data-bento-group="print" data-parallax="16">
-                        <article class="tc-card bento-card spotlight-card fade-up delay-1"
-                            data-spotlight
-                            data-story-id="tshirt-design"
-                            data-title="T-shirt Design"
-                            data-kicker="Apparel Design · 2025"
-                            data-category="Apparel Design"
-                            data-year="2025"
-                            data-description="Custom sublimation jerseys, direct-to-film streetwear tees, and hoodie graphics created for BSEMC college merch, Batch Ryzen, and Relentless Pantheras."
-                            data-full-image="Projects/updated/tshirt-designs/01.jpg"
-                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open T-shirt Design gallery (6 designs)">
-                            <span class="bento-card-media media-skeleton">
-                                <img src="Projects/updated/tshirt-designs/cover.jpg"
-                                    data-parallax-img="-22"
-                                    alt="Relentless Pantheras black apparel mockup and custom streetwear collection" width="960" height="750" loading="lazy" decoding="async">
-                            </span>
-                            <span class="bento-card-scrim" aria-hidden="true"></span>
-                            <span class="bento-card-top">
-                                <span class="bento-badge">Apparel</span>
-                                <span class="bento-count-pill">6 Designs</span>
-                            </span>
-                            <span class="bento-card-content">
-                                <span class="tc-card-kicker">Apparel Design · 2025</span>
-                                <span class="tc-card-title">T-shirt Design</span>
-                                <span class="bento-card-desc">Sublimation jerseys, hoodies &amp; streetwear mockups.</span>
-                                <span class="tc-card-hint" aria-hidden="true">Explore gallery ↗</span>
-                            </span>
-                        </article>
-                    </li>
-
-                    <!-- 6. Editorial Spread (Half Bento Tile) -->
-                    <li class="bento-slot bento-slot--half" data-bento-group="print" data-parallax="-16">
-                        <article class="tc-card bento-card spotlight-card fade-up delay-2"
-                            data-spotlight
-                            data-story-id="editorial-spread"
-                            data-title="Editorial Spread"
-                            data-kicker="Editorial Design · 2025"
-                            data-category="Editorial Design"
-                            data-year="2025"
-                            data-description="Hardcover publication cover design and structured multi-column yearbook editorial spreads crafted for Iloilo High School — The Ilonggo (Batch 1977)."
-                            data-full-image="Projects/updated/editorial-spread/01.jpg"
-                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Editorial Spread gallery (3 spreads)">
-                            <span class="bento-card-media media-skeleton">
-                                <img src="Projects/updated/editorial-spread/cover.jpg"
-                                    data-parallax-img="22"
-                                    alt="Iloilo High School The Ilonggo Batch 1977 hardcover yearbook mockup" width="960" height="720" loading="lazy" decoding="async">
-                            </span>
-                            <span class="bento-card-scrim" aria-hidden="true"></span>
-                            <span class="bento-card-top">
-                                <span class="bento-badge">Publication</span>
-                                <span class="bento-count-pill">3 Spreads</span>
-                            </span>
-                            <span class="bento-card-content">
-                                <span class="tc-card-kicker">Editorial Design · 2025</span>
-                                <span class="tc-card-title">Editorial Spread</span>
-                                <span class="bento-card-desc">The Ilonggo Batch 1977 hardcover &amp; multi-column layouts.</span>
-                                <span class="tc-card-hint" aria-hidden="true">Explore gallery ↗</span>
-                            </span>
-                        </article>
-                    </li>
                 </ul>
             </div>
         </section>
         <div class="section-divider" aria-hidden="true"></div>
 
         <!-- 3. About Mel -->
-        <section id="about" class="about" data-parallax-section>
+        <section id="about" class="about">
             <div class="container about-inner">
-                <div class="about-content fade-in" data-parallax="-16">
+                <div class="about-content" data-scroll-reveal="left">
                     <h2>Meet Mel</h2>
                     <p class="about-bio">Detail-oriented UI/UX Designer and Multimedia Artist dedicated to building intuitive, user-centric digital experiences and interactive narratives. Adept at translating complex technical requirements into streamlined user flows and engaging visual layouts. Leverages a robust background in multimedia development and brand identity to craft cohesive digital products that drive user engagement and exceed client expectations.</p>
 
@@ -373,8 +272,7 @@
                         <div class="experience-item">
                             <div class="role">Student Content Creator</div>
                             <div class="company">West Visayas State University</div>
-                            <!-- TODO(owner): confirm correct dates (e.g. Apr 2023 - Sept 2023) -->
-                            <div class="year">Apr 2022 - Aug 2022</div>
+                            <div class="year">Aug 2023 - Sept 2023</div>
                         </div>
                         <div class="experience-item">
                             <div class="role">Creative Staff</div>
@@ -382,7 +280,6 @@
                             <div class="year">Aug 2024 - Aug 2025</div>
                         </div>
                         <div class="experience-item">
-                            <!-- TODO(owner): confirm title -->
                             <div class="role">Creative Director</div>
                             <div class="company">Alima Artists' Group - WVSU</div>
                             <div class="year">Aug 2024 - Aug 2025</div>
@@ -395,15 +292,15 @@
                         <div class="experience-item">
                             <div class="role">Graphic Designer</div>
                             <div class="company">Iloilo National High School</div>
-                            <div class="year">Feb 2025 - Present</div>
+                            <div class="year">Feb 2025 - Oct 2026</div>
                         </div>
                     </div>
                 </div>
-                <div class="about-visual fade-in delay-1" data-parallax="24">
-                    <div class="profile-image-container">
-                        <img src="about-mel.jpg" class="profile-img-placeholder" data-parallax-img="-28" alt="Mel Joseph Tatud - UI/UX Designer and Multimedia Artist" width="480" height="600" loading="lazy" decoding="async">
+                <div class="about-visual">
+                    <div class="profile-image-container" data-scroll-reveal="right" data-reveal-delay="80">
+                        <img src="about-mel.jpg" class="profile-img-placeholder" alt="Mel Joseph Tatud - UI/UX Designer and Multimedia Artist" width="480" height="600" loading="lazy" decoding="async">
                     </div>
-                    <div class="bio-info spotlight-card" data-spotlight>
+                    <div class="bio-info spotlight-card" data-spotlight data-scroll-reveal="up" data-reveal-delay="140">
                         <h3>Biography</h3>
                         <ul>
                             <li><span class="bio-label">Nationality:</span> Filipino</li>
@@ -421,12 +318,117 @@
         </section>
         <div class="section-divider" aria-hidden="true"></div>
 
-        <!-- 4. Contact Section (Contact-01 Split Layout) -->
-        <section id="contact" class="contact-01" data-parallax-section>
+        <!-- 4. Recent Projects (Separated Animated Bento Grid) -->
+        <section id="recent-projects" class="recent-projects tc-section bento-section">
+            <div class="container">
+                <div class="bento-header" data-scroll-reveal="up">
+                    <div class="bento-header-text">
+                        <h2 class="tc-index-heading">Projects</h2>
+                        <p class="bento-subtitle">Personal branding, custom apparel collections, and editorial publication design.</p>
+                    </div>
+                </div>
+
+                <ul class="bento-grid" id="projects-bento-grid" aria-label="Additional Projects Bento Grid">
+                    <!-- 1. Mel Creatives (Full-Width Brand Showcase Tile) -->
+                    <li class="bento-slot bento-slot--full" data-scroll-reveal="scale" data-reveal-delay="0">
+                        <article class="tc-card bento-card bento-card--landscape spotlight-card"
+                            data-spotlight
+                            data-story-id="mel-creatives"
+                            data-title="Mel Creatives"
+                            data-kicker="Brand Identity · 2025"
+                            data-category="Brand Identity"
+                            data-year="2025"
+                            data-description="Personal 35-page brand guidelines manual featuring the Bézier-handle + M + Pen Tool geometric mark, typography system, Aqua-Cyan color rules, patterns, and stationery."
+                            data-full-image="Projects/updated/mel-creatives/01.jpg"
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Mel Creatives brand guidelines (35 slides)">
+                            <span class="bento-card-media media-skeleton">
+                                <img src="Projects/updated/mel-creatives/cover.jpg"
+                                    alt="Mel Creatives Brand Guidelines 2025 identity manual cover" width="960" height="540" loading="lazy" decoding="async">
+                            </span>
+                            <span class="bento-card-scrim" aria-hidden="true"></span>
+                            <span class="bento-card-top">
+                                <span class="bento-badge">Identity Manual</span>
+                                <span class="bento-count-pill">35 Slides</span>
+                            </span>
+                            <span class="bento-card-content">
+                                <span class="tc-card-kicker">Brand Identity · 2025</span>
+                                <span class="tc-card-title">Mel Creatives</span>
+                                <span class="bento-card-desc">Personal visual identity system, grids, typography &amp; stationery.</span>
+                                <span class="tc-card-hint" aria-hidden="true">Explore gallery ↗</span>
+                            </span>
+                        </article>
+                    </li>
+
+                    <!-- 2. T-shirt Design (Half Bento Tile) -->
+                    <li class="bento-slot bento-slot--half" data-scroll-reveal="scale" data-reveal-delay="0">
+                        <article class="tc-card bento-card spotlight-card"
+                            data-spotlight
+                            data-story-id="tshirt-design"
+                            data-title="T-shirt Design"
+                            data-kicker="Apparel Design · 2025"
+                            data-category="Apparel Design"
+                            data-year="2025"
+                            data-description="Custom sublimation jerseys, direct-to-film streetwear tees, and hoodie graphics created for BSEMC college merch, Batch Ryzen, and Relentless Pantheras."
+                            data-full-image="Projects/updated/tshirt-designs/01.jpg"
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open T-shirt Design gallery (6 designs)">
+                            <span class="bento-card-media media-skeleton">
+                                <img src="Projects/updated/tshirt-designs/cover.jpg"
+                                    alt="Relentless Pantheras black apparel mockup and custom streetwear collection" width="960" height="750" loading="lazy" decoding="async">
+                            </span>
+                            <span class="bento-card-scrim" aria-hidden="true"></span>
+                            <span class="bento-card-top">
+                                <span class="bento-badge">Apparel</span>
+                                <span class="bento-count-pill">6 Designs</span>
+                            </span>
+                            <span class="bento-card-content">
+                                <span class="tc-card-kicker">Apparel Design · 2025</span>
+                                <span class="tc-card-title">T-shirt Design</span>
+                                <span class="bento-card-desc">Sublimation jerseys, hoodies &amp; streetwear mockups.</span>
+                                <span class="tc-card-hint" aria-hidden="true">Explore gallery ↗</span>
+                            </span>
+                        </article>
+                    </li>
+
+                    <!-- 3. Editorial Spread (Half Bento Tile) -->
+                    <li class="bento-slot bento-slot--half" data-scroll-reveal="scale" data-reveal-delay="90">
+                        <article class="tc-card bento-card spotlight-card"
+                            data-spotlight
+                            data-story-id="editorial-spread"
+                            data-title="Editorial Spread"
+                            data-kicker="Editorial Design · 2025"
+                            data-category="Editorial Design"
+                            data-year="2025"
+                            data-description="Hardcover publication cover design and structured multi-column yearbook editorial spreads crafted for Iloilo High School — The Ilonggo (Batch 1977)."
+                            data-full-image="Projects/updated/editorial-spread/01.jpg"
+                            tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Editorial Spread gallery (3 spreads)">
+                            <span class="bento-card-media media-skeleton">
+                                <img src="Projects/updated/editorial-spread/cover.jpg"
+                                    alt="Iloilo High School The Ilonggo Batch 1977 hardcover yearbook mockup" width="960" height="720" loading="lazy" decoding="async">
+                            </span>
+                            <span class="bento-card-scrim" aria-hidden="true"></span>
+                            <span class="bento-card-top">
+                                <span class="bento-badge">Publication</span>
+                                <span class="bento-count-pill">3 Spreads</span>
+                            </span>
+                            <span class="bento-card-content">
+                                <span class="tc-card-kicker">Editorial Design · 2025</span>
+                                <span class="tc-card-title">Editorial Spread</span>
+                                <span class="bento-card-desc">The Ilonggo Batch 1977 hardcover &amp; multi-column layouts.</span>
+                                <span class="tc-card-hint" aria-hidden="true">Explore gallery ↗</span>
+                            </span>
+                        </article>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <div class="section-divider" aria-hidden="true"></div>
+
+        <!-- 5. Contact Section (Contact-01 Split Layout) -->
+        <section id="contact" class="contact-01">
             <div class="container">
                 <div class="contact-01-grid">
                     <!-- Left Column: Info & Direct Channels -->
-                    <div class="contact-01-info fade-in" data-parallax="-16">
+                    <div class="contact-01-info" data-scroll-reveal="left">
                         <h2>Let's bring something <span class="accent">extraordinary</span> to life.</h2>
                         <p class="contact-01-lead">
                             Have a brand identity, esports campaign, apparel drop, or UI/UX project in mind? Reach out directly or send a quick inquiry and I'll reply within 24–48 hours.
@@ -442,9 +444,9 @@
                                 </div>
                                 <div class="contact-info-text">
                                     <span class="contact-info-label">Email</span>
-                                    <a href="mailto:melcreatives39@gmail.com" class="contact-info-value">melcreatives39@gmail.com</a>
+                                    <a href="mailto:melcreatives.design@gmail.com" class="contact-info-value">melcreatives.design@gmail.com</a>
                                 </div>
-                                <button type="button" id="copy-email-btn" class="contact-copy-btn" data-email="melcreatives39@gmail.com" aria-label="Copy email address">
+                                <button type="button" id="copy-email-btn" class="contact-copy-btn" data-email="melcreatives.design@gmail.com" aria-label="Copy email address">
                                     Copy
                                 </button>
                             </div>
@@ -452,16 +454,15 @@
                             <div class="contact-info-card spotlight-card" data-spotlight>
                                 <div class="contact-info-icon" aria-hidden="true">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                        <polyline points="14 2 14 8 20 8"></polyline>
-                                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                                        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
                                     </svg>
                                 </div>
                                 <div class="contact-info-text">
-                                    <span class="contact-info-label">Service Request Form</span>
-                                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSf4rSwsl5LimIEOzUa9K4RfxdIcKXD6KKOMglzXuz2yeNUulw/viewform?usp=dialog"
-                                        class="contact-info-value" target="_blank" rel="noopener noreferrer">Fill out detailed brief ↗</a>
+                                    <span class="contact-info-label">Featured Projects</span>
+                                    <a href="#projects" class="contact-info-value">Explore Featured Projects ↗</a>
                                 </div>
                             </div>
 
@@ -474,14 +475,14 @@
                                 </div>
                                 <div class="contact-info-text">
                                     <span class="contact-info-label">Location</span>
-                                    <span class="contact-info-value">Iloilo, Western Visayas, Philippines</span>
+                                    <span class="contact-info-value">Santa Barbara, Iloilo, Western Visayas, Philippines</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Right Column: Quick Inquiry Form Card -->
-                    <div class="contact-01-form-card spotlight-card fade-up" data-spotlight data-parallax="22">
+                    <div class="contact-01-form-card spotlight-card" data-spotlight data-scroll-reveal="right" data-reveal-delay="100">
                         <h3>Send a Quick Inquiry</h3>
                         <p class="contact-form-note">Composes an organized brief ready to send via your email app.</p>
 
@@ -516,10 +517,6 @@
 
                             <div class="form-actions">
                                 <button type="submit" class="btn btn-primary btn-block">Send Inquiry via Email ↗</button>
-                                <a href="https://docs.google.com/forms/d/e/1FAIpQLSf4rSwsl5LimIEOzUa9K4RfxdIcKXD6KKOMglzXuz2yeNUulw/viewform?usp=dialog"
-                                    class="form-alt-link" target="_blank" rel="noopener noreferrer">
-                                    Prefer a structured form? Open Google Service Form ↗
-                                </a>
                             </div>
                             <p id="contact-form-status" class="form-status" role="status" aria-live="polite"></p>
                         </form>
@@ -547,7 +544,7 @@
                         <a href="https://www.behance.net/meljosephtatud" class="footer-social-btn" target="_blank" rel="noopener noreferrer" aria-label="Behance">Bē</a>
                         <a href="https://www.facebook.com/OfficialMlcrtvs35/" class="footer-social-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Fb</a>
                         <a href="https://www.linkedin.com/in/meljosephtatud/" class="footer-social-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">In</a>
-                        <a href="mailto:melcreatives39@gmail.com" class="footer-social-btn" aria-label="Email Mel Creatives">@</a>
+                        <a href="mailto:melcreatives.design@gmail.com" class="footer-social-btn" aria-label="Email Mel Creatives">@</a>
                     </div>
                 </div>
 
@@ -555,8 +552,9 @@
                     <h4>Navigation</h4>
                     <ul>
                         <li><a href="#hero">Home</a></li>
-                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#projects">Featured Projects</a></li>
                         <li><a href="#about">About Mel</a></li>
+                        <li><a href="#recent-projects">Projects</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
@@ -566,7 +564,7 @@
                     <ul>
                         <li><a href="#projects">West Esports</a></li>
                         <li><a href="#projects">Alima Artists' Group</a></li>
-                        <li><a href="#projects">Apparel &amp; Editorial</a></li>
+                        <li><a href="#recent-projects">Apparel &amp; Editorial</a></li>
                         <li><a href="Mel_Joseph_Tatud_CV.pdf" target="_blank" rel="noopener noreferrer" download>Download CV (PDF)</a></li>
                     </ul>
                 </div>
@@ -574,8 +572,7 @@
                 <div class="footer-03-col">
                     <h4>Start a Project</h4>
                     <ul>
-                        <li><a href="mailto:melcreatives39@gmail.com">melcreatives39@gmail.com</a></li>
-                        <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSf4rSwsl5LimIEOzUa9K4RfxdIcKXD6KKOMglzXuz2yeNUulw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Service Request Form ↗</a></li>
+                        <li><a href="mailto:melcreatives.design@gmail.com">melcreatives.design@gmail.com</a></li>
                         <li class="footer-03-status"><span class="status-dot" aria-hidden="true"></span> Open for freelance</li>
                     </ul>
                 </div>

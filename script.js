@@ -546,8 +546,9 @@
         const railThumb = document.getElementById('rail-progress-thumb');
         const railSections = [
             { id: 'hero', label: 'Overview' },
-            { id: 'projects', label: 'Projects' },
+            { id: 'projects', label: 'Featured' },
             { id: 'about', label: 'About Mel' },
+            { id: 'recent-projects', label: 'Projects' },
             { id: 'contact', label: 'Contact' }
         ].filter((s) => document.getElementById(s.id));
 
@@ -699,75 +700,42 @@
         }
 
         /* ==========================================================================
-           8. Home-to-Contact Scroll Parallax (main sections only, excludes footer)
+           8. ScrollReveal Motion Component (Home -> Contact + Project Bento Grid)
            ========================================================================== */
-        const mainParallaxRoot = document.querySelector('main');
-        const mainParallaxNodes = mainParallaxRoot
-            ? Array.from(mainParallaxRoot.querySelectorAll('[data-parallax], [data-parallax-img]'))
-            : [];
+        document.documentElement.classList.add('js-scroll-reveal');
 
-        if (mainParallaxNodes.length && !prefersReducedMotion) {
-            const parallaxStates = mainParallaxNodes.map((el) => {
-                const isImg = el.hasAttribute('data-parallax-img');
-                const speed = parseFloat(el.getAttribute(isImg ? 'data-parallax-img' : 'data-parallax') || '0');
-                const anchor = isImg ? (el.closest('section, .bento-slot, .profile-image-container') || el.parentElement || el) : el;
-                return { el, anchor, speed, current: 0, target: 0 };
+        function initScrollReveal(nodes, rootEl = null) {
+            if (!nodes.length) return null;
+
+            nodes.forEach((el) => {
+                const delay = parseInt(el.getAttribute('data-reveal-delay') || '0', 10);
+                el.style.setProperty('--reveal-delay', `${Number.isFinite(delay) ? delay : 0}ms`);
             });
 
-            let pxRaf = 0;
+            if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+                nodes.forEach((el) => el.classList.add('is-revealed'));
+                return null;
+            }
 
-            const computeParallaxTargets = () => {
-                const viewH = window.innerHeight || 900;
-                const viewCenter = viewH * 0.5;
-                const mobileScale = window.innerWidth <= 768 ? 0.45 : 1;
-
-                parallaxStates.forEach((item) => {
-                    const rect = item.anchor.getBoundingClientRect();
-                    if (rect.bottom < -220 || rect.top > viewH + 220) return;
-                    const center = rect.top + rect.height * 0.5;
-                    const normalized = Math.max(-1, Math.min(1, (center - viewCenter) / (viewH * 0.78)));
-                    item.target = normalized * item.speed * mobileScale;
-                });
-            };
-
-            const tickParallax = () => {
-                pxRaf = 0;
-                let moving = false;
-
-                parallaxStates.forEach((item) => {
-                    const delta = item.target - item.current;
-                    if (Math.abs(delta) > 0.08) {
-                        item.current += delta * 0.14;
-                        moving = true;
-                    } else {
-                        item.current = item.target;
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        io.unobserve(entry.target);
                     }
-                    item.el.style.setProperty('--px-y', `${item.current.toFixed(2)}px`);
                 });
-
-                if (moving) {
-                    pxRaf = requestAnimationFrame(tickParallax);
-                }
-            };
-
-            const schedulePageParallax = () => {
-                computeParallaxTargets();
-                if (!pxRaf) {
-                    pxRaf = requestAnimationFrame(tickParallax);
-                }
-            };
-
-            // Snap initial positions on first paint so there is no jump on load
-            computeParallaxTargets();
-            parallaxStates.forEach((item) => {
-                item.current = item.target;
-                item.el.style.setProperty('--px-y', `${item.current.toFixed(2)}px`);
+            }, {
+                root: rootEl,
+                threshold: 0.12,
+                rootMargin: '0px 0px -36px 0px'
             });
 
-            window.addEventListener('scroll', schedulePageParallax, { passive: true });
-            window.addEventListener('resize', schedulePageParallax, { passive: true });
-            window.addEventListener('load', schedulePageParallax);
+            nodes.forEach((el) => io.observe(el));
+            return io;
         }
+
+        const pageRevealNodes = Array.from(document.querySelectorAll('main [data-scroll-reveal]'));
+        initScrollReveal(pageRevealNodes, null);
 
         /* ==========================================================================
            9. Contact-01 Form & Copy Email
@@ -775,7 +743,7 @@
         const copyEmailBtn = document.getElementById('copy-email-btn');
         if (copyEmailBtn) {
             copyEmailBtn.addEventListener('click', async () => {
-                const email = copyEmailBtn.getAttribute('data-email') || 'melcreatives39@gmail.com';
+                const email = copyEmailBtn.getAttribute('data-email') || 'melcreatives.design@gmail.com';
                 let copied = false;
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     try {
@@ -829,7 +797,7 @@
                 const body = encodeURIComponent(
                     `Hi Mel,\n\nName: ${name}\nEmail: ${email}\nProject Type: ${type}\n\nProject Details:\n${message}\n`
                 );
-                window.location.href = `mailto:melcreatives39@gmail.com?subject=${subject}&body=${body}`;
+                window.location.href = `mailto:melcreatives.design@gmail.com?subject=${subject}&body=${body}`;
             });
         }
 
@@ -873,6 +841,7 @@
                         const show = filter === 'all' || group === filter;
                         slot.classList.toggle('is-hidden', !show);
                         if (show) {
+                            slot.classList.add('is-revealed');
                             slot.classList.remove('is-pop-in');
                             void slot.offsetWidth;
                             slot.classList.add('is-pop-in');
@@ -917,7 +886,7 @@
         let tcCurrentBaseKicker = '';
         let tcZoomRenderToken = 0;
         let tcLastPillRect = null;
-        let tcParallaxRaf = 0;
+        let tcBentoRevealObserver = null;
 
         function buildSlideRange(folder, count) {
             return Array.from({ length: count }, (_, i) => {
@@ -1011,38 +980,6 @@
             void btn.offsetWidth;
             btn.classList.add('is-nudged');
             setTimeout(() => btn.classList.remove('is-nudged'), 360);
-        }
-
-        function updateBentoParallax() {
-            tcParallaxRaf = 0;
-            if (prefersReducedMotion || !tcArticle || !tcArticle.classList.contains('is-open') || !tcArticleScroll || !tcProjectBento) {
-                return;
-            }
-            const viewH = tcArticleScroll.clientHeight || window.innerHeight;
-            const viewCenter = viewH * 0.5;
-            const isLandscape = tcProjectBento.classList.contains('is-landscape-deck');
-            const slots = tcProjectBento.querySelectorAll('.tc-bento-slot');
-
-            slots.forEach((slot) => {
-                const rect = slot.getBoundingClientRect();
-                if (rect.bottom < -120 || rect.top > viewH + 120) return;
-                const progress = Math.max(-1, Math.min(1, ((rect.top + rect.height * 0.5) - viewCenter) / (viewH * 0.75)));
-                const speed = parseFloat(slot.dataset.parallaxSpeed || '18');
-                const imgShift = (progress * speed).toFixed(2);
-                const tileShift = (progress * speed * (isLandscape ? 0.45 : 0.25)).toFixed(2);
-                slot.style.setProperty('--parallax-img-y', `${imgShift}px`);
-                slot.style.setProperty('--parallax-tile-y', `${tileShift}px`);
-            });
-        }
-
-        function scheduleBentoParallax() {
-            if (tcParallaxRaf || prefersReducedMotion) return;
-            tcParallaxRaf = requestAnimationFrame(updateBentoParallax);
-        }
-
-        if (tcArticleScroll) {
-            tcArticleScroll.addEventListener('scroll', scheduleBentoParallax, { passive: true });
-            window.addEventListener('resize', scheduleBentoParallax, { passive: true });
         }
 
         function renderZoomPagination(page, totalPages) {
@@ -1238,10 +1175,13 @@
             if (tcArticleSkeleton) tcArticleSkeleton.classList.remove('is-hidden');
 
             if (tcProjectBento) {
+                if (tcBentoRevealObserver) {
+                    tcBentoRevealObserver.disconnect();
+                    tcBentoRevealObserver = null;
+                }
                 tcProjectBento.innerHTML = '';
                 tcProjectBento.classList.toggle('is-landscape-deck', isLandscapeDeck);
                 const spans = getBentoSpans(tcCurrentSlides.length);
-                const speedPattern = [26, -22, 18, -24, 20];
                 let topSkeletonDismissed = false;
 
                 const dismissTopSkeleton = () => {
@@ -1250,14 +1190,15 @@
                     if (tcArticleSkeleton) tcArticleSkeleton.classList.add('is-hidden');
                 };
 
+                const bentoSlotsCreated = [];
                 tcCurrentSlides.forEach((src, index) => {
                     const span = spans[index] || 6;
                     const pageNum = index + 1;
 
                     const li = document.createElement('li');
                     li.className = `tc-bento-slot tc-bento-span-${span}`;
-                    li.style.setProperty('--tile-delay', `${Math.min(index, 9) * 45}ms`);
-                    li.dataset.parallaxSpeed = String(speedPattern[index % speedPattern.length]);
+                    li.setAttribute('data-scroll-reveal', 'scale');
+                    li.setAttribute('data-reveal-delay', String((index % 3) * 75));
 
                     const tile = document.createElement('button');
                     tile.type = 'button';
@@ -1284,6 +1225,7 @@
 
                     li.appendChild(tile);
                     tcProjectBento.appendChild(li);
+                    bentoSlotsCreated.push(li);
 
                     if (img.complete && img.naturalWidth > 0) {
                         reveal();
@@ -1294,8 +1236,17 @@
                     dismissTopSkeleton();
                 }
 
-                requestAnimationFrame(scheduleBentoParallax);
+                tcProjectBento._revealNodes = bentoSlotsCreated;
             }
+        }
+
+        function activateProjectBentoReveal() {
+            if (!tcProjectBento || !tcProjectBento._revealNodes) return;
+            if (tcBentoRevealObserver) {
+                tcBentoRevealObserver.disconnect();
+                tcBentoRevealObserver = null;
+            }
+            tcBentoRevealObserver = initScrollReveal(tcProjectBento._revealNodes, tcArticleScroll);
         }
 
         function openTitleCarry(card) {
@@ -1310,7 +1261,7 @@
                 tcArticle.classList.add('is-open');
                 tcArticle.setAttribute('aria-hidden', 'false');
                 document.body.style.overflow = 'hidden';
-                scheduleBentoParallax();
+                activateProjectBentoReveal();
                 tcBusy = false;
                 if (tcArticleBack) setTimeout(() => tcArticleBack.focus(), 30);
                 return;
@@ -1345,7 +1296,7 @@
                 tcArticle.classList.add('is-open');
                 tcArticle.setAttribute('aria-hidden', 'false');
                 document.body.style.overflow = 'hidden';
-                scheduleBentoParallax();
+                activateProjectBentoReveal();
 
                 requestAnimationFrame(() => {
                     const endRect = tcArticleTitle.getBoundingClientRect();
