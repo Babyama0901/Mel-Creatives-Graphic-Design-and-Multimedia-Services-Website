@@ -111,6 +111,9 @@ ul {
 }
 
 .floating-navbar {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     pointer-events: auto;
     display: inline-flex;
     align-items: center;
@@ -118,27 +121,101 @@ ul {
     max-width: 100%;
     padding: 6px 8px 6px 14px;
     border-radius: 999px;
-    background: rgba(14, 15, 19, 0.74);
-    backdrop-filter: blur(20px) saturate(165%);
-    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    background: rgba(14, 15, 19, 0.72);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
     border: 1px solid rgba(255, 255, 255, 0.11);
     box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.55),
+        0 14px 36px rgba(0, 0, 0, 0.52),
         inset 0 1px 0 rgba(255, 255, 255, 0.09);
     transition:
-        background-color 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease,
-        padding 0.3s ease;
+        background 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        backdrop-filter 0.4s ease;
 }
 
+/* Specular liquid-glass reflection highlight */
+.floating-navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.06) 36%,
+        rgba(255, 255, 255, 0) 54%,
+        rgba(0, 255, 255, 0.07) 100%
+    );
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Subtle liquid refraction sheen */
+.floating-navbar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        120% 90% at 20% 0%,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(0, 255, 255, 0.1) 35%,
+        transparent 68%
+    );
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.45s ease;
+}
+
+.floating-navbar > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Liquid Glass state while scrolling */
 .floating-navbar-wrap.is-scrolled .floating-navbar {
-    background: rgba(10, 11, 15, 0.86);
-    border-color: rgba(0, 255, 255, 0.22);
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(18, 22, 28, 0.36) 48%,
+        rgba(0, 255, 255, 0.1) 100%
+    );
+    backdrop-filter: blur(28px) saturate(210%) contrast(1.06) brightness(1.08);
+    -webkit-backdrop-filter: blur(28px) saturate(210%) contrast(1.06) brightness(1.08);
+    border-color: rgba(255, 255, 255, 0.26);
     box-shadow:
-        0 18px 44px rgba(0, 0, 0, 0.7),
-        0 0 24px rgba(0, 255, 255, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        0 0 28px rgba(0, 255, 255, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.42),
+        inset 0 -1px 1px rgba(0, 255, 255, 0.22),
+        inset 0 0 20px rgba(255, 255, 255, 0.06);
+}
+
+.floating-navbar-wrap.is-scrolled .floating-navbar::before,
+.floating-navbar-wrap.is-scrolled .floating-navbar::after {
+    opacity: 1;
+}
+
+.floating-navbar-wrap.is-scrolled .floating-navbar-list {
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.floating-navbar-wrap.is-scrolled .floating-navbar-indicator {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.08) 100%
+    );
+    border-color: rgba(0, 255, 255, 0.45);
+    box-shadow:
+        0 4px 16px rgba(0, 255, 255, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 /* FloatingNavbarBrand */
