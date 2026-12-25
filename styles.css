@@ -3994,6 +3994,11 @@ a.contact-info-value:hover {
 }
 
 .tc-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 999px;
@@ -5077,7 +5082,12 @@ a.contact-info-value:hover {
 }
 
 .tc-zoom-close {
-    padding: 8px 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 16px;
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.2);
     background: rgba(14, 17, 24, 0.88);
@@ -5283,6 +5293,424 @@ a.contact-info-value:hover {
     .js-scroll-reveal [data-scroll-reveal="left"],
     .js-scroll-reveal [data-scroll-reveal="right"] {
         transform: translate3d(0, 26px, 0);
+    }
+}
+
+/* =========================================
+   SVG UI ICON ALIGNMENT & ADAPTIVE MOBILE SYSTEM
+   (Balanced, usable & adaptive across 320px - 768px screens)
+   ========================================= */
+.ui-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+.btn {
+    gap: 8px;
+}
+
+.contact-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.footer-top-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --container-width: 100%;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding-inline: clamp(16px, 5vw, 28px);
+    }
+
+    /* Adaptive Floating Navbar across 320px - 768px */
+    .floating-navbar-wrap {
+        top: max(10px, env(safe-area-inset-top));
+        padding: 0 10px;
+    }
+
+    .floating-navbar {
+        max-width: calc(100vw - 20px);
+        padding: 4px;
+    }
+
+    .floating-navbar-list {
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        gap: 2px;
+    }
+
+    .floating-navbar-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .floating-navbar-item {
+        min-height: 38px;
+        padding: 7px clamp(9px, 2.8vw, 14px);
+        font-size: clamp(0.74rem, 3vw, 0.84rem);
+        flex-shrink: 0;
+    }
+
+    /* Balanced Centered Mobile Hero */
+    .hero {
+        min-height: 92svh;
+        align-items: center;
+        justify-content: center;
+        padding: 104px 0 56px;
+    }
+
+    .hero-content {
+        padding-top: 0;
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.1rem, 9.2vw, 3.2rem);
+        line-height: 1.06;
+        margin-bottom: 18px;
+    }
+
+    .hero p {
+        font-size: clamp(0.95rem, 3.8vw, 1.08rem);
+        max-width: 36ch;
+        margin: 0 auto 30px;
+    }
+
+    .hero-btns {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+
+    .hero-btns .btn,
+    .hero-btns .btn-outline {
+        width: 100%;
+        min-height: 48px;
+        margin: 0;
+        padding: 13px 22px;
+        font-size: 0.95rem;
+        box-sizing: border-box;
+    }
+
+    /* Consistent Section Rhythm & Fluid Headings */
+    section,
+    .tc-section,
+    .contact-01 {
+        padding: clamp(52px, 12vw, 76px) 0;
+    }
+
+    .bento-header {
+        margin-bottom: 24px;
+        gap: 12px;
+    }
+
+    .tc-index-heading,
+    .about-content h2,
+    .contact-01-info h2 {
+        font-size: clamp(1.95rem, 8.2vw, 2.8rem);
+        line-height: 1.08;
+    }
+
+    .bento-subtitle,
+    .contact-01-lead {
+        font-size: clamp(0.92rem, 3.6vw, 1.02rem);
+        line-height: 1.6;
+    }
+
+    /* Adaptive Bento Cards (320px -> 768px) */
+    .bento-slot,
+    .bento-slot--hero,
+    .bento-slot--tall,
+    .bento-slot--half,
+    .bento-slot--full {
+        grid-column: span 12;
+        min-height: clamp(290px, 78vw, 390px);
+    }
+
+    .bento-card--landscape {
+        min-height: clamp(250px, 64vw, 340px);
+    }
+
+    .bento-card-top {
+        padding: 14px 16px 0;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .bento-badge,
+    .bento-count-pill {
+        padding: 5px 10px;
+        font-size: 0.7rem;
+    }
+
+    .bento-card-content {
+        padding: 44px 18px 18px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .bento-card-meta {
+        flex: 0 1 auto;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .bento-card-content .tc-card-title {
+        font-size: clamp(1.32rem, 5.6vw, 1.7rem);
+    }
+
+    .bento-card-desc {
+        font-size: clamp(0.86rem, 3.4vw, 0.94rem);
+        max-width: 100%;
+    }
+
+    .bento-card-content .tc-card-hint {
+        min-height: 36px;
+        padding: 7px 14px;
+        font-size: 0.8rem;
+    }
+
+    /* Adaptive About Mel Section */
+    .about-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .about-bio {
+        max-width: 100%;
+        font-size: clamp(0.95rem, 3.7vw, 1.05rem);
+        margin-bottom: 24px;
+    }
+
+    .skill-tags {
+        gap: 8px;
+        margin-bottom: 32px;
+    }
+
+    .tag {
+        padding: 8px 13px;
+        font-size: 0.82rem;
+    }
+
+    .experience-item {
+        padding: 18px 0;
+        gap: 4px;
+    }
+
+    .profile-image-container {
+        min-height: 0;
+        aspect-ratio: 4 / 4.6;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .bio-info {
+        margin-top: 20px;
+        padding: 20px 18px;
+    }
+
+    .btn-cv {
+        min-height: 48px;
+        padding: 13px 20px;
+        font-size: 0.92rem;
+    }
+
+    /* Adaptive Contact Section (Zero Overflow at 320px + No iOS Auto-Zoom) */
+    .contact-01-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .contact-01-cards {
+        gap: 12px;
+    }
+
+    .contact-info-card {
+        padding: 14px;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .contact-info-text {
+        min-width: 0;
+        flex: 1 1 160px;
+    }
+
+    .contact-info-value {
+        font-size: clamp(0.84rem, 3.4vw, 0.94rem);
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .contact-copy-btn {
+        min-height: 36px;
+        padding: 6px 14px;
+    }
+
+    .contact-01-form-card {
+        padding: 22px 18px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+        font-size: 16px;
+        min-height: 46px;
+    }
+
+    .form-actions .btn-block {
+        min-height: 48px;
+        width: 100%;
+    }
+
+    /* Adaptive Footer (Compact 2-Column Nav + Resources on Phones) */
+    .footer-03 {
+        padding: 48px 0 max(28px, env(safe-area-inset-bottom));
+    }
+
+    .footer-03-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 20px;
+        padding-bottom: 32px;
+    }
+
+    .footer-03-brand {
+        grid-column: span 2;
+    }
+
+    .footer-03-logo {
+        margin: -18px 0 -2px -10px;
+    }
+
+    .footer-03-logo img {
+        height: clamp(92px, 26vw, 128px);
+    }
+
+    .footer-03-tagline {
+        max-width: 100%;
+        font-size: 0.9rem;
+        margin-bottom: 18px;
+    }
+
+    .footer-social-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .footer-03-col:last-child {
+        grid-column: span 2;
+    }
+
+    .footer-03-col a {
+        display: inline-block;
+        padding: 2px 0;
+        overflow-wrap: anywhere;
+    }
+
+    .footer-03-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding-top: 22px;
+    }
+
+    .footer-top-btn {
+        min-height: 42px;
+        padding: 9px 18px;
+    }
+
+    /* Per-Project Bento Grid & Fullscreen Viewer Safe Areas */
+    .tc-article-title {
+        font-size: clamp(2rem, 9vw, 3.1rem);
+    }
+
+    .tc-zoom-overlay {
+        padding: max(12px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+        gap: 10px;
+    }
+
+    .tc-zoom-topbar {
+        gap: 10px;
+    }
+
+    .tc-zoom-title {
+        font-size: 0.92rem;
+    }
+
+    .u-pagination {
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    .u-pagination-nav {
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 0.82rem;
+    }
+}
+
+/* Extra-Compact Phones (320px - 374px, e.g. iPhone SE) */
+@media (max-width: 374px) {
+    .floating-navbar-wrap {
+        padding: 0 6px;
+    }
+
+    .floating-navbar {
+        width: 100%;
+        max-width: calc(100vw - 12px);
+        padding: 3px;
+    }
+
+    .floating-navbar-list {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .floating-navbar-item {
+        flex: 1 1 auto;
+        padding: 6px 5px;
+        font-size: 0.68rem;
+        letter-spacing: -0.01em;
+    }
+
+    .footer-03-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-03-brand,
+    .footer-03-col:last-child {
+        grid-column: span 1;
+    }
+
+    .u-pagination-nav {
+        padding: 7px 10px;
+        font-size: 0.76rem;
+        gap: 5px;
+    }
+
+    .u-pagination-mobile {
+        font-size: 0.78rem;
     }
 }
 
