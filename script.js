@@ -699,6 +699,77 @@
         }
 
         /* ==========================================================================
+           8. Home-to-Contact Scroll Parallax (main sections only, excludes footer)
+           ========================================================================== */
+        const mainParallaxRoot = document.querySelector('main');
+        const mainParallaxNodes = mainParallaxRoot
+            ? Array.from(mainParallaxRoot.querySelectorAll('[data-parallax], [data-parallax-img]'))
+            : [];
+
+        if (mainParallaxNodes.length && !prefersReducedMotion) {
+            const parallaxStates = mainParallaxNodes.map((el) => {
+                const isImg = el.hasAttribute('data-parallax-img');
+                const speed = parseFloat(el.getAttribute(isImg ? 'data-parallax-img' : 'data-parallax') || '0');
+                const anchor = isImg ? (el.closest('section, .bento-slot, .profile-image-container') || el.parentElement || el) : el;
+                return { el, anchor, speed, current: 0, target: 0 };
+            });
+
+            let pxRaf = 0;
+
+            const computeParallaxTargets = () => {
+                const viewH = window.innerHeight || 900;
+                const viewCenter = viewH * 0.5;
+                const mobileScale = window.innerWidth <= 768 ? 0.45 : 1;
+
+                parallaxStates.forEach((item) => {
+                    const rect = item.anchor.getBoundingClientRect();
+                    if (rect.bottom < -220 || rect.top > viewH + 220) return;
+                    const center = rect.top + rect.height * 0.5;
+                    const normalized = Math.max(-1, Math.min(1, (center - viewCenter) / (viewH * 0.78)));
+                    item.target = normalized * item.speed * mobileScale;
+                });
+            };
+
+            const tickParallax = () => {
+                pxRaf = 0;
+                let moving = false;
+
+                parallaxStates.forEach((item) => {
+                    const delta = item.target - item.current;
+                    if (Math.abs(delta) > 0.08) {
+                        item.current += delta * 0.14;
+                        moving = true;
+                    } else {
+                        item.current = item.target;
+                    }
+                    item.el.style.setProperty('--px-y', `${item.current.toFixed(2)}px`);
+                });
+
+                if (moving) {
+                    pxRaf = requestAnimationFrame(tickParallax);
+                }
+            };
+
+            const schedulePageParallax = () => {
+                computeParallaxTargets();
+                if (!pxRaf) {
+                    pxRaf = requestAnimationFrame(tickParallax);
+                }
+            };
+
+            // Snap initial positions on first paint so there is no jump on load
+            computeParallaxTargets();
+            parallaxStates.forEach((item) => {
+                item.current = item.target;
+                item.el.style.setProperty('--px-y', `${item.current.toFixed(2)}px`);
+            });
+
+            window.addEventListener('scroll', schedulePageParallax, { passive: true });
+            window.addEventListener('resize', schedulePageParallax, { passive: true });
+            window.addEventListener('load', schedulePageParallax);
+        }
+
+        /* ==========================================================================
            9. Contact-01 Form & Copy Email
            ========================================================================== */
         const copyEmailBtn = document.getElementById('copy-email-btn');

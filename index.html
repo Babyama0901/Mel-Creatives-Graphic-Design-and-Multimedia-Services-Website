@@ -105,8 +105,8 @@
 
     <main>
         <!-- 1. Landing Page (Hero) -->
-        <section id="hero" class="hero">
-            <div class="container hero-content">
+        <section id="hero" class="hero" data-parallax-section>
+            <div class="container hero-content" data-parallax="-26">
                 <h1 class="fade-in">Visualizing <span class="accent">Impact.</span><br>Crafting <span
                         class="accent">Stories.</span></h1>
                 <p class="fade-in delay-1">Premium graphic design and multimedia solutions for forward-thinking brands.
@@ -117,12 +117,12 @@
                 </div>
             </div>
             <div class="hero-bg" aria-hidden="true">
-                <div class="orb orb-1"></div>
-                <div class="orb orb-2"></div>
+                <div class="orb orb-1" data-parallax="58"></div>
+                <div class="orb orb-2" data-parallax="-48"></div>
             </div>
 
             <!-- Scroll Indicator -->
-            <div class="scroll-indicator fade-in delay-3" aria-hidden="true">
+            <div class="scroll-indicator fade-in delay-3" data-parallax="-14" aria-hidden="true">
                 <div class="scroll-left">
                     <span class="scroll-text">Scroll down</span>
                     <span class="scroll-line"></span>
@@ -141,9 +141,9 @@
         <div class="section-divider" aria-hidden="true"></div>
 
         <!-- 2. Animated Bento Grid (All Projects + Title Carry & Paginated Viewer) -->
-        <section id="projects" class="work tc-section bento-section">
+        <section id="projects" class="work tc-section bento-section" data-parallax-section>
             <div class="container">
-                <div class="bento-header fade-in">
+                <div class="bento-header fade-in" data-parallax="-14">
                     <div class="bento-header-text">
                         <h2 class="tc-index-heading">Projects</h2>
                         <p class="bento-subtitle">Click any project to explore its Bento gallery, then click any image to inspect full screen.</p>
@@ -158,7 +158,7 @@
 
                 <ul class="bento-grid" id="projects-bento-grid" aria-label="Portfolio Projects Bento Grid">
                     <!-- 1. West Esports (Hero Featured Tile) -->
-                    <li class="bento-slot bento-slot--hero" data-bento-group="esports">
+                    <li class="bento-slot bento-slot--hero" data-bento-group="esports" data-parallax="18">
                         <article class="tc-card bento-card spotlight-card fade-up"
                             data-spotlight
                             data-story-id="west-esports"
@@ -171,6 +171,7 @@
                             tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open West Esports project gallery (17 visuals)">
                             <span class="bento-card-media media-skeleton">
                                 <img src="Projects/updated/west-esports/cover.jpg"
+                                    data-parallax-img="-24"
                                     alt="West Esports tournament visual identity and gameday poster" width="960" height="1200" decoding="async">
                             </span>
                             <span class="bento-card-scrim" aria-hidden="true"></span>
@@ -188,7 +189,7 @@
                     </li>
 
                     <!-- 2. Martial Mayhem (Tall Featured Tile) -->
-                    <li class="bento-slot bento-slot--tall" data-bento-group="esports">
+                    <li class="bento-slot bento-slot--tall" data-bento-group="esports" data-parallax="-16">
                         <article class="tc-card bento-card spotlight-card fade-up delay-1"
                             data-spotlight
                             data-story-id="martial-mayhem"
@@ -201,6 +202,7 @@
                             tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Martial Mayhem project gallery (25 visuals)">
                             <span class="bento-card-media media-skeleton">
                                 <img src="Projects/updated/martial-mayhem/cover.jpg"
+                                    data-parallax-img="24"
                                     alt="Martial Mayhem esports emblem and MDL Philippines branding" width="960" height="960" loading="lazy" decoding="async">
                             </span>
                             <span class="bento-card-scrim" aria-hidden="true"></span>
@@ -218,7 +220,7 @@
                     </li>
 
                     <!-- 3. Alima Artists' Group (Wide Landscape Featured Tile) -->
-                    <li class="bento-slot bento-slot--wide-sm" data-bento-group="branding">
+                    <li class="bento-slot bento-slot--wide-sm" data-bento-group="branding" data-parallax="16">
                         <article class="tc-card bento-card bento-card--landscape spotlight-card fade-up delay-1"
                             data-spotlight
                             data-story-id="alima-artists"
@@ -231,6 +233,7 @@
                             tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Alima Artists' Group brand manual (35 slides)">
                             <span class="bento-card-media media-skeleton">
                                 <img src="Projects/updated/alima-artists/cover.jpg"
+                                    data-parallax-img="-20"
                                     alt="Alima Artists' Group Brand Manual cover" width="960" height="540" loading="lazy" decoding="async">
                             </span>
                             <span class="bento-card-scrim" aria-hidden="true"></span>
@@ -248,7 +251,7 @@
                     </li>
 
                     <!-- 4. Mel Creatives (Wide Signature Brand Tile) -->
-                    <li class="bento-slot bento-slot--wide-lg" data-bento-group="branding">
+                    <li class="bento-slot bento-slot--wide-lg" data-bento-group="branding" data-parallax="-18">
                         <article class="tc-card bento-card bento-card--landscape spotlight-card fade-up delay-2"
                             data-spotlight
                             data-story-id="mel-creatives"
@@ -261,6 +264,7 @@
                             tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Mel Creatives brand guidelines (35 slides)">
                             <span class="bento-card-media media-skeleton">
                                 <img src="Projects/updated/mel-creatives/cover.jpg"
+                                    data-parallax-img="20"
                                     alt="Mel Creatives Brand Guidelines 2025 identity manual cover" width="960" height="540" loading="lazy" decoding="async">
                             </span>
                             <span class="bento-card-scrim" aria-hidden="true"></span>
@@ -278,7 +282,7 @@
                     </li>
 
                     <!-- 5. T-shirt Design (Half Bento Tile) -->
-                    <li class="bento-slot bento-slot--half" data-bento-group="print">
+                    <li class="bento-slot bento-slot--half" data-bento-group="print" data-parallax="16">
                         <article class="tc-card bento-card spotlight-card fade-up delay-1"
                             data-spotlight
                             data-story-id="tshirt-design"
@@ -291,6 +295,7 @@
                             tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open T-shirt Design gallery (6 designs)">
                             <span class="bento-card-media media-skeleton">
                                 <img src="Projects/updated/tshirt-designs/cover.jpg"
+                                    data-parallax-img="-22"
                                     alt="Relentless Pantheras black apparel mockup and custom streetwear collection" width="960" height="750" loading="lazy" decoding="async">
                             </span>
                             <span class="bento-card-scrim" aria-hidden="true"></span>
@@ -308,7 +313,7 @@
                     </li>
 
                     <!-- 6. Editorial Spread (Half Bento Tile) -->
-                    <li class="bento-slot bento-slot--half" data-bento-group="print">
+                    <li class="bento-slot bento-slot--half" data-bento-group="print" data-parallax="-16">
                         <article class="tc-card bento-card spotlight-card fade-up delay-2"
                             data-spotlight
                             data-story-id="editorial-spread"
@@ -321,6 +326,7 @@
                             tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Editorial Spread gallery (3 spreads)">
                             <span class="bento-card-media media-skeleton">
                                 <img src="Projects/updated/editorial-spread/cover.jpg"
+                                    data-parallax-img="22"
                                     alt="Iloilo High School The Ilonggo Batch 1977 hardcover yearbook mockup" width="960" height="720" loading="lazy" decoding="async">
                             </span>
                             <span class="bento-card-scrim" aria-hidden="true"></span>
@@ -342,9 +348,9 @@
         <div class="section-divider" aria-hidden="true"></div>
 
         <!-- 3. About Mel -->
-        <section id="about" class="about">
+        <section id="about" class="about" data-parallax-section>
             <div class="container about-inner">
-                <div class="about-content fade-in">
+                <div class="about-content fade-in" data-parallax="-16">
                     <h2>Meet Mel</h2>
                     <p class="about-bio">Detail-oriented UI/UX Designer and Multimedia Artist dedicated to building intuitive, user-centric digital experiences and interactive narratives. Adept at translating complex technical requirements into streamlined user flows and engaging visual layouts. Leverages a robust background in multimedia development and brand identity to craft cohesive digital products that drive user engagement and exceed client expectations.</p>
 
@@ -393,9 +399,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="about-visual fade-in delay-1">
+                <div class="about-visual fade-in delay-1" data-parallax="24">
                     <div class="profile-image-container">
-                        <img src="about-mel.jpg" class="profile-img-placeholder" alt="Mel Joseph Tatud - UI/UX Designer and Multimedia Artist" width="480" height="600" loading="lazy" decoding="async">
+                        <img src="about-mel.jpg" class="profile-img-placeholder" data-parallax-img="-28" alt="Mel Joseph Tatud - UI/UX Designer and Multimedia Artist" width="480" height="600" loading="lazy" decoding="async">
                     </div>
                     <div class="bio-info spotlight-card" data-spotlight>
                         <h3>Biography</h3>
@@ -416,11 +422,11 @@
         <div class="section-divider" aria-hidden="true"></div>
 
         <!-- 4. Contact Section (Contact-01 Split Layout) -->
-        <section id="contact" class="contact-01">
+        <section id="contact" class="contact-01" data-parallax-section>
             <div class="container">
                 <div class="contact-01-grid">
                     <!-- Left Column: Info & Direct Channels -->
-                    <div class="contact-01-info fade-in">
+                    <div class="contact-01-info fade-in" data-parallax="-16">
                         <h2>Let's bring something <span class="accent">extraordinary</span> to life.</h2>
                         <p class="contact-01-lead">
                             Have a brand identity, esports campaign, apparel drop, or UI/UX project in mind? Reach out directly or send a quick inquiry and I'll reply within 24–48 hours.
@@ -475,7 +481,7 @@
                     </div>
 
                     <!-- Right Column: Quick Inquiry Form Card -->
-                    <div class="contact-01-form-card spotlight-card fade-up" data-spotlight>
+                    <div class="contact-01-form-card spotlight-card fade-up" data-spotlight data-parallax="22">
                         <h3>Send a Quick Inquiry</h3>
                         <p class="contact-form-note">Composes an organized brief ready to send via your email app.</p>
 

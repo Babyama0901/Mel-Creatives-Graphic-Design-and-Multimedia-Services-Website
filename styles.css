@@ -1270,6 +1270,8 @@ section {
     width: 100%;
     height: 100%;
     min-height: 600px;
+    overflow: hidden;
+    border-radius: 20px;
 }
 
 .profile-img-placeholder {
@@ -5153,9 +5155,30 @@ a.contact-info-value:hover {
 }
 
 /* =========================================
+   HOME-TO-CONTACT MOTION PARALLAX (main only; excludes header & footer)
+   Uses individual CSS `translate` & `scale` so GSAP and :hover transforms compose cleanly
+   ========================================= */
+main [data-parallax] {
+    translate: 0 var(--px-y, 0px);
+    will-change: translate;
+}
+
+main [data-parallax-img] {
+    scale: 1.12;
+    translate: 0 var(--px-y, 0px);
+    will-change: translate;
+}
+
+/* =========================================
    Accessibility: Reduced Motion Preference
    ========================================= */
 @media (prefers-reduced-motion: reduce) {
+    main [data-parallax],
+    main [data-parallax-img] {
+        translate: none !important;
+        scale: none !important;
+        will-change: auto;
+    }
     *,
     *::before,
     *::after {
