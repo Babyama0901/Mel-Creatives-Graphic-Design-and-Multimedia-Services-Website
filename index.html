@@ -242,107 +242,112 @@
         </section>
         <div class="section-divider" aria-hidden="true"></div>
 
-        <!-- 4. Recent Projects (Grid Layout) -->
+        <!-- 4. Recent Projects (HoverExpand Horizontal Gallery) -->
         <section id="recent-projects" class="recent-projects">
             <div class="container">
                 <div class="recent-projects-header fade-in">
                     <h2>Recent Projects</h2>
+                    <p class="recent-projects-subtitle">Hover or tap a panel to expand — click to view the full project.</p>
                 </div>
 
-                <div class="projects-grid">
-                    <article class="project-card fade-up" data-title="Artlink App" data-category="Branding" data-year="2025" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View project details for Artlink App">
+                <div class="hover-expand fade-up" data-orientation="horizontal" aria-label="Recent Projects interactive gallery">
+                    <article class="project-card hover-expand-item is-active" data-title="Artlink App" data-category="Branding" data-year="2025" data-description="Brand logo manual, visual identity system, and real-world product mockups." tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="true" aria-label="View project details for Artlink App">
                         <img src="Projects/artlink-app-thumb.jpg"
-                            class="project-image" alt="Artlink App brand identity and mobile UI concept" width="800" height="600" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <h3 class="project-title">Artlink App</h3>
-                            <div class="project-meta">
+                            class="hover-expand-img" alt="Artlink App brand identity and mobile UI concept" width="800" height="600" loading="lazy" decoding="async">
+                        <div class="hover-expand-scrim" aria-hidden="true"></div>
+                        <div class="hover-expand-collapsed-label" aria-hidden="true">Artlink App</div>
+                        <div class="hover-expand-caption">
+                            <div class="hover-expand-meta">
                                 <span class="project-category">Branding</span>
                                 <span class="project-sep"> · </span>
                                 <span class="project-date">2025</span>
                             </div>
+                            <h3 class="hover-expand-title project-title">Artlink App</h3>
+                            <p class="hover-expand-desc">Brand logo manual, visual identity system, and product mockups.</p>
+                            <span class="hover-expand-cta" aria-hidden="true">View Project ↗</span>
                         </div>
                     </article>
 
-                    <article class="project-card fade-up delay-1" data-title="T-shirt Design" data-category="Apparel Design" data-year="2025" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View project details for T-shirt Design">
+                    <article class="project-card hover-expand-item" data-title="T-shirt Design" data-category="Apparel Design" data-year="2025" data-description="Custom sublimation jerseys, streetwear tees, and hoodie graphics." tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="View project details for T-shirt Design">
                         <img src="Projects/tshirt-designs.jpg"
-                            class="project-image" alt="Custom screen-printed apparel typography and graphics collection" width="800" height="600" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <h3 class="project-title">T-shirt Design</h3>
-                            <div class="project-meta">
+                            class="hover-expand-img hover-expand-img--top" alt="Custom screen-printed apparel typography and graphics collection" width="800" height="600" loading="lazy" decoding="async">
+                        <div class="hover-expand-scrim" aria-hidden="true"></div>
+                        <div class="hover-expand-collapsed-label" aria-hidden="true">T-shirt Design</div>
+                        <div class="hover-expand-caption">
+                            <div class="hover-expand-meta">
                                 <span class="project-category">Apparel Design</span>
                                 <span class="project-sep"> · </span>
                                 <span class="project-date">2025</span>
                             </div>
+                            <h3 class="hover-expand-title project-title">T-shirt Design</h3>
+                            <p class="hover-expand-desc">Custom sublimation jerseys, streetwear tees, and hoodie graphics.</p>
+                            <span class="hover-expand-cta" aria-hidden="true">View Project ↗</span>
                         </div>
                     </article>
 
-                    <article class="project-card fade-up delay-2" data-title="Mel Creatives" data-category="Brand Identity" data-year="2025" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View project details for Mel Creatives">
+                    <article class="project-card hover-expand-item" data-title="Mel Creatives" data-category="Brand Identity" data-year="2025" data-description="Personal brand guidelines, geometric mark, typography, and stationery." tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="View project details for Mel Creatives">
                         <img src="Projects/mel-creatives-thumb.jpg"
-                            class="project-image" alt="Mel Creatives personal branding and visual identity system" width="800" height="600" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <h3 class="project-title">Mel Creatives</h3>
-                            <div class="project-meta">
+                            class="hover-expand-img" alt="Mel Creatives personal branding and visual identity system" width="800" height="600" loading="lazy" decoding="async">
+                        <div class="hover-expand-scrim" aria-hidden="true"></div>
+                        <div class="hover-expand-collapsed-label" aria-hidden="true">Mel Creatives</div>
+                        <div class="hover-expand-caption">
+                            <div class="hover-expand-meta">
                                 <span class="project-category">Brand Identity</span>
                                 <span class="project-sep"> · </span>
                                 <span class="project-date">2025</span>
                             </div>
+                            <h3 class="hover-expand-title project-title">Mel Creatives</h3>
+                            <p class="hover-expand-desc">Personal brand guidelines, geometric mark, typography, and stationery.</p>
+                            <span class="hover-expand-cta" aria-hidden="true">View Project ↗</span>
                         </div>
                     </article>
 
-                    <article class="project-card fade-up delay-3" data-title="Editorial Spread" data-category="Editorial Design" data-year="2025" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View project details for Editorial Spread">
+                    <article class="project-card hover-expand-item" data-title="Editorial Spread" data-category="Editorial Design" data-year="2025" data-description="Hardcover yearbook cover art and multi-column publication layouts." tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="View project details for Editorial Spread">
                         <!-- TODO(owner): confirm publication year/date for Editorial Spread -->
                         <img src="Projects/editorial-spread.jpg"
-                            class="project-image" alt="Yearbook editorial typography and multi-column publication layout" width="800" height="600" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <h3 class="project-title">Editorial Spread</h3>
-                            <div class="project-meta">
+                            class="hover-expand-img hover-expand-img--top" alt="Yearbook editorial typography and multi-column publication layout" width="800" height="600" loading="lazy" decoding="async">
+                        <div class="hover-expand-scrim" aria-hidden="true"></div>
+                        <div class="hover-expand-collapsed-label" aria-hidden="true">Editorial Spread</div>
+                        <div class="hover-expand-caption">
+                            <div class="hover-expand-meta">
                                 <span class="project-category">Editorial Design</span>
                                 <span class="project-sep"> · </span>
                                 <span class="project-date">2025</span>
                             </div>
+                            <h3 class="hover-expand-title project-title">Editorial Spread</h3>
+                            <p class="hover-expand-desc">Hardcover yearbook cover art and multi-column publication layouts.</p>
+                            <span class="hover-expand-cta" aria-hidden="true">View Project ↗</span>
                         </div>
                     </article>
 
-                    <article class="project-card fade-up delay-4" data-title="Logo Redesign" data-category="Branding" data-year="2024" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View project details for Logo Redesign">
+                    <article class="project-card hover-expand-item" data-title="Logo Redesign" data-category="Branding" data-year="2024" data-description="Vector logos and mascot emblems built for organizations and teams." tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="View project details for Logo Redesign">
                         <img src="Projects/logo-design.jpg"
-                            class="project-image" alt="Modern geometric logo redesign and vector symbol construction" width="800" height="600" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <h3 class="project-title">Logo Redesign</h3>
-                            <div class="project-meta">
+                            class="hover-expand-img hover-expand-img--top" alt="Modern geometric logo redesign and vector symbol construction" width="800" height="600" loading="lazy" decoding="async">
+                        <div class="hover-expand-scrim" aria-hidden="true"></div>
+                        <div class="hover-expand-collapsed-label" aria-hidden="true">Logo Redesign</div>
+                        <div class="hover-expand-caption">
+                            <div class="hover-expand-meta">
                                 <span class="project-category">Branding</span>
                                 <span class="project-sep"> · </span>
                                 <span class="project-date">2024</span>
                             </div>
+                            <h3 class="hover-expand-title project-title">Logo Redesign</h3>
+                            <p class="hover-expand-desc">Vector logos and mascot emblems built for organizations and teams.</p>
+                            <span class="hover-expand-cta" aria-hidden="true">View Project ↗</span>
                         </div>
                     </article>
 
                     <!-- Scaffold cards requiring owner cover assets: hidden with data-placeholder="true" per B1 -->
                     <!-- TODO(owner): Add real project cover image to replace placeholder -->
-                    <article class="project-card fade-up delay-5" data-title="Websites" data-category="Web Development" data-year="2025" data-placeholder="true" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View interactive website projects">
+                    <article class="project-card hover-expand-item" data-title="Websites" data-category="Web Development" data-year="2025" data-placeholder="true" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View interactive website projects">
                         <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?fm=jpg&q=60&w=800"
-                            class="project-image" alt="Curated interactive web design and digital portfolio projects" width="800" height="600" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <h3 class="project-title">Websites</h3>
-                            <div class="project-meta">
-                                <span class="project-category">Web Development</span>
-                                <span class="project-sep"> · </span>
-                                <span class="project-date">2025</span>
-                            </div>
-                        </div>
+                            class="hover-expand-img" alt="Curated interactive web design and digital portfolio projects" width="800" height="600" loading="lazy" decoding="async">
                     </article>
 
                     <!-- TODO(owner): Add real project cover image to replace placeholder -->
-                    <article class="project-card fade-up delay-6" data-title="UI/UX Designs" data-category="UI/UX Design" data-year="2025" data-placeholder="true" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Figma UI/UX projects">
+                    <article class="project-card hover-expand-item" data-title="UI/UX Designs" data-category="UI/UX Design" data-year="2025" data-placeholder="true" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Figma UI/UX projects">
                         <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?fm=jpg&q=60&w=800"
-                            class="project-image" alt="Figma UI/UX design prototypes and application interfaces" width="800" height="600" loading="lazy" decoding="async">
-                        <div class="project-info">
-                            <h3 class="project-title">UI/UX Designs</h3>
-                            <div class="project-meta">
-                                <span class="project-category">UI/UX Design</span>
-                                <span class="project-sep"> · </span>
-                                <span class="project-date">2025</span>
-                            </div>
-                        </div>
+                            class="hover-expand-img" alt="Figma UI/UX design prototypes and application interfaces" width="800" height="600" loading="lazy" decoding="async">
                     </article>
                 </div>
             </div>

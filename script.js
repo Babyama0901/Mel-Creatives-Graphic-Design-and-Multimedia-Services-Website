@@ -244,22 +244,58 @@
             });
         });
 
-        // Collect Recent projects (excluding placeholders)
-        document.querySelectorAll('.project-card:not([data-placeholder="true"])').forEach(item => {
+        // Collect Recent projects (HoverExpand horizontal gallery, excluding placeholders)
+        const hoverExpandItems = Array.from(
+            document.querySelectorAll('.hover-expand .project-card:not([data-placeholder="true"])')
+        );
+
+        function setActiveHoverExpand(target) {
+            hoverExpandItems.forEach(el => {
+                const isTarget = el === target;
+                el.classList.toggle('is-active', isTarget);
+                el.setAttribute('aria-expanded', String(isTarget));
+            });
+        }
+
+        const recentCards = hoverExpandItems.length
+            ? hoverExpandItems
+            : Array.from(document.querySelectorAll('.project-card:not([data-placeholder="true"])'));
+
+        recentCards.forEach(item => {
             const title = item.getAttribute('data-title') || item.querySelector('.project-title')?.innerText || 'Project';
             const category = item.getAttribute('data-category') || item.querySelector('.project-category')?.innerText || 'Design';
             const year = item.getAttribute('data-year') || item.querySelector('.project-date')?.innerText || '2025';
+            const description = item.getAttribute('data-description') || '';
             const img = item.querySelector('img');
             const image = projectImageMap[title] || (img ? img.src : '');
 
-            projects.push({ title, category, year, description: '', image, triggerEl: item });
+            projects.push({ title, category, year, description, image, triggerEl: item });
 
             const idx = projects.length - 1;
-            item.addEventListener('click', () => openOverlay(idx));
+
+            if (item.classList.contains('hover-expand-item')) {
+                item.addEventListener('mouseenter', () => setActiveHoverExpand(item));
+                item.addEventListener('focus', () => setActiveHoverExpand(item));
+            }
+
+            item.addEventListener('click', (e) => {
+                // On touch/narrow screens, first tap expands a collapsed panel; tapping an active panel opens the case study
+                if (item.classList.contains('hover-expand-item') && !item.classList.contains('is-active')) {
+                    e.preventDefault();
+                    setActiveHoverExpand(item);
+                    return;
+                }
+                openOverlay(idx);
+            });
+
             item.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    openOverlay(idx);
+                    if (item.classList.contains('hover-expand-item') && !item.classList.contains('is-active')) {
+                        setActiveHoverExpand(item);
+                    } else {
+                        openOverlay(idx);
+                    }
                 }
             });
         });
