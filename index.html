@@ -146,7 +146,7 @@
                 <div class="bento-header fade-in">
                     <div class="bento-header-text">
                         <h2 class="tc-index-heading">Projects</h2>
-                        <p class="bento-subtitle">Click any project to inspect every full-resolution visual page by page.</p>
+                        <p class="bento-subtitle">Click any project to explore its Bento gallery, then click any image to inspect full screen.</p>
                     </div>
                     <div class="bento-filters" role="tablist" aria-label="Filter projects by discipline">
                         <button type="button" class="bento-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count">6</span></button>
@@ -607,7 +607,7 @@
 
             <div class="tc-article-body">
                 <div class="container">
-                    <!-- aMicro Skeleton Loading Card (shown while full-resolution image decodes) -->
+                    <!-- aMicro Skeleton Loading Card (shown while initial Bento images decode) -->
                     <div id="tc-article-skeleton" class="skeleton-card" aria-hidden="true">
                         <div class="skeleton-card-head">
                             <span class="skeleton skeleton-avatar"></span>
@@ -619,38 +619,40 @@
                         <span class="skeleton skeleton-block"></span>
                     </div>
 
-                    <!-- Whole-Image Paginated Stage -->
-                    <div id="tc-viewer-stage" class="tc-viewer-stage">
-                        <button type="button" id="tc-stage-prev" class="tc-stage-arrow tc-stage-arrow--prev" aria-label="Previous image">‹</button>
+                    <!-- Per-Project Animated Bento Grid (No pagination here; click any image for fullscreen + pagination) -->
+                    <ul id="tc-project-bento" class="tc-project-bento" aria-label="Project visuals bento grid">
+                        <!-- Individual clickable project image tiles injected by script.js -->
+                    </ul>
 
-                        <figure id="tc-article-media" class="tc-stage-frame media-skeleton">
-                            <!-- Current whole image injected by script.js -->
-                        </figure>
-
-                        <button type="button" id="tc-stage-next" class="tc-stage-arrow tc-stage-arrow--next" aria-label="Next image">›</button>
-
-                        <div class="tc-stage-toolbar">
-                            <span id="tc-stage-counter" class="tc-stage-counter">01 / 01</span>
-                            <button type="button" id="tc-zoom-btn" class="tc-zoom-btn" aria-label="View whole image fullscreen">
-                                <span aria-hidden="true">⤢</span> Full Size
-                            </button>
-                        </div>
+                    <div class="tc-article-end">
+                        <button type="button" id="tc-article-back-bottom" class="tc-back-btn">← Back to all projects</button>
                     </div>
-
-                    <!-- Base Pagination Component (page / totalPages / onChange) -->
-                    <nav id="tc-pagination" class="u-pagination" aria-label="Project image pagination"></nav>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Whole-Image Fullscreen Zoom Lightbox -->
-    <div id="tc-zoom-overlay" class="tc-zoom-overlay" role="dialog" aria-modal="true" aria-label="Full size image view" aria-hidden="true">
-        <button type="button" id="tc-zoom-close" class="tc-zoom-close" aria-label="Close full size view">× Close</button>
-        <button type="button" id="tc-zoom-prev" class="tc-stage-arrow tc-stage-arrow--prev" aria-label="Previous image">‹</button>
-        <img id="tc-zoom-img" class="tc-zoom-img" src="" alt="">
-        <button type="button" id="tc-zoom-next" class="tc-stage-arrow tc-stage-arrow--next" aria-label="Next image">›</button>
-        <div id="tc-zoom-caption" class="tc-zoom-caption"></div>
+    <!-- Fullscreen Whole-Image Lightbox WITH Base Pagination Component -->
+    <div id="tc-zoom-overlay" class="tc-zoom-overlay" role="dialog" aria-modal="true" aria-label="Fullscreen project image viewer" aria-hidden="true">
+        <div class="tc-zoom-topbar">
+            <div class="tc-zoom-meta">
+                <span id="tc-zoom-title" class="tc-zoom-title"></span>
+                <span id="tc-zoom-counter" class="tc-zoom-counter">01 / 01</span>
+            </div>
+            <button type="button" id="tc-zoom-close" class="tc-zoom-close" aria-label="Close fullscreen view">× Close</button>
+        </div>
+
+        <div class="tc-zoom-stage">
+            <button type="button" id="tc-zoom-prev" class="tc-stage-arrow tc-stage-arrow--prev" aria-label="Previous image">‹</button>
+            <div id="tc-zoom-frame" class="tc-zoom-frame media-skeleton">
+                <img id="tc-zoom-img" class="tc-zoom-img" src="" alt="">
+            </div>
+            <button type="button" id="tc-zoom-next" class="tc-stage-arrow tc-stage-arrow--next" aria-label="Next image">›</button>
+        </div>
+
+        <div class="tc-zoom-footer">
+            <nav id="tc-zoom-pagination" class="u-pagination" aria-label="Fullscreen image pagination"></nav>
+        </div>
     </div>
 
     <!-- Project Overlay (Recent Projects Lightbox with Skeleton Shimmer) -->
