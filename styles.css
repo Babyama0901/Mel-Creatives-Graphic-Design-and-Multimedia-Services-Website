@@ -3861,7 +3861,7 @@ a.contact-info-value:hover {
     height: 100%;
     object-fit: cover;
     display: block;
-    filter: grayscale(85%);
+    filter: brightness(0.95) saturate(0.96);
     transition:
         transform 0.55s cubic-bezier(0.76, 0, 0.24, 1),
         filter 0.45s ease;
@@ -3870,7 +3870,7 @@ a.contact-info-value:hover {
 .tc-card:hover .tc-card-media img,
 .tc-card:focus-visible .tc-card-media img {
     transform: scale(1.04);
-    filter: grayscale(0%);
+    filter: brightness(1.03) saturate(1.05);
 }
 
 .tc-card.is-transitioning .tc-card-media img {
@@ -4056,24 +4056,67 @@ a.contact-info-value:hover {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 24px;
+}
+
+.tc-gallery-item {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    min-height: 220px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.tc-gallery-item.is-loaded {
+    min-height: 0;
+}
+
+.tc-gallery-counter {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 2;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(5, 6, 8, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    pointer-events: none;
 }
 
 .tc-article-img {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: auto;
     border-radius: 14px;
     display: block;
     opacity: 0;
-    transform: scale(1.05);
+    transform: scale(1.03);
     transition:
         opacity 0.55s ease,
-        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .tc-article-img.is-revealed {
     opacity: 1;
     transform: scale(1);
+}
+
+.tc-article-end {
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
 }
 
 @media (max-width: 900px) {

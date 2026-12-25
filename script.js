@@ -233,13 +233,13 @@
         let lastFocusedElement = null;
 
         const projectImageMap = {
-            "West Esports": "Stock Images/west-esports.jpg",
-            "Martian Mayhem": "Stock Images/martian-mayhem.jpg",
-            "Alima Artists' Group": "Stock Images/alima-artists-group.jpg",
+            "West Esports": "Projects/updated/west-esports/cover.jpg",
+            "Martial Mayhem": "Projects/updated/martial-mayhem/cover.jpg",
+            "Alima Artists' Group": "Projects/updated/alima-artists/cover.jpg",
             "Artlink App": "Projects/artlink-app.jpg",
-            "T-shirt Design": "Projects/tshirt-designs.jpg",
-            "Mel Creatives": "Projects/mel-creatives.jpg",
-            "Editorial Spread": "Projects/editorial-spread.jpg",
+            "T-shirt Design": "Projects/updated/tshirt-designs/cover.jpg",
+            "Mel Creatives": "Projects/updated/mel-creatives/cover.jpg",
+            "Editorial Spread": "Projects/updated/editorial-spread/cover.jpg",
             "Logo Redesign": "Projects/logo-design.jpg"
         };
 
@@ -798,13 +798,35 @@
         let tcBusy = false;
         let tcReturnEl = null;
 
+        function buildSlideRange(folder, count) {
+            return Array.from({ length: count }, (_, i) => {
+                const num = String(i + 1).padStart(2, '0');
+                return `Projects/updated/${folder}/${num}.jpg`;
+            });
+        }
+
+        const tcGalleryMap = {
+            'west-esports': buildSlideRange('west-esports', 17),
+            'martial-mayhem': buildSlideRange('martial-mayhem', 25),
+            'alima-artists': buildSlideRange('alima-artists', 35),
+            'tshirt-design': buildSlideRange('tshirt-designs', 6),
+            'mel-creatives': buildSlideRange('mel-creatives', 35),
+            'editorial-spread': buildSlideRange('editorial-spread', 3)
+        };
+
         function populateTcArticle(card) {
+            const storyId = card.getAttribute('data-story-id') || '';
             const title = card.getAttribute('data-title') || 'Project';
             const kicker = card.getAttribute('data-kicker') || '';
             const dek = card.getAttribute('data-description') || '';
             const fullSrc = card.getAttribute('data-full-image') || card.querySelector('img')?.getAttribute('src') || '';
+            const slides = tcGalleryMap[storyId] || (fullSrc ? [fullSrc] : []);
 
-            if (tcArticleKicker) tcArticleKicker.textContent = kicker;
+            if (tcArticleKicker) {
+                tcArticleKicker.textContent = slides.length > 1
+                    ? `${kicker} · ${slides.length} Visuals`
+                    : kicker;
+            }
             if (tcArticleTitle) tcArticleTitle.textContent = title;
             if (tcArticleDek) tcArticleDek.textContent = dek;
             if (tcArticleScroll) tcArticleScroll.scrollTop = 0;
@@ -812,22 +834,63 @@
             if (tcArticleSkeleton) tcArticleSkeleton.classList.remove('is-hidden');
             if (tcArticleMedia) {
                 tcArticleMedia.innerHTML = '';
-                const img = document.createElement('img');
-                img.src = fullSrc;
-                img.alt = `${title} — full case study presentation`;
-                img.className = 'tc-article-img';
-                img.decoding = 'async';
-
-                const reveal = () => {
+                let skeletonHidden = false;
+                const hideTopSkeleton = () => {
+                    if (skeletonHidden) return;
+                    skeletonHidden = true;
                     if (tcArticleSkeleton) tcArticleSkeleton.classList.add('is-hidden');
-                    requestAnimationFrame(() => img.classList.add('is-revealed'));
                 };
-                img.addEventListener('load', reveal, { once: true });
-                img.addEventListener('error', reveal, { once: true });
 
-                tcArticleMedia.appendChild(img);
-                if (img.complete && img.naturalWidth > 0) {
-                    reveal();
+                slides.forEach((src, index) => {
+                    const figure = document.createElement('figure');
+                    figure.className = 'tc-gallery-item media-skeleton';
+
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = slides.length > 1
+                        ? `${title} — slide ${index + 1} of ${slides.length}`
+                        : `${title} — full case study presentation`;
+                    img.className = 'tc-article-img';
+                    img.decoding = 'async';
+                    img.loading = index < 2 ? 'eager' : 'lazy';
+
+                    const reveal = () => {
+                        figure.classList.add('is-loaded');
+                        if (index === 0) hideTopSkeleton();
+                        requestAnimationFrame(() => img.classList.add('is-revealed'));
+                    };
+                    img.addEventListener('load', reveal, { once: true });
+                    img.addEventListener('error', reveal, { once: true });
+
+                    figure.appendChild(img);
+
+                    if (slides.length > 1) {
+                        const counter = document.createElement('figcaption');
+                        counter.className = 'tc-gallery-counter';
+                        counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+                        figure.appendChild(counter);
+                    }
+
+                    tcArticleMedia.appendChild(figure);
+                    if (img.complete && img.naturalWidth > 0) {
+                        reveal();
+                    }
+                });
+
+                if (slides.length > 1) {
+                    const endBar = document.createElement('div');
+                    endBar.className = 'tc-article-end';
+                    const backBtn = document.createElement('button');
+                    backBtn.type = 'button';
+                    backBtn.className = 'tc-back-btn';
+                    backBtn.textContent = '← Back to all projects';
+                    backBtn.addEventListener('click', closeTitleCarry);
+                    endBar.appendChild(backBtn);
+                    tcArticleMedia.appendChild(endBar);
+                }
+
+                if (slides.length === 0) {
+                    hideTopSkeleton();
                 }
             }
         }
