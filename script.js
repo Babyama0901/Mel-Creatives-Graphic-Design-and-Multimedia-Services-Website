@@ -601,22 +601,7 @@
         }
 
         /* ==========================================================================
-           7. Prism Gradient Subtle Pointer Parallax
-           ========================================================================== */
-        const prismGradient = document.getElementById('prism-gradient');
-        const heroEl = document.getElementById('hero');
-        if (prismGradient && heroEl && !prefersReducedMotion && supportsHover) {
-            heroEl.addEventListener('pointermove', (e) => {
-                const rect = heroEl.getBoundingClientRect();
-                const nx = (e.clientX - rect.left) / rect.width - 0.5;
-                const ny = (e.clientY - rect.top) / rect.height - 0.5;
-                prismGradient.style.setProperty('--px', `${(nx * 28).toFixed(1)}px`);
-                prismGradient.style.setProperty('--py', `${(ny * 20).toFixed(1)}px`);
-            }, { passive: true });
-        }
-
-        /* ==========================================================================
-           8. Spotlight Cursor (Ambient Halo + Card Surface Glow)
+           7. Spotlight Cursor (Ambient Halo + Card Surface Glow)
            ========================================================================== */
         const spotlightCursor = document.getElementById('spotlight-cursor');
         const spotlightCards = document.querySelectorAll('[data-spotlight]');
