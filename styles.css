@@ -3389,11 +3389,11 @@ a.contact-info-value:hover {
 
 .footer-03-logo {
     display: inline-block;
-    margin: -18px 0 8px -10px;
+    margin: -34px 0 -8px -18px;
 }
 
 .footer-03-logo img {
-    height: 92px;
+    height: 150px;
     width: auto;
     object-fit: contain;
     display: block;
