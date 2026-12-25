@@ -236,11 +236,9 @@
             "West Esports": "Projects/updated/west-esports/cover.jpg",
             "Martial Mayhem": "Projects/updated/martial-mayhem/cover.jpg",
             "Alima Artists' Group": "Projects/updated/alima-artists/cover.jpg",
-            "Artlink App": "Projects/artlink-app.jpg",
             "T-shirt Design": "Projects/updated/tshirt-designs/cover.jpg",
             "Mel Creatives": "Projects/updated/mel-creatives/cover.jpg",
-            "Editorial Spread": "Projects/updated/editorial-spread/cover.jpg",
-            "Logo Redesign": "Projects/logo-design.jpg"
+            "Editorial Spread": "Projects/updated/editorial-spread/cover.jpg"
         };
 
         // Collect Featured projects
