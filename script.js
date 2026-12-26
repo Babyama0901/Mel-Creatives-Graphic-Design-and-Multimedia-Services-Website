@@ -908,6 +908,72 @@
             'editorial-spread': buildSlideRange('editorial-spread', 3)
         };
 
+        // Artwork-derived adaptive project themes (applied to wipe, Bento view, and fullscreen viewer)
+        const tcProjectThemes = {
+            'west-esports': {
+                bg: '#090803',
+                header: '#171306',
+                surface: '#131008',
+                accent: '#facc15',
+                accentRgb: '250, 204, 21',
+                accent2Rgb: '217, 119, 6'
+            },
+            'martial-mayhem': {
+                bg: '#080905',
+                header: '#14160a',
+                surface: '#11130a',
+                accent: '#e5e81d',
+                accentRgb: '229, 232, 29',
+                accent2Rgb: '132, 204, 22'
+            },
+            'alima-artists': {
+                bg: '#0b0604',
+                header: '#1c1008',
+                surface: '#160e09',
+                accent: '#ff7315',
+                accentRgb: '255, 115, 21',
+                accent2Rgb: '234, 88, 12'
+            },
+            'mel-creatives': {
+                bg: '#040a10',
+                header: '#071824',
+                surface: '#08141f',
+                accent: '#00f5ff',
+                accentRgb: '0, 245, 255',
+                accent2Rgb: '56, 189, 248'
+            },
+            'tshirt-design': {
+                bg: '#090610',
+                header: '#160d24',
+                surface: '#120b1d',
+                accent: '#c084fc',
+                accentRgb: '192, 132, 252',
+                accent2Rgb: '168, 85, 247'
+            },
+            'editorial-spread': {
+                bg: '#0b0614',
+                header: '#1c0d30',
+                surface: '#150b24',
+                accent: '#d8b4fe',
+                accentRgb: '168, 85, 247',
+                accent2Rgb: '250, 204, 21'
+            }
+        };
+
+        function applyProjectTheme(storyId) {
+            const theme = tcProjectThemes[storyId] || tcProjectThemes['mel-creatives'];
+            const targets = [tcArticle, tcZoomOverlay, tcWipe];
+            targets.forEach((el) => {
+                if (!el) return;
+                el.style.setProperty('--tc-theme-bg', theme.bg);
+                el.style.setProperty('--tc-theme-header', theme.header);
+                el.style.setProperty('--tc-theme-surface', theme.surface);
+                el.style.setProperty('--tc-theme-accent', theme.accent);
+                el.style.setProperty('--tc-theme-accent-rgb', theme.accentRgb);
+                el.style.setProperty('--tc-theme-accent-2-rgb', theme.accent2Rgb);
+            });
+        }
+
         /**
          * Computes clean 12-column Bento span pattern so every row balances to 12 columns
          * with zero orphan gaps regardless of slide count (3, 6, 17, 25, 35, etc.)
@@ -1160,6 +1226,7 @@
 
         function populateTcArticle(card) {
             const storyId = card.getAttribute('data-story-id') || '';
+            applyProjectTheme(storyId);
             tcCurrentTitle = card.getAttribute('data-title') || 'Project';
             tcCurrentBaseKicker = card.getAttribute('data-kicker') || '';
             const dek = card.getAttribute('data-description') || '';
