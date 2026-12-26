@@ -740,11 +740,14 @@
         /* ==========================================================================
            9. Contact-01 Form & Copy Email
            ========================================================================== */
+        let allowProgrammaticCopy = false;
+
         const copyEmailBtn = document.getElementById('copy-email-btn');
         if (copyEmailBtn) {
             copyEmailBtn.addEventListener('click', async () => {
                 const email = copyEmailBtn.getAttribute('data-email') || 'melcreatives.design@gmail.com';
                 let copied = false;
+                allowProgrammaticCopy = true;
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     try {
                         await navigator.clipboard.writeText(email);
@@ -762,6 +765,7 @@
                     try { copied = document.execCommand('copy'); } catch (err) {}
                     document.body.removeChild(ta);
                 }
+                setTimeout(() => { allowProgrammaticCopy = false; }, 100);
                 if (copied) {
                     const prev = copyEmailBtn.textContent;
                     copyEmailBtn.textContent = 'Copied!';
@@ -1209,6 +1213,7 @@
                     img.src = src;
                     img.alt = `${tcCurrentTitle} — visual ${pageNum} of ${tcCurrentSlides.length}`;
                     img.className = 'tc-bento-img';
+                    img.draggable = false;
                     img.decoding = 'async';
                     img.loading = index < 4 ? 'eager' : 'lazy';
 
@@ -1393,6 +1398,13 @@
         }
 
         document.addEventListener('keydown', (e) => {
+            if (copyrightModal && copyrightModal.classList.contains('active')) {
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeCopyrightWarning();
+                }
+                return;
+            }
             const zoomOpen = tcZoomOverlay && tcZoomOverlay.classList.contains('is-open');
             const articleOpen = tcArticle && tcArticle.classList.contains('is-open');
             if (!articleOpen) return;
@@ -1412,5 +1424,206 @@
                 }
             }
         });
+
+        /* ==========================================================================
+           13. Copyright & Image Asset Protection Warning Modal
+           (Right-click, drag, copy, save/inspect shortcuts, long-press, & extension deterrents)
+           ========================================================================== */
+        const copyrightModal = document.getElementById('copyright-modal');
+        const copyrightReason = document.getElementById('copyright-modal-reason');
+        const copyrightOkBtn = document.getElementById('copyright-ok-btn');
+        const copyrightCloseBtn = document.getElementById('copyright-modal-close');
+        const copyrightContactBtn = document.getElementById('copyright-contact-btn');
+        let copyrightReturnFocus = null;
+        let lastWarningTs = 0;
+
+        function isEditableTarget(el) {
+            if (!el || !(el instanceof Element)) return false;
+            return Boolean(el.closest('input, textarea, select, [contenteditable="true"]'));
+        }
+
+        function showCopyrightWarning(reasonText) {
+            if (!copyrightModal) return;
+            const now = Date.now();
+            if (copyrightModal.classList.contains('active') && now - lastWarningTs < 400) return;
+            lastWarningTs = now;
+
+            if (copyrightReason && reasonText) {
+                copyrightReason.textContent = reasonText;
+            }
+            if (!copyrightModal.classList.contains('active')) {
+                copyrightReturnFocus = document.activeElement;
+            }
+            copyrightModal.classList.add('active');
+            copyrightModal.setAttribute('aria-hidden', 'false');
+            if (copyrightOkBtn) {
+                setTimeout(() => copyrightOkBtn.focus(), 40);
+            }
+        }
+
+        function closeCopyrightWarning() {
+            if (!copyrightModal || !copyrightModal.classList.contains('active')) return;
+            copyrightModal.classList.remove('active');
+            copyrightModal.setAttribute('aria-hidden', 'true');
+            if (copyrightReturnFocus && typeof copyrightReturnFocus.focus === 'function') {
+                copyrightReturnFocus.focus();
+            }
+        }
+
+        if (copyrightOkBtn) copyrightOkBtn.addEventListener('click', closeCopyrightWarning);
+        if (copyrightCloseBtn) copyrightCloseBtn.addEventListener('click', closeCopyrightWarning);
+        if (copyrightModal) {
+            copyrightModal.addEventListener('click', (e) => {
+                if (e.target === copyrightModal) closeCopyrightWarning();
+            });
+        }
+        if (copyrightContactBtn) {
+            copyrightContactBtn.addEventListener('click', () => {
+                closeCopyrightWarning();
+                if (tcZoomOverlay && tcZoomOverlay.classList.contains('is-open')) closeZoomOverlay();
+                if (tcArticle && tcArticle.classList.contains('is-open')) closeTitleCarry();
+            });
+        }
+
+        // Prevent dragging any image across the page & dynamically added gallery slides
+        document.querySelectorAll('img').forEach((img) => img.setAttribute('draggable', 'false'));
+
+        // 1. Block right-click (contextmenu) outside editable form fields
+        document.addEventListener('contextmenu', (e) => {
+            if (isEditableTarget(e.target)) return;
+            e.preventDefault();
+            showCopyrightWarning('Right-clicking and saving portfolio images is disabled.');
+        });
+
+        // 2. Block dragging images or project cards
+        document.addEventListener('dragstart', (e) => {
+            if (isEditableTarget(e.target)) return;
+            const target = e.target instanceof Element ? e.target : null;
+            if (target && target.closest('img, .bento-card, .tc-bento-tile, .tc-zoom-frame, .profile-image-container')) {
+                e.preventDefault();
+                showCopyrightWarning('Dragging or extracting portfolio images is disabled.');
+            }
+        });
+
+        // 3. Block copying portfolio content/images outside form inputs (allows Copy Email button)
+        document.addEventListener('copy', (e) => {
+            if (allowProgrammaticCopy || isEditableTarget(e.target)) return;
+            e.preventDefault();
+            showCopyrightWarning('Copying portfolio images and artwork is disabled.');
+        });
+
+        // 4. Block Save Page, View Source, Print, and Inspect shortcuts
+        document.addEventListener('keydown', (e) => {
+            const key = (e.key || '').toLowerCase();
+            const mod = e.ctrlKey || e.metaKey;
+
+            if (key === 'f12') {
+                e.preventDefault();
+                showCopyrightWarning('Inspecting or extracting source image files is restricted.');
+                return;
+            }
+            if (mod && key === 's') {
+                e.preventDefault();
+                showCopyrightWarning('Saving this portfolio page and its image assets is disabled.');
+                return;
+            }
+            if (mod && key === 'u') {
+                e.preventDefault();
+                showCopyrightWarning('Viewing page source to extract portfolio assets is restricted.');
+                return;
+            }
+            if (mod && key === 'p') {
+                e.preventDefault();
+                showCopyrightWarning('Printing or exporting portfolio artwork is disabled.');
+                return;
+            }
+            if (mod && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) {
+                e.preventDefault();
+                showCopyrightWarning('Inspecting or extracting portfolio artwork is restricted.');
+                return;
+            }
+            if (mod && key === 'c' && !isEditableTarget(e.target) && !allowProgrammaticCopy) {
+                e.preventDefault();
+                showCopyrightWarning('Copying portfolio images and artwork is disabled.');
+            }
+        });
+
+        // 5. Mobile long-press save-image deterrent on portfolio image surfaces
+        let longPressTimer = 0;
+        let touchMoved = false;
+        const clearLongPress = () => {
+            if (longPressTimer) {
+                clearTimeout(longPressTimer);
+                longPressTimer = 0;
+            }
+        };
+
+        document.addEventListener('touchstart', (e) => {
+            const target = e.target instanceof Element ? e.target : null;
+            if (!target || isEditableTarget(target)) return;
+            if (!target.closest('.bento-card, .tc-bento-tile, .tc-zoom-frame, .profile-image-container, img')) return;
+            touchMoved = false;
+            clearLongPress();
+            longPressTimer = setTimeout(() => {
+                if (!touchMoved) {
+                    showCopyrightWarning('Saving or downloading portfolio images via long-press is disabled.');
+                }
+            }, 600);
+        }, { passive: true });
+
+        document.addEventListener('touchmove', () => {
+            touchMoved = true;
+            clearLongPress();
+        }, { passive: true });
+        document.addEventListener('touchend', clearLongPress, { passive: true });
+        document.addEventListener('touchcancel', clearLongPress, { passive: true });
+
+        // 6. Print event deterrent
+        window.addEventListener('beforeprint', () => {
+            showCopyrightWarning('Printing or exporting portfolio images without permission is prohibited.');
+        });
+
+        // 7. Browser Image-Downloader Extension & Automated Scraper Deterrent
+        const SUSPECT_EXT_RE = /(image[-_ ]?downloader|fatkun|imageye|imageassistant|img[-_ ]?dl|batch[-_ ]?download|bulk[-_ ]?image|save[-_ ]?all[-_ ]?images)/i;
+        const ASSET_HREF_RE = /(projects\/|about-mel\.jpg|stock%20images\/|stock images\/|logo\.png)/i;
+
+        if (typeof MutationObserver !== 'undefined') {
+            const extObserver = new MutationObserver((mutations) => {
+                for (const m of mutations) {
+                    for (const node of m.addedNodes) {
+                        if (!(node instanceof Element)) continue;
+                        // Allow our own CV download link
+                        if (node.tagName === 'A' && node.hasAttribute('download')) {
+                            const href = node.getAttribute('href') || '';
+                            if (href.includes('Mel_Joseph_Tatud_CV.pdf')) continue;
+                            if (ASSET_HREF_RE.test(href) || href.startsWith('blob:') || href.startsWith('data:image/')) {
+                                node.removeAttribute('download');
+                                node.remove();
+                                showCopyrightWarning('Automated image downloading via extensions or scripts is prohibited.');
+                                return;
+                            }
+                        }
+                        const idCls = `${node.id || ''} ${typeof node.className === 'string' ? node.className : ''}`;
+                        if (SUSPECT_EXT_RE.test(idCls)) {
+                            showCopyrightWarning('Image downloader extensions and scraping tools are not permitted on this portfolio.');
+                            return;
+                        }
+                    }
+                }
+            });
+            extObserver.observe(document.documentElement, { childList: true, subtree: true });
+        }
+
+        // Styled console copyright notice for anyone opening DevTools
+        try {
+            console.log(
+                '%cMel Creatives — Protected Portfolio',
+                'color:#00ffff;font-size:16px;font-weight:700;padding:4px 0;'
+            );
+            console.log(
+                '%cAll images and designs are © Mel Joseph Tatud. Downloading, copying, or scraping portfolio assets without permission is prohibited. Licensing: melcreatives.design@gmail.com',
+                'color:#cbd5e1;font-size:12px;'
+            );
+        } catch (err) {}
     });
 })();
